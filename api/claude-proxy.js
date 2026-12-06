@@ -20,8 +20,10 @@ export default async function handler(req, res) {
       body: JSON.stringify(body)
     });
     const data = await response.json();
+    if (!response.ok) console.error('[claude-proxy] upstream', response.status, data?.error?.type || '', data?.error?.message || JSON.stringify(data).slice(0, 300));
     res.status(response.status).json(data);
   } catch (err) {
+    console.error('[claude-proxy] failed', err.message);
     res.status(500).json({ error: err.message });
   }
 }
