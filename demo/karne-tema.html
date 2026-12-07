@@ -89,7 +89,7 @@ h4{font:700 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:upper
 <section class="hero">
   <div class="eyebrow">✦ Herkese Açık Kayıt ✦</div>
   <h1>Şirket Karneleri<em>Kim cevap veriyor. Kim çözüyor. Kim susuyor.</em></h1>
-  <div class="quote">“Adalet, diğer tüm erdemlerin kaynağıdır.”<cite>Marcus Aurelius</cite></div>
+  <div class="quote">“Adalet, diğer tüm erdemlerin kaynağıdır.”<cite lang="en">Marcus Aurelius</cite></div>
   <div class="search"><input type="search" id="q" placeholder="Şirket ara…" aria-label="Şirket ara"></div>
   <div class="chips" id="chips"></div>
   <div class="demo">Tema taslağı · örnek şirketler ve rakamlar</div>
@@ -172,7 +172,7 @@ h4{font:700 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:upper
   function show(name) {
     sel = name; var c = COS.filter(function (x) { return x.n === name; })[0], s = fix(c), t = tone(s), e2 = ESC[c.cat];
     var st = [['Çözüldü', 'var(--good)', '3 gün önce'], ['Şirket cevap verdi', 'var(--mid)', '1 hafta önce'], ['Cevap bekliyor', 'var(--bad)', '12 gün önce']];
-    $('detail').innerHTML = '<div class="dh"><span class="seal"><span>' + s + '</span></span><div><h2>' + esc(c.n) + '</h2><small>' + esc(TR[c.cat]) + ' · <span style="color:' + t[0] + '">' + t[1] + '</span></small></div></div>' +
+    $('detail').innerHTML = '<div class="dh"><span class="seal"><span>' + s + '</span></span><div><h2 lang="en">' + esc(c.n) + '</h2><small>' + esc(TR[c.cat]) + ' · <span style="color:' + t[0] + '">' + t[1] + '</span></small></div></div>' +
       '<div class="stats"><div class="stat"><b>' + s + '</b><span>Çözüm puanı</span></div><div class="stat"><b>%' + reply(c) + '</b><span>Cevap oranı</span></div>' +
       '<div class="stat"><b>' + c.h + ' sa</b><span>İlk cevap</span></div><div class="stat"><b>' + c.f + '</b><span>Şikayet</span></div></div>' +
       '<div class="bar"><i style="width:' + s + '%;background:' + t[0] + '"></i></div>' +
@@ -180,7 +180,7 @@ h4{font:700 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:upper
         return '<div class="case"><span class="dot" style="background:' + st[i][1] + '"></span><div><p>' + esc(title) + '</p><small>' + st[i][2] + '</small></div><span class="pill" style="color:' + st[i][1] + '">' + st[i][0] + '</span></div>';
       }).join('') +
       '<p class="esc">30 günde çözülmezse şikayeti taşı: <a href="' + e2[1] + '" target="_blank" rel="noopener">' + esc(e2[0]) + '</a>.</p>' +
-      '<button type="button" class="cta">' + esc(c.n) + ' hakkında şikayet et</button>';
+      '<button type="button" class="cta"><span lang="en">' + esc(c.n) + '</span> hakkında şikayet et</button>';
     draw();
   }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-co]'); if (!b) return; show(b.dataset.co); if (innerWidth <= 820) $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
