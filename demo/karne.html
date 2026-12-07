@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>Company Report Card (demo) | ComplaintCA</title>
+<meta name="theme-color" content="#160a1c">
+<style>
+:root{--bg:#160a1c;--off:#260c22;--card:#2b1230;--border:#43264a;--text:#efe9f5;--sub:#a9b4c9;--muted:#7c8aa3;--blue:#9a4de8;--light:#a85bf5;--green:#2fd07a;--red:#f0576a;--yellow:#e7b955}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Inter,sans-serif}
+a{color:var(--light)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+.demo{background:#3a2a10;color:var(--yellow);border:1px solid #6b5420;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:16px}
+h1{font-size:26px;margin:4px 0 6px}
+.lede{color:var(--sub);margin:0 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;background:var(--off);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+input[type=search],textarea{width:100%;background:var(--off);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:var(--off);border:1px solid var(--border);color:var(--sub);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{color:#fff;border-color:var(--light)}
+.list{display:grid;gap:10px}
+.co{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.co:hover{border-color:var(--light)}
+.ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px}
+.co b{display:block;font-size:16px}
+.co small{color:var(--muted)}
+.badge{font-size:12px;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.b-good{background:#123a26;color:var(--green)}.b-mid{background:#3a3010;color:var(--yellow)}.b-bad{background:#3d1520;color:var(--red)}
+.detail{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.stat{background:var(--off);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:12px}
+.case{border-top:1px solid var(--border);padding:10px 0}
+.case p{margin:4px 0;color:var(--sub)}
+.st{font-size:12px;font-weight:700}
+.back{background:none;border:0;color:var(--light);cursor:pointer;padding:0;font:inherit}
+.how{color:var(--muted);font-size:13px}
+/* chat */
+.chat{background:#0f1a14;border:1px solid #1f3a2a;border-radius:16px;padding:12px;min-height:360px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:8px 12px;border-radius:12px;white-space:pre-wrap}
+.bot{background:#1d2b23;align-self:flex-start;border-top-left-radius:2px}
+.me{background:#1f5c3a;align-self:flex-end;border-top-right-radius:2px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.opts button{background:#14261c;color:#bff0d2;border:1px solid #2b5a40;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+.send{display:flex;gap:8px;margin-top:8px}
+.send button{background:var(--green);color:#06210f;border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}
+.card-out{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;align-self:stretch;white-space:normal}
+.card-out ol{margin:6px 0 0 18px;padding:0}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo">Demo: company names and numbers are sample data, not real complaints.</div>
+  <h1>Company Report Card</h1>
+  <p class="lede">See how fast a company answers complaints and how many customers say it was fixed. Then file yours in 30 seconds.</p>
+
+  <div class="tabs" role="group" aria-label="View">
+    <button type="button" data-tab="cards" aria-pressed="true">Report cards</button>
+    <button type="button" data-tab="chat" aria-pressed="false">Quick complaint</button>
+  </div>
+
+  <section id="cards">
+    <input type="search" id="q" placeholder="Search a company…" aria-label="Search a company">
+    <div class="row" id="cats"></div>
+    <div class="list" id="list"></div>
+    <div id="detail" hidden></div>
+    <p class="how">How the score works: reply rate = complaints answered ÷ complaints filed. Fix score = complaints the customer marked "Resolved" ÷ complaints answered, out of 100. Last 6 months.</p>
+  </section>
+
+  <section id="chat" hidden>
+    <div class="chat" id="log" aria-live="polite"></div>
+    <form class="send" id="sendForm">
+      <input type="search" id="say" placeholder="Type here…" aria-label="Message" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</div>
+
+<script>
+(function () {
+  // Sample companies (fictional). filed, answered, resolved, avg reply hours.
+  var COS = [
+    { n: 'Maple Mobile', cat: 'Telecom', f: 412, a: 371, r: 248, h: 19 },
+    { n: 'Northern Wings Air', cat: 'Airline', f: 296, a: 141, r: 52, h: 96 },
+    { n: 'Lakeshore Bank', cat: 'Banking', f: 188, a: 179, r: 141, h: 11 },
+    { n: 'Prairie Parcel', cat: 'Delivery', f: 233, a: 198, r: 120, h: 30 },
+    { n: 'Harbour Internet', cat: 'Telecom', f: 157, a: 60, r: 21, h: 120 },
+    { n: 'True North Insurance', cat: 'Insurance', f: 94, a: 88, r: 63, h: 26 },
+    { n: 'Cedar Home Appliances', cat: 'Retail', f: 121, a: 109, r: 84, h: 22 }
+  ];
+  var SAMPLE = {
+    Telecom: ['Billed twice for October', 'Promised discount not applied', 'Internet down 9 days, no credit'],
+    Airline: ['Flight cancelled, no compensation', 'Lost bag after 21 days', 'Refund to voucher without asking'],
+    Banking: ['Card charge disputed, no answer', 'Account frozen with no reason'],
+    Delivery: ['Parcel marked delivered, not here', 'Damaged box, claim ignored'],
+    Insurance: ['Claim denied without letter', 'Premium went up 40%'],
+    Retail: ['Fridge broke in month 2, warranty refused', 'Wrong model delivered']
+  };
+  // Where to escalate if the company does not fix it (official bodies).
+  var ESC = {
+    Telecom: ['CCTS (telecom & TV complaints)', 'https://www.ccts-cprst.ca/for-consumers/telecom-complaints/online-complaint-form/'],
+    Airline: ['Canadian Transportation Agency', 'https://otc-cta.gc.ca/eng/air-travel-complaints-overview'],
+    Banking: ['FCAC, then OBSI', 'https://www.canada.ca/en/financial-consumer-agency/services/complaints/file-complaint-financial-institution.html'],
+    Insurance: ['Your province’s insurance regulator', '/guides/'],
+    Delivery: ['Your province’s consumer office', '/guides/'],
+    Retail: ['Your province’s consumer office', '/guides/']
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var replyRate = function (c) { return Math.round(c.a / c.f * 100); };
+  var fixScore = function (c) { return c.a ? Math.round(c.r / c.a * 100) : 0; };
+  var tone = function (s) { return s >= 65 ? ['b-good', '#2fd07a', 'Reliable'] : s >= 45 ? ['b-mid', '#e7b955', 'Mixed'] : ['b-bad', '#f0576a', 'Rarely fixes']; };
+  var ring = function (s) { var t = tone(s); return 'background:conic-gradient(' + t[1] + ' ' + s + '%,#43264a 0);'; };
+
+  // Tabs
+  document.querySelectorAll('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); $(x.dataset.tab).hidden = x !== b; });
+      if (b.dataset.tab === 'chat' && !$('log').children.length) startChat();
+    });
+  });
+
+  // Report cards
+  var cat = 'All';
+  var cats = ['All'].concat(COS.map(function (c) { return c.cat; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
+  $('cats').innerHTML = cats.map(function (c) { return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>'; }).join('');
+  $('cats').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]'); if (!b) return;
+    cat = b.dataset.cat;
+    $('cats').querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    draw();
+  });
+  $('q').addEventListener('input', draw);
+
+  function draw() {
+    var q = $('q').value.trim().toLowerCase();
+    var rows = COS.filter(function (c) { return (cat === 'All' || c.cat === cat) && c.n.toLowerCase().indexOf(q) > -1; })
+      .sort(function (x, y) { return fixScore(y) - fixScore(x); });
+    $('detail').hidden = true; $('list').hidden = false;
+    $('list').innerHTML = rows.length ? rows.map(function (c) {
+      var s = fixScore(c), t = tone(s);
+      return '<button type="button" class="co" data-co="' + esc(c.n) + '"><span class="ring" style="' + ring(s) + '"><span style="background:#2b1230;border-radius:50%;width:40px;height:40px;display:grid;place-items:center">' + s + '</span></span>' +
+        '<span><b>' + esc(c.n) + '</b><small>' + esc(c.cat) + ' · replies to ' + replyRate(c) + '% · avg ' + c.h + ' h</small></span>' +
+        '<span class="badge ' + t[0] + '">' + t[2] + '</span></button>';
+    }).join('') : '<p class="how">No company found. Be the first to file a complaint about it.</p>';
+  }
+
+  $('list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-co]'); if (!b) return;
+    var c = COS.filter(function (x) { return x.n === b.dataset.co; })[0];
+    var s = fixScore(c), t = tone(s), e2 = ESC[c.cat];
+    var cases = (SAMPLE[c.cat] || []).map(function (title, i) {
+      var st = i === 0 ? ['Resolved', 'var(--green)'] : i === 1 ? ['Company replied', 'var(--yellow)'] : ['Waiting for reply', 'var(--red)'];
+      return '<div class="case"><span class="st" style="color:' + st[1] + '">' + st[0] + '</span><p>' + esc(title) + '</p></div>';
+    }).join('');
+    $('list').hidden = true;
+    $('detail').hidden = false;
+    $('detail').innerHTML = '<div class="detail"><button type="button" class="back" id="back">← All companies</button>' +
+      '<h2 style="margin:8px 0 2px">' + esc(c.n) + ' <span class="badge ' + t[0] + '">' + t[2] + '</span></h2><small class="how">' + esc(c.cat) + '</small>' +
+      '<div class="stats"><div class="stat"><b>' + s + '/100</b><span>Fix score</span></div><div class="stat"><b>' + replyRate(c) + '%</b><span>Reply rate</span></div>' +
+      '<div class="stat"><b>' + c.h + ' h</b><span>Avg first reply</span></div><div class="stat"><b>' + c.f + '</b><span>Complaints (6 mo)</span></div></div>' +
+      '<h3 style="margin:14px 0 4px">Recent complaints</h3>' + cases +
+      '<p class="how">Not fixed in 30 days? Escalate to <a href="' + e2[1] + '" target="_blank" rel="noopener">' + esc(e2[0]) + '</a>.</p>' +
+      '<div class="row"><button type="button" class="chip" data-go="chat" data-cat="' + esc(c.cat) + '" data-name="' + esc(c.n) + '">File a complaint about ' + esc(c.n) + '</button></div></div>';
+    $('back').addEventListener('click', draw);
+    $('detail').querySelector('[data-go]').addEventListener('click', function (ev) {
+      pre = { cat: ev.currentTarget.dataset.cat, name: ev.currentTarget.dataset.name };
+      $('log').innerHTML = '';
+      document.querySelector('[data-tab=chat]').click();
+    });
+  });
+  draw();
+
+  // Quick complaint: WhatsApp-style, 4 short questions.
+  var pre = null, ans = {}, step = 0;
+  var STEPS = [
+    { k: 'cat', q: 'Hi! What is it about?', opts: ['Telecom', 'Airline', 'Banking', 'Delivery', 'Insurance', 'Retail'] },
+    { k: 'name', q: 'Which company?', free: true },
+    { k: 'what', q: 'What happened, in one sentence?', free: true },
+    { k: 'want', q: 'What do you want them to do?', opts: ['Refund', 'Fix it', 'Compensation', 'Apology'] }
+  ];
+  function bot(t, opts, cb) {
+    var d = document.createElement('div'); d.className = 'msg bot'; d.textContent = t; $('log').appendChild(d);
+    if (opts) {
+      var o = document.createElement('div'); o.className = 'opts';
+      o.innerHTML = opts.map(function (x) { return '<button type="button">' + esc(x) + '</button>'; }).join('');
+      o.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { o.remove(); (cb || answer)(b.textContent); } });
+      $('log').appendChild(o);
+    }
+    $('log').scrollTop = $('log').scrollHeight;
+  }
+  function me(t) { var d = document.createElement('div'); d.className = 'msg me'; d.textContent = t; $('log').appendChild(d); }
+  function startChat() {
+    ans = {}; step = 0;
+    if (pre) { ans.cat = pre.cat; ans.name = pre.name; step = 2; bot('Complaint about ' + pre.name + '. ' + STEPS[2].q); pre = null; return; }
+    ask();
+  }
+  function ask() { var s = STEPS[step]; bot(s.q, s.opts); }
+  function answer(t) {
+    t = String(t).trim().slice(0, 300); if (!t) return;
+    me(t); ans[STEPS[step].k] = t; step++;
+    if (step < STEPS.length) return setTimeout(ask, 250);
+    setTimeout(done, 300);
+  }
+  function done() {
+    var e2 = ESC[ans.cat] || ['Your province’s consumer office', '/guides/'];
+    var d = document.createElement('div'); d.className = 'msg bot card-out';
+    d.innerHTML = '<b>Your complaint is ready</b><p style="margin:6px 0">To: ' + esc(ans.name) + '<br>Issue: ' + esc(ans.what) + '<br>Asking for: ' + esc(ans.want) + '</p>' +
+      '<b>What happens next</b><ol><li>We send it to ' + esc(ans.name) + ' and post it on their report card.</li>' +
+      '<li>They have 30 days to reply. You get an email at each step.</li>' +
+      '<li>You mark it "Resolved" or "Not resolved". That sets their score.</li>' +
+      '<li>Not fixed? One tap to escalate to <a href="' + e2[1] + '" target="_blank" rel="noopener">' + esc(e2[0]) + '</a>.</li></ol>' +
+      '<p class="how" style="margin-top:8px">Demo only: nothing was sent.</p>';
+    $('log').appendChild(d);
+    bot('Start another?', ['New complaint'], function () { $('log').innerHTML = ''; startChat(); });
+  }
+  $('sendForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('say').value; $('say').value = '';
+    if (step < STEPS.length && STEPS[step].free) answer(v);
+  });
+})();
+</script>
+</body>
+</html>
