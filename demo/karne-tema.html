@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="dark">
-<title>Company Report Cards (theme mockup) | ComplaintCA</title>
+<title>Şirket Karneleri (tema taslağı) | ComplaintCA</title>
 <meta name="theme-color" content="#160a1c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,27 +84,27 @@ h4{font:700 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:upper
 </style>
 </head>
 <body>
-<header class="topbar"><a class="logo" href="/">Complaint<b>CA</b></a><a class="back" href="/">← Home</a></header>
+<header class="topbar"><a class="logo" href="/">Complaint<b>CA</b></a><a class="back" href="/">← Ana sayfa</a></header>
 
 <section class="hero">
-  <div class="eyebrow">✦ Public Record ✦</div>
-  <h1>Company Report Cards<em>Who answers. Who fixes. Who ignores.</em></h1>
-  <div class="quote">“Justice is the source of all the other virtues.”<cite>Marcus Aurelius</cite></div>
-  <div class="search"><input type="search" id="q" placeholder="Search a company…" aria-label="Search a company"></div>
+  <div class="eyebrow">✦ Herkese Açık Kayıt ✦</div>
+  <h1>Şirket Karneleri<em>Kim cevap veriyor. Kim çözüyor. Kim susuyor.</em></h1>
+  <div class="quote">“Adalet, diğer tüm erdemlerin kaynağıdır.”<cite>Marcus Aurelius</cite></div>
+  <div class="search"><input type="search" id="q" placeholder="Şirket ara…" aria-label="Şirket ara"></div>
   <div class="chips" id="chips"></div>
-  <div class="demo">Theme mockup · sample companies and numbers</div>
+  <div class="demo">Tema taslağı · örnek şirketler ve rakamlar</div>
 </section>
 
 <main class="wrap">
-  <div class="kicker">Most trusted this season</div>
+  <div class="kicker">Bu dönemin en güvenilirleri</div>
   <div class="podium" id="podium"></div>
 
-  <div class="kicker">Full ranking</div>
+  <div class="kicker">Tam sıralama</div>
   <div class="grid">
     <div class="panel" id="list"></div>
     <aside class="detail" id="detail" aria-live="polite"></aside>
   </div>
-  <p class="note">Fix score = complaints the customer marked “Resolved” ÷ complaints the company answered, out of 100. Reply rate = answered ÷ filed. Last 6 months.</p>
+  <p class="note">Çözüm puanı = müşterinin “Çözüldü” dediği şikayetler ÷ şirketin cevap verdiği şikayetler (100 üzerinden). Cevap oranı = cevaplanan ÷ yazılan. Son 6 ay.</p>
 </main>
 
 <script>
@@ -119,33 +119,34 @@ h4{font:700 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:upper
     { n: 'Harbour Internet', cat: 'Telecom', f: 157, a: 60, r: 21, h: 120 }
   ];
   var CASES = {
-    Telecom: ['Billed twice for October', 'Promised discount never applied', 'Internet down 9 days, no credit'],
-    Airline: ['Flight cancelled, no compensation', 'Bag lost for 21 days', 'Refund turned into a voucher'],
-    Banking: ['Card charge disputed, no answer', 'Account frozen without reason', 'Fee charged after closing'],
-    Delivery: ['Marked delivered, never arrived', 'Damaged box, claim ignored', 'Driver left parcel in rain'],
-    Insurance: ['Claim denied with no letter', 'Premium up 40% at renewal', 'Adjuster stopped replying'],
-    Retail: ['Fridge broke in month 2', 'Wrong model delivered', 'Refund still pending']
+    Telecom: ['Ekim faturası iki kez kesildi', 'Söz verilen indirim uygulanmadı', 'İnternet 9 gün yok, iade yok'],
+    Airline: ['Uçuş iptal, tazminat yok', 'Bavul 21 gündür kayıp', 'Para iadesi kupona çevrildi'],
+    Banking: ['Kart itirazına cevap yok', 'Hesap sebepsiz donduruldu', 'Kapanıştan sonra ücret kesildi'],
+    Delivery: ['Teslim edildi denildi, gelmedi', 'Kutu hasarlı, talep yok sayıldı', 'Kurye paketi yağmurda bıraktı'],
+    Insurance: ['Hasar talebi yazısız reddedildi', 'Yenilemede prim %40 arttı', 'Eksper cevap vermiyor'],
+    Retail: ['Buzdolabı 2. ayda bozuldu', 'Yanlış model geldi', 'Para iadesi hâlâ bekliyor']
   };
   var ESC = {
     Telecom: ['CCTS', 'https://www.ccts-cprst.ca/for-consumers/telecom-complaints/online-complaint-form/'],
-    Airline: ['Canadian Transportation Agency', 'https://otc-cta.gc.ca/eng/air-travel-complaints-overview'],
-    Banking: ['FCAC, then OBSI', 'https://www.canada.ca/en/financial-consumer-agency/services/complaints/file-complaint-financial-institution.html'],
-    Insurance: ['your province’s insurance regulator', '/guides/'],
-    Delivery: ['your province’s consumer office', '/guides/'],
-    Retail: ['your province’s consumer office', '/guides/']
+    Airline: ['Kanada Ulaşım Ajansı (CTA)', 'https://otc-cta.gc.ca/eng/air-travel-complaints-overview'],
+    Banking: ['FCAC, sonra OBSI', 'https://www.canada.ca/en/financial-consumer-agency/services/complaints/file-complaint-financial-institution.html'],
+    Insurance: ['eyaletinin sigorta kurumu', '/guides/'],
+    Delivery: ['eyaletinin tüketici ofisi', '/guides/'],
+    Retail: ['eyaletinin tüketici ofisi', '/guides/']
   };
+  var TR = { All: 'Tümü', Banking: 'Banka', Retail: 'Perakende', Insurance: 'Sigorta', Telecom: 'Telekom', Delivery: 'Kargo', Airline: 'Havayolu' };
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var fix = function (c) { return Math.round(c.r / c.a * 100); };
   var reply = function (c) { return Math.round(c.a / c.f * 100); };
-  var tone = function (s) { return s >= 65 ? ['var(--good)', 'Trusted'] : s >= 45 ? ['var(--mid)', 'Mixed'] : ['var(--bad)', 'Rarely fixes']; };
+  var tone = function (s) { return s >= 65 ? ['var(--good)', 'Güvenilir'] : s >= 45 ? ['var(--mid)', 'Karışık'] : ['var(--bad)', 'Nadiren çözüyor']; };
   var ring = function (s) { return 'background:conic-gradient(' + tone(s)[0] + ' ' + s + '%,rgba(255,255,255,.1) 0)'; };
   COS.sort(function (x, y) { return fix(y) - fix(x); });
 
   var cat = 'All', sel = 'Maple Mobile';
   var cats = ['All'].concat(COS.map(function (c) { return c.cat; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
-  $('chips').innerHTML = cats.map(function (c) { return '<button type="button" class="chip' + (c === cat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  $('chips').innerHTML = cats.map(function (c) { return '<button type="button" class="chip' + (c === cat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(TR[c]) + '</button>'; }).join('');
   $('chips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat;
     $('chips').querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x === b); }); draw();
@@ -154,7 +155,7 @@ h4{font:700 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:upper
 
   $('podium').innerHTML = COS.slice(0, 3).map(function (c, i) {
     return '<button type="button" class="tile" data-co="' + esc(c.n) + '"><span class="num">' + ROMAN[i] + '</span><span class="seal"><span>' + fix(c) + '</span></span>' +
-      '<h3>' + esc(c.n) + '</h3><p>' + esc(c.cat) + ' · replies to ' + reply(c) + '% in ~' + c.h + ' h</p></button>';
+      '<h3>' + esc(c.n) + '</h3><p>' + esc(TR[c.cat]) + ' · %' + reply(c) + ' cevap, ~' + c.h + ' saatte</p></button>';
   }).join('');
 
   function draw() {
@@ -163,23 +164,23 @@ h4{font:700 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:upper
     $('list').innerHTML = rows.length ? rows.map(function (c) {
       var s = fix(c), t = tone(s);
       return '<button type="button" class="row' + (c.n === sel ? ' on' : '') + '" data-co="' + esc(c.n) + '"><span class="rank">' + ROMAN[COS.indexOf(c)] + '</span>' +
-        '<span class="ring" style="' + ring(s) + '"><span>' + s + '</span></span><span><b>' + esc(c.n) + '</b><small>' + esc(c.cat) + ' · ' + c.f + ' complaints · replies ' + reply(c) + '%</small></span>' +
+        '<span class="ring" style="' + ring(s) + '"><span>' + s + '</span></span><span><b>' + esc(c.n) + '</b><small>' + esc(TR[c.cat]) + ' · ' + c.f + ' şikayet · %' + reply(c) + ' cevap</small></span>' +
         '<span class="pill" style="color:' + t[0] + '">' + t[1] + '</span></button>';
-    }).join('') : '<p class="note">No company found yet. File the first complaint about it.</p>';
+    }).join('') : '<p class="note">Bu şirket henüz yok. İlk şikayeti sen yaz.</p>';
   }
 
   function show(name) {
     sel = name; var c = COS.filter(function (x) { return x.n === name; })[0], s = fix(c), t = tone(s), e2 = ESC[c.cat];
-    var st = [['Resolved', 'var(--good)', '3 days ago'], ['Company replied', 'var(--mid)', '1 week ago'], ['Waiting for reply', 'var(--bad)', '12 days ago']];
-    $('detail').innerHTML = '<div class="dh"><span class="seal"><span>' + s + '</span></span><div><h2>' + esc(c.n) + '</h2><small>' + esc(c.cat) + ' · <span style="color:' + t[0] + '">' + t[1] + '</span></small></div></div>' +
-      '<div class="stats"><div class="stat"><b>' + s + '</b><span>Fix score</span></div><div class="stat"><b>' + reply(c) + '%</b><span>Reply rate</span></div>' +
-      '<div class="stat"><b>' + c.h + 'h</b><span>First reply</span></div><div class="stat"><b>' + c.f + '</b><span>Complaints</span></div></div>' +
+    var st = [['Çözüldü', 'var(--good)', '3 gün önce'], ['Şirket cevap verdi', 'var(--mid)', '1 hafta önce'], ['Cevap bekliyor', 'var(--bad)', '12 gün önce']];
+    $('detail').innerHTML = '<div class="dh"><span class="seal"><span>' + s + '</span></span><div><h2>' + esc(c.n) + '</h2><small>' + esc(TR[c.cat]) + ' · <span style="color:' + t[0] + '">' + t[1] + '</span></small></div></div>' +
+      '<div class="stats"><div class="stat"><b>' + s + '</b><span>Çözüm puanı</span></div><div class="stat"><b>%' + reply(c) + '</b><span>Cevap oranı</span></div>' +
+      '<div class="stat"><b>' + c.h + ' sa</b><span>İlk cevap</span></div><div class="stat"><b>' + c.f + '</b><span>Şikayet</span></div></div>' +
       '<div class="bar"><i style="width:' + s + '%;background:' + t[0] + '"></i></div>' +
-      '<h4>Recent complaints</h4>' + CASES[c.cat].map(function (title, i) {
+      '<h4>Son şikayetler</h4>' + CASES[c.cat].map(function (title, i) {
         return '<div class="case"><span class="dot" style="background:' + st[i][1] + '"></span><div><p>' + esc(title) + '</p><small>' + st[i][2] + '</small></div><span class="pill" style="color:' + st[i][1] + '">' + st[i][0] + '</span></div>';
       }).join('') +
-      '<p class="esc">Not fixed in 30 days? Escalate to <a href="' + e2[1] + '" target="_blank" rel="noopener">' + esc(e2[0]) + '</a>.</p>' +
-      '<button type="button" class="cta">File a complaint about ' + esc(c.n) + '</button>';
+      '<p class="esc">30 günde çözülmezse şikayeti taşı: <a href="' + e2[1] + '" target="_blank" rel="noopener">' + esc(e2[0]) + '</a>.</p>' +
+      '<button type="button" class="cta">' + esc(c.n) + ' hakkında şikayet et</button>';
     draw();
   }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-co]'); if (!b) return; show(b.dataset.co); if (innerWidth <= 820) $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
