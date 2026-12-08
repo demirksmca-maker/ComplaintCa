@@ -430,6 +430,27 @@
           "phone": "1-888-332-3234", "rows": ["Can award up to $50,000", "Hearing wait: 9-12+ months"] },
         { "type": "brand", "at": 37, "tagline": "Housing problem? We show you who to contact.", "cta": "Free · Anonymous option" }
       ]
+    },
+    {
+      "id": "v30-cra-tax",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "blue",
+      "musicStart": 29.7,
+      "clear": [[0, 0], [15, 0], [21, 0.35], [28, 0.7], [29, 1], [36, 1], [37, 0.55]],
+      "scenes": [
+        { "type": "chat", "at": 0, "until": 10, "scatter": 6, "from": "Tax account",
+          "messages": ["Notice of reassessment", "Balance owing: $3,482", "On hold: 2 hours", "Call disconnected."],
+          "seen": "Seen 4:47 PM", "line": "Trouble with the CRA?" },
+        { "type": "title", "at": 10, "until": 16, "pre": "It's not just", "strike": "tax season.", "strikeAt": 13, "after": "You can push back.", "afterAt": 14 },
+        { "type": "slams", "at": 16, "until": 22, "kicker": "Two different paths",
+          "words": ["Bad service? Complain.", "Wrong amount? Object.", "Deadline: usually 90 days", "Form T400A"] },
+        { "type": "steps", "at": 22, "until": 29, "every": 2, "kicker": "What to do",
+          "items": ["Service problem? Form RC193.", "Keep notices, dates & call logs.", "Disputing tax? Object before the deadline."] },
+        { "type": "help", "at": 29, "until": 37, "headline": "Still not fixed?", "name": "Taxpayers' Ombudsperson",
+          "phone": "1-866-586-3839", "rows": ["Reviews CRA service, free", "Can't change your tax bill"] },
+        { "type": "brand", "at": 37, "tagline": "Tax trouble? We show you who to contact.", "cta": "Free · Anonymous option" }
+      ]
     }
   ]
 }
