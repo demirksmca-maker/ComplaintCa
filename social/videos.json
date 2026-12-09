@@ -451,6 +451,1066 @@
           "phone": "1-866-586-3839", "rows": ["Reviews CRA service, free", "Can't change your tax bill"] },
         { "type": "brand", "at": 37, "tagline": "Tax trouble? We show you who to contact.", "cta": "Free · Anonymous option" }
       ]
+    },
+    {
+      "id": "v31-car-repair",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "red",
+      "musicStart": 0.05,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Auto shop",
+          "messages": [
+            "Estimate: $600",
+            "We found more issues.",
+            "Your total: $1,140",
+            "Pay to get your keys."
+          ],
+          "seen": "Seen 5:12 PM",
+          "line": "Repair bill way over the quote?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "That's not",
+          "strike": "just how it works.",
+          "strikeAt": 13,
+          "after": "Ontario caps it.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "The 10% rule",
+          "words": [
+            "Written estimate",
+            "Bill: max +10%",
+            "No work without your OK",
+            "Ask for your old parts"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Get the estimate in writing.",
+            "Keep the invoice & every message.",
+            "Over 10%? Complain in writing."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Shop won't fix it?",
+          "name": "Consumer Protection Ontario",
+          "phone": "1-800-889-9768",
+          "rows": [
+            "Free complaint help",
+            "Covers car repair shops"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Car trouble? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
+    },
+    {
+      "id": "v32-ei-denied",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "blue",
+      "musicStart": 2.16,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "My Service Canada",
+          "messages": [
+            "Claim status: in review",
+            "Decision: not eligible",
+            "Benefits: $0",
+            "Call centre: busy"
+          ],
+          "seen": "Seen 9:03 AM",
+          "line": "EI claim denied?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "It's not",
+          "strike": "final.",
+          "strikeAt": 13,
+          "after": "Ask them to look again.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "Know the deadline",
+          "words": [
+            "Reconsideration",
+            "Within 30 days",
+            "No fee",
+            "Then: EI Board of Appeal"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Request reconsideration in 30 days.",
+            "Add your record of employment & proof.",
+            "Still no? Appeal within 30 days."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Questions about your claim?",
+          "name": "Service Canada · EI",
+          "phone": "1-800-206-7218",
+          "rows": [
+            "Reconsideration is free",
+            "Late? Explain the delay"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Benefit trouble? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
+    },
+    {
+      "id": "v33-termination-pay",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "green",
+      "musicStart": 6.41,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Manager",
+          "messages": [
+            "Today is your last day.",
+            "Don't come in tomorrow.",
+            "Final pay? We'll see.",
+            "Vacation pay? No."
+          ],
+          "seen": "Seen 6:40 PM",
+          "line": "Let go without your final pay?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "It's not",
+          "strike": "a favour.",
+          "strikeAt": 13,
+          "after": "It's the law.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "What you may be owed",
+          "words": [
+            "Final wages",
+            "Vacation pay",
+            "Termination pay",
+            "After 3 months on the job"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Ask for it in writing.",
+            "Keep pay stubs & schedules.",
+            "File a claim within 2 years."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Ontario worker?",
+          "name": "Employment Standards Info Centre",
+          "phone": "1-800-531-5551",
+          "rows": [
+            "Free claim, no lawyer needed",
+            "Deadline: usually 2 years"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Work problem? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
+    },
+    {
+      "id": "v34-lost-baggage",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "yellow",
+      "musicStart": 10.64,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Airline",
+          "messages": [
+            "Your bag is delayed.",
+            "We're tracing it.",
+            "Still tracing.",
+            "Day 21: no update."
+          ],
+          "seen": "Seen 2:17 PM",
+          "line": "Bag lost or delayed?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "Don't just",
+          "strike": "wait it out.",
+          "strikeAt": 13,
+          "after": "Claim it in writing.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "Airline deadlines",
+          "words": [
+            "Damaged: 7 days",
+            "Delayed (intl): 21 days",
+            "21 days late = lost",
+            "Keep every receipt"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Report it at the airport.",
+            "Send a written claim, fast.",
+            "No answer in 30 days? Escalate."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Airline won't pay?",
+          "name": "Canadian Transportation Agency",
+          "phone": "1-888-222-2592",
+          "rows": [
+            "Free air travel complaints",
+            "Contact the airline first"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Travel trouble? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
+    },
+    {
+      "id": "v35-rent-increase",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "red",
+      "musicStart": 14.87,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Landlord",
+          "messages": [
+            "Rent is going up 8%.",
+            "Starting next month.",
+            "Market rate, sorry.",
+            "Sign or move out."
+          ],
+          "seen": "Seen 10:26 PM",
+          "line": "Rent hike that feels too high?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "It's not",
+          "strike": "up to them alone.",
+          "strikeAt": 13,
+          "after": "Ontario has rules.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "Ontario rent rules",
+          "words": [
+            "2027 guideline: 1.9%",
+            "90 days' written notice",
+            "Once every 12 months",
+            "Newer units may be exempt"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Check the notice: N1 form, 90 days.",
+            "Check the % and the start date.",
+            "Unsure? Ask the LTB."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Ontario tenant?",
+          "name": "Landlord and Tenant Board",
+          "phone": "1-888-332-3234",
+          "rows": [
+            "Above guideline? Needs approval",
+            "Some units are exempt"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Housing problem? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
+    },
+    {
+      "id": "v36-long-term-care",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "blue",
+      "musicStart": 19.11,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Mom",
+          "messages": [
+            "Nobody came when I rang.",
+            "I waited 2 hours.",
+            "My meds were late again.",
+            "Please don't make a fuss."
+          ],
+          "seen": "Seen 8:52 PM",
+          "line": "Worried about care in a home?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "Speaking up is not",
+          "strike": "making a fuss.",
+          "strikeAt": 13,
+          "after": "It's protecting her.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "Report it",
+          "words": [
+            "Harm or neglect?",
+            "Call the ministry",
+            "Free, every day",
+            "You get a tracking number"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Write down dates & what happened.",
+            "Tell the home, or go straight to the ministry.",
+            "Urgent? Call the ACTION Line."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Ontario long-term care",
+          "name": "Family Support & ACTION Line",
+          "phone": "1-866-434-0144",
+          "rows": [
+            "8:30 am – 7 pm, every day",
+            "English and French"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Care problem? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
+    },
+    {
+      "id": "v37-police",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "yellow",
+      "musicStart": 23.34,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Group chat",
+          "messages": [
+            "He wouldn't give his badge #",
+            "Pushed me for asking.",
+            "Took my phone.",
+            "Who do I even tell?"
+          ],
+          "seen": "Seen 1:34 AM",
+          "line": "Problem with a police officer?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "It's not",
+          "strike": "pointless.",
+          "strikeAt": 13,
+          "after": "Officers answer to someone.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "Ontario: LECA",
+          "words": [
+            "Independent agency",
+            "File within 6 months",
+            "Online, mail or in person",
+            "Not anonymous"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Write it down: date, place, badge #.",
+            "Save videos & witness names.",
+            "File within 6 months."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "In Ontario?",
+          "name": "Law Enforcement Complaints Agency",
+          "phone": "1-877-411-4773",
+          "rows": [
+            "Info line, not for filing",
+            "File with the online form"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Police problem? We show you who to contact.",
+          "cta": "Free · 7 languages"
+        }
+      ]
+    },
+    {
+      "id": "v38-doctor-cpso",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "green",
+      "musicStart": 27.58,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Clinic",
+          "messages": [
+            "The doctor is running late.",
+            "You have 5 minutes.",
+            "One issue per visit.",
+            "Next available: March."
+          ],
+          "seen": "Seen 3:58 PM",
+          "line": "Unhappy with a doctor's care?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "It's not",
+          "strike": "just bad luck.",
+          "strikeAt": 13,
+          "after": "Doctors are regulated.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "Ontario: CPSO",
+          "words": [
+            "Care & conduct",
+            "Free to complain",
+            "The doctor is notified",
+            "Can order a caution"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Try raising it with the doctor first.",
+            "Write down dates & what was said.",
+            "Then file with the CPSO."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Ontario patient?",
+          "name": "CPSO",
+          "phone": "1-800-268-7096",
+          "rows": [
+            "Reviews doctors' care & conduct",
+            "Hospital issue? Patient relations"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Health problem? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
+    },
+    {
+      "id": "v39-home-reno",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "red",
+      "musicStart": 31.85,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Contractor",
+          "messages": [
+            "Deposit received 👍",
+            "Starting Monday.",
+            "Delayed. Materials.",
+            "Number not in service."
+          ],
+          "seen": "Seen 7:21 PM",
+          "line": "Contractor took your deposit?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "It's not",
+          "strike": "your fault.",
+          "strikeAt": 13,
+          "after": "You have rights.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "Ontario rules",
+          "words": [
+            "Get a written contract",
+            "Signed at home?",
+            "10 days to cancel",
+            "No cancellation fee"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Keep the contract, receipts & texts.",
+            "Cancel in writing, keep proof.",
+            "Then complain to the province."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Ontario homeowner?",
+          "name": "Consumer Protection Ontario",
+          "phone": "1-800-889-9768",
+          "rows": [
+            "Free complaint help",
+            "They won't call you first"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Home trouble? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
+    },
+    {
+      "id": "v40-condo",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "blue",
+      "musicStart": 36.09,
+      "clear": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          21,
+          0.35
+        ],
+        [
+          28,
+          0.7
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          0.55
+        ]
+      ],
+      "scenes": [
+        {
+          "type": "chat",
+          "at": 0,
+          "until": 10,
+          "scatter": 6,
+          "from": "Condo board",
+          "messages": [
+            "Request received.",
+            "We'll get back to you.",
+            "Records not available.",
+            "Noise is not our issue."
+          ],
+          "seen": "Seen 11:10 AM",
+          "line": "Condo board ignoring you?"
+        },
+        {
+          "type": "title",
+          "at": 10,
+          "until": 16,
+          "pre": "It's not",
+          "strike": "their call alone.",
+          "strikeAt": 13,
+          "after": "There's a tribunal.",
+          "afterAt": 14
+        },
+        {
+          "type": "slams",
+          "at": 16,
+          "until": 22,
+          "kicker": "Condo Authority Tribunal",
+          "words": [
+            "Records requests",
+            "Noise & smells",
+            "Pets & parking",
+            "Online, no court"
+          ]
+        },
+        {
+          "type": "steps",
+          "at": 22,
+          "until": 29,
+          "every": 2,
+          "kicker": "What to do",
+          "items": [
+            "Make a formal records request.",
+            "Give the board 30 days.",
+            "Then file online with the CAT."
+          ]
+        },
+        {
+          "type": "help",
+          "at": 29,
+          "until": 37,
+          "headline": "Ontario condo owner?",
+          "name": "Condominium Authority of Ontario",
+          "phone": "1-844-880-5341",
+          "rows": [
+            "Info line: Mon–Fri, 9–5",
+            "Noise cases: owners only"
+          ]
+        },
+        {
+          "type": "brand",
+          "at": 37,
+          "tagline": "Condo problem? We show you who to contact.",
+          "cta": "Free · Anonymous option"
+        }
+      ]
     }
   ]
 }
