@@ -47,9 +47,19 @@ function withArticle(html, loc, date) {
     publisher: { ...org, logo: { '@type': 'ImageObject', url: ORIGIN + '/icons/icon-512.png' } },
   };
   const block = `<script type="application/ld+json">\n${JSON.stringify(article, null, 2)}\n</script>\n`;
-  if (ARTICLE_RE.test(html)) return html.replace(ARTICLE_RE, () => block);
+  if (ARTICLE_RE.test(html)) return withVisibleDate(html.replace(ARTICLE_RE, () => block), date);
   const at = html.indexOf('<script type="application/ld+json">');
-  return at < 0 ? html : html.slice(0, at) + block + html.slice(at);
+  return withVisibleDate(at < 0 ? html : html.slice(0, at) + block + html.slice(at), date);
+}
+
+// Shows the same date to readers: "· Updated December 16, 2026" at the end of the guide's byline.
+const UPDATED_RE = / · <time class="upd" datetime="[^"]*">Updated [^<]*<\/time>/;
+function withVisibleDate(html, date) {
+  const [y, m, d] = date.split('-').map(Number);
+  const label = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const tag = ` · <time class="upd" datetime="${date}">Updated ${label}</time>`;
+  if (UPDATED_RE.test(html)) return html.replace(UPDATED_RE, () => tag);
+  return html.replace(/(<div class="byline">[\s\S]*?)(<\/div>)/, (all, body, end) => body + tag + end);
 }
 
 let xml = readFileSync(sitemapPath, 'utf8');
