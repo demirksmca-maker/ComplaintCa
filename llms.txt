@@ -14,6 +14,7 @@ Key facts:
 - [All guides](https://www.complaintca.ca/guides/): where to complain, by province and by topic.
 - [Blog](https://www.complaintca.ca/blog/): data and news on complaint backlogs, fraud and consumer rights in Canada.
 - [About](https://www.complaintca.ca/about.html): mission, verification, funding and independence.
+- [Editorial Policy](https://www.complaintca.ca/editorial-policy.html): how guides are sourced, checked, updated and corrected; how AI and ads are handled.
 
 ## Guides
 - [CTA Complaint 2026: Backlog, Wait Times & How to File](https://www.complaintca.ca/guides/airline-complaint-canada-guide.html): Flight delayed or cancelled? Complain to the airline, wait 30 days, then file with the CTA. The backlog is about 97,000 cases; here's how long it takes.
@@ -154,6 +155,7 @@ Key facts:
 
 ## Spanish edition (España)
 - [Complaint CA España](https://www.complaintca.ca/es/): reclamaciones en España, en español: hoja de reclamaciones, OMIC, Banco de España, AESA, Defensor del Pueblo.
+- [Sobre nosotros](https://www.complaintca.ca/es/sobre-nosotros.html): quién está detrás, cómo se comprueban las guías, uso de IA y financiación.
 - [Décimo de Lotería de Navidad falso u online: qué hacer](https://www.complaintca.ca/es/blog/loteria-navidad-decimo-falso-reclamar.html): Compre solo en administraciones o en loteriasyapuestas.es. Si el décimo es falso, avise al banco y denuncie. Premios: 3 meses para cobrar, exentos hasta 40.000 €.
 - [¿Puedo devolver un regalo de Reyes sin ticket?](https://www.complaintca.ca/es/blog/devolver-regalo-reyes-sin-ticket.html): En tienda física manda la política del comercio: la ley no obliga a devolver lo que funciona. Online hay 14 días de desistimiento. Si falla, 3 años de garantía.
 - [¿Se puede devolver un producto comprado en rebajas?](https://www.complaintca.ca/es/blog/devolver-producto-rebajas.html): Si la tienda admite devoluciones el resto del año, no puede cambiarlo en rebajas sin anunciarlo con claridad. Garantía de 3 años y 14 días online, igual que siempre.

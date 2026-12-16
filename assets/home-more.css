@@ -1,0 +1,22 @@
+/* Homepage: content below the first screen (how it works, popular guides, common questions, trust links). */
+.home-more{background:#14071a;border-top:1px solid rgba(244,214,255,.14);color:#e9dcec;font-family:'Inter',sans-serif;line-height:1.6}
+.home-more .hm-in{max-width:760px;margin:0 auto;padding:40px 20px 28px}
+.home-more h2{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:1.1rem;letter-spacing:.04em;color:#f7eef1;margin:0 0 6px}
+.home-more .hm-sub{font-size:.9rem;color:#bfaec4;margin:0 0 18px}
+.home-more section{margin:0 0 40px}
+.home-more ol.hm-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.home-more ol.hm-steps li{counter-increment:s;position:relative;padding:14px 16px 14px 54px;border:1px solid rgba(244,214,255,.16);border-radius:12px;background:rgba(255,255,255,.03);font-size:.92rem;color:#cdbdd1}
+.home-more ol.hm-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 .8rem Cinzel,Georgia,serif;color:#fff;background:linear-gradient(155deg,#8a5cf6,#be185d)}
+.home-more ol.hm-steps b{display:block;color:#f7eef1;font-weight:600;margin-bottom:2px}
+.home-more ul.hm-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.home-more ul.hm-grid a{display:block;height:100%;box-sizing:border-box;padding:13px 15px;border:1px solid rgba(244,214,255,.16);border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .15s,background .15s}
+.home-more ul.hm-grid a:hover,.home-more ul.hm-grid a:focus-visible{border-color:rgba(216,180,254,.55);background:rgba(138,92,246,.08)}
+.home-more ul.hm-grid b{display:block;color:#f7eef1;font-weight:600;font-size:.92rem}
+.home-more ul.hm-grid span{display:block;color:#bfaec4;font-size:.82rem;margin-top:2px}
+.home-more .hm-all{display:inline-block;margin-top:14px;color:#d8b4fe;font-size:.88rem;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(216,180,254,.45)}
+.home-more .hm-note{font-size:.85rem;color:#bfaec4;border-left:2px solid #d8b4fe;padding:4px 0 4px 14px;margin:0}
+.home-more .hm-note a{color:#d8b4fe}
+.home-more footer.hm-foot{border-top:1px solid rgba(244,214,255,.14);padding:22px 20px 30px;text-align:center;font-size:.78rem;color:#a593aa}
+.home-more footer.hm-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-bottom:8px}
+.home-more footer.hm-foot a{color:#cdbdd1;text-decoration:none}
+.home-more footer.hm-foot a:hover{text-decoration:underline}
