@@ -40,6 +40,8 @@ for (const f of pages) {
   if (!html.includes(`<link rel="canonical" href="${url}">`)) fail(rel, 'canonical does not match file name');
   if (!html.includes('id="info"')) fail(rel, 'missing #info section');
   if (!/href="\/blog\//.test(html)) fail(rel, 'no link to the blog');
+  // AI answer format: numbered steps (who to contact, what to send, how long) in the readable section.
+  if (!/<ol[\s>]/.test(html.split('id="info"')[1] || '')) fail(rel, 'no numbered steps (<ol>) in #info');
   if (!index.includes(`/guides/${f}`)) fail(rel, 'not listed in guides/index.html');
   if (!sitemap.includes(`<loc>${url}</loc>`)) fail(rel, 'not in sitemap.xml');
 
