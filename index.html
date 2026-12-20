@@ -1125,7 +1125,7 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
           Save your reference number to track your complaint status in the <strong style="color:var(--text)">"Track My Complaint"</strong> section.
         </div>
         <br>
-        <button onclick="mvOpen(document.getElementById('ref-disp')?document.getElementById('ref-disp').textContent:'')" id="suc-mv-btn" style="width:100%;background:linear-gradient(135deg,#851aa0,#520f47);color:#fff;border:none;border-radius:10px;padding:13px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:Cinzel,serif;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">🏛️ Milletvekiline İlet</button>
+        <button onclick="mvOpen(document.getElementById('ref-disp')?document.getElementById('ref-disp').textContent:'')" id="suc-mv-btn" style="width:100%;background:linear-gradient(135deg,#851aa0,#520f47);color:#fff;border:none;border-radius:10px;padding:13px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:Cinzel,serif;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">🏛️ Forward to Representative</button>
         <button class="newbtn" onclick="resetForm()" id="a-sucn">Submit Another</button>
       </div>
     </div>
@@ -1152,15 +1152,15 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
 
         <!-- MİLLETVEKİLİ BUL -->
         <div class="card" style="margin-top:16px;background:linear-gradient(135deg,rgba(154,77,232,.08),rgba(154,77,232,.06));border:1.5px solid var(--border)">
-          <div class="ct"><div class="ci">🏛️</div><span id="mv-card-t">Temsilcinize Ulaşın</span></div>
-          <div id="mv-card-s" style="font-size:.78rem;color:var(--sub);line-height:1.5;margin-bottom:12px">Şikayetiniz çözülmediyse, bölgenizin milletvekiline (MP / MPP) ileterek baskı oluşturabilirsiniz.</div>
+          <div class="ct"><div class="ci">🏛️</div><span id="mv-card-t">Reach Your Representative</span></div>
+          <div id="mv-card-s" style="font-size:.78rem;color:var(--sub);line-height:1.5;margin-bottom:12px">If your complaint wasn't resolved, you can escalate it to your local MP / MPP for pressure.</div>
           <button id="mv-card-btn" onclick="mvOpen(document.getElementById('trk-inp')?document.getElementById('trk-inp').value:'')" style="width:100%;background:linear-gradient(135deg,#851aa0,#520f47);color:#fff;border:none;border-radius:10px;padding:13px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:Cinzel,serif;text-transform:uppercase;letter-spacing:.5px">🔎 Milletvekili Bul</button>
         </div>
 
         <!-- PUBLIC FEED -->
         <div class="card" id="trk-feed-card" style="margin-top:16px">
-          <div class="ct"><div class="ci">🌍</div><span id="feed-card-t">Son Şikayetler (Canlı Akış)</span></div>
-          <div id="trk-complaint-feed"><div class="empty">Yükleniyor...</div></div>
+          <div class="ct"><div class="ci">🌍</div><span id="feed-card-t">Recent Complaints (Live Feed)</span></div>
+          <div id="trk-complaint-feed"><div class="empty">Loading...</div></div>
         </div>
       </div>
 
@@ -1176,7 +1176,7 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
               <div id="li-signedin-name" style="font-weight:700;color:var(--text);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
               <div id="li-signedin-email" style="font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
             </div>
-            <button onclick="doLogout()" id="li-logout-btn" style="flex-shrink:0;background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:7px 12px;font-size:.72rem;font-weight:600;cursor:pointer">Çıkış</button>
+            <button onclick="doLogout()" id="li-logout-btn" style="flex-shrink:0;background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:7px 12px;font-size:.72rem;font-weight:600;cursor:pointer">Log out</button>
           </div>
           <div style="display:flex;gap:8px;margin-bottom:16px">
             <input type="text" id="hs-trk-inp" placeholder="VC-2026-XXXXXX" style="margin-bottom:0;flex:1;text-transform:uppercase;font-size:.8rem;padding:9px 12px">
@@ -1200,7 +1200,7 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
   <span id="google-si-label">Sign in with Google</span>
 </button>
         <div style="text-align:center;margin-top:16px;font-size:.78rem;color:var(--muted)">
-          Hesabın yok mu? <a onclick="switchAuthTab('signup')" style="color:var(--blue);font-weight:600;cursor:pointer">Hesap oluştur</a>
+          Don't have an account? <a onclick="switchAuthTab('signup')" style="color:var(--blue);font-weight:600;cursor:pointer">Create one</a>
         </div>
         </div><!-- /login-guest-block -->
         <div id="user-complaints" style="display:none">
@@ -1228,7 +1228,7 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
   <span>Sign up with Google</span>
 </button>
         <div style="text-align:center;margin-top:16px;font-size:.78rem;color:var(--muted)">
-          Zaten hesabın var mı? <a onclick="switchAuthTab('login')" style="color:var(--blue);font-weight:600;cursor:pointer">Giriş yap</a>
+          Already have an account? <a onclick="switchAuthTab('login')" style="color:var(--blue);font-weight:600;cursor:pointer">Sign in</a>
         </div>
       </div>
 
@@ -1532,8 +1532,8 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
     <div id="view-verify" style="display:none">
       <div class="vfy-container">
         <div class="vfy-header">
-          <h2 id="vfy-title">Güvenli Belge Doğrulama Merkezi</h2>
-          <p id="vfy-sub">Şüpheli e-posta veya belgelerinizi yükleyin. Analiz cihazınızda gerçekleşir, sunucuda hiçbir veri depolanmaz.</p>
+          <h2 id="vfy-title">Secure Document Verification Center</h2>
+          <p id="vfy-sub">Upload your suspicious email or documents. Analysis happens on your device — no data is stored on the server.</p>
         </div>
 
         <div class="vfy-note-wrap">
@@ -1552,20 +1552,20 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
               <line x1="36.5" y1="36.5" x2="43" y2="43" stroke="#cfb0e8" stroke-width="2" stroke-linecap="round"/>
             </svg>
             <h3 id="vfy-drop-title">Belgeyi Buraya Sürükleyin veya Seçin</h3>
-            <p style="color:#A0AABF;font-size:.85em" id="vfy-drop-sub">PNG, JPG veya PDF · Analiz Claude AI ile yapılır</p>
+            <p style="color:#A0AABF;font-size:.85em" id="vfy-drop-sub">PNG, JPG or PDF · Analysis powered by Claude AI</p>
           </div>
         </div>
         <input type="file" id="vfy-file-input" accept="image/*,application/pdf" style="display:none" onchange="vfyHandleFile(this)">
 
         <div class="vfy-ai-status" id="vfy-feedback">
           <div class="vfy-ai-title" id="vfy-ai-title">Asya & Claude AI Analiz Raporu</div>
-          <div id="vfy-text">Belge taranıyor... Lütfen bekleyin.</div>
+          <div id="vfy-text">Scanning document... Please wait.</div>
         </div>
 
         <button class="vfy-action-btn" id="vfy-legal-action-btn" onclick="createLegalPetition(_vfyFile?_vfyFile.name:'belge', 'resmi.kurum@canada.ca')">
-          <span id="vfy-action-lbl">Bilgi Edinme Hakkı Kanunu Kapsamında Kuruma Teyit Sor</span>
+          <span id="vfy-action-lbl">Request Confirmation from the Institution Under the Access to Information Act</span>
         </button>
-        <button class="vfy-action-btn" id="vfy-transfer-btn" style="background:linear-gradient(155deg,#9e3dff,#a61cc9);margin-top:8px" onclick="transferToComplaint()">📋 Bu bulguyu şikayet formuna aktar</button>
+        <button class="vfy-action-btn" id="vfy-transfer-btn" style="background:linear-gradient(155deg,#9e3dff,#a61cc9);margin-top:8px" onclick="transferToComplaint()">📋 Move this finding to the complaint form</button>
       </div>
     </div>
 
@@ -5663,19 +5663,19 @@ if('serviceWorker' in navigator){
       <button onclick="mvClose()" style="background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:.85rem">✕</button>
     </div>
     <div style="background:linear-gradient(135deg,#4f135e,#851aa0);padding:12px 18px;text-align:center;border-bottom:1px solid rgba(207,177,231,.25)">
-      <div id="mv-quote" style="font-family:Cinzel,serif;text-transform:uppercase;color:#fff;font-size:.82rem;font-style:italic;line-height:1.4">"Adalet, diğer tüm erdemlerin kaynağıdır."</div>
+      <div id="mv-quote" style="font-family:Cinzel,serif;text-transform:uppercase;color:#fff;font-size:.82rem;font-style:italic;line-height:1.4">"Justice is the source of all the other virtues."</div>
       <div style="font-family:Cinzel,serif;text-transform:uppercase;color:#cfb1e7;font-size:.62rem;font-weight:600;letter-spacing:1.5px;margin-top:5px">— MARCUS AURELIUS</div>
     </div>
     <div style="padding:16px 18px;flex:1;overflow-y:auto">
       <label id="mv-addr-lbl" style="font-size:.78rem;font-weight:600;color:var(--text);display:block;margin-bottom:6px">Adresiniz</label>
      <div style="display:flex;gap:8px">
             <div style="position:relative;flex:1">
-              <input type="text" id="mv-postal" placeholder="örn. 123 Queen St W, Toronto, ON" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:12px;font-size:.95rem;outline:none;margin-bottom:0" oninput="_mvLocDebounce()" onkeydown="if(event.key==='Enter')mvSearch()">
+              <input type="text" id="mv-postal" placeholder="e.g. M5V 2T6  (best) — or a full street address" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:12px;font-size:.95rem;outline:none;margin-bottom:0" oninput="_mvLocDebounce()" onkeydown="if(event.key==='Enter')mvSearch()">
               <div class="loc-dropdown" id="mv-dropdown"></div>
             </div>
             <button onclick="mvSearch()" id="mv-go" style="background:linear-gradient(135deg,#851aa0,#520f47);color:#fff;border:none;border-radius:10px;padding:12px 20px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:Cinzel,serif;text-transform:uppercase;letter-spacing:.5px">Bul</button>
           </div>
-      <div id="mv-hint" style="font-size:.68rem;color:var(--muted);margin-top:6px">Cadde, şehir ve eyaleti yazın. Federal (MP) ve eyalet (MPP/MLA) temsilcileriniz listelenir.</div>
+      <div id="mv-hint" style="font-size:.68rem;color:var(--muted);margin-top:6px">A postal code (e.g. M5V 2T6) gives the most accurate result. A full street address also works. Federal (MP) and provincial (MPP/MLA) representatives will be listed.</div>
       <div id="mv-results" style="margin-top:16px"></div>
     </div>
   </div>
