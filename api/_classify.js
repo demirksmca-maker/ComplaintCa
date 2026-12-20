@@ -21,7 +21,7 @@ async function claude(sys, user) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 300, temperature: 0, system: sys, messages: [{ role: 'user', content: user }] }),
+    body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 300, system: sys, messages: [{ role: 'user', content: user }] }),
   });
   const d = await r.json();
   if (d.error) return null;
@@ -32,7 +32,7 @@ async function claude(sys, user) {
 export async function classify(desc) {
   const sys = categoryPrompt(), user = '<complaint>\n' + desc + '\n</complaint>';
   let raw = null;
-  try { raw = await groq(sys, user); } catch {}
+  // Groq is switched off for now (Dec 2026): Claude only.
   if (!raw) { try { raw = await claude(sys, user); } catch {} }
   if (!raw) return null;
   const m = raw.match(/\{[\s\S]*\}/);

@@ -1224,7 +1224,8 @@
       return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }); });
     };
-    return post('/api/groq-proxy', { model: 'llama-3.1-8b-instant', max_tokens: max, temperature: 0, messages: [{ role: 'system', content: sys }, { role: 'user', content: text }] })
+    // Groq kapalı (Ara 2026): doğrudan Claude.
+    return Promise.resolve({})
       .then(function (d) {
         var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
         if (t) return t;

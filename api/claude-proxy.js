@@ -9,7 +9,9 @@ export default async function handler(req, res) {
     if (await isRateLimited(ip, { limit: 10, windowMs: 60000, bucket: 'claude-proxy' })) {
       return res.status(429).json({ error: 'Çok fazla istek, biraz bekle.' });
     }
-    const body = { model: 'claude-sonnet-5-5', ...req.body };
+    // Sonnet 5.5 rejects temperature/top_p/top_k, so drop them; the model is fixed here.
+    const { model, temperature, top_p, top_k, ...rest } = req.body || {};
+    const body = { ...rest, model: 'claude-sonnet-5-5' };
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {

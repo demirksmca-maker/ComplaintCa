@@ -4,7 +4,7 @@ import handler from './complaint.js';
 import { mailSecret, mailPass } from './_mailcode.js';
 import { validate, genRef, getAuthorities, getChain, buildRecord, toFirestore, titleFromDesc, replyAddress, parseReplyAddress, adminEmail } from './_complaint-core.js';
 
-const ENV = ['TURNSTILE_SECRET_KEY', 'GROQ_API_KEY', 'BREVO_API_KEY', 'COMPLAINT_LIVE', 'COMPLAINT_PILOT_TO', 'REPLY_SECRET', 'REPLY_DOMAIN', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'MAIL_CODE_SECRET'];
+const ENV = ['TURNSTILE_SECRET_KEY', 'GROQ_API_KEY', 'ANTHROPIC_API_KEY', 'BREVO_API_KEY', 'COMPLAINT_LIVE', 'COMPLAINT_PILOT_TO', 'REPLY_SECRET', 'REPLY_DOMAIN', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'MAIL_CODE_SECRET'];
 let saved, calls, ipN = 0;
 
 function mockFetch({ firestoreStatus = 200 } = {}) {
@@ -13,7 +13,7 @@ function mockFetch({ firestoreStatus = 200 } = {}) {
     calls.push({ url: String(url), body: opts.body });
     if (String(url).includes('firestore.googleapis.com')) return new Response('{}', { status: firestoreStatus });
     if (String(url).includes('api.brevo.com')) return new Response('{"messageId":"x"}', { status: 201 });
-    if (String(url).includes('api.groq.com')) return Response.json({ choices: [{ message: { content: '{"group":"landlord","category":"repairs","priority":"medium","confidence":0.9}' } }] });
+    if (String(url).includes('api.anthropic.com')) { assert.ok(!('temperature' in JSON.parse(opts.body))); return Response.json({ content: [{ type: 'text', text: '{"group":"landlord","category":"repairs","priority":"medium","confidence":0.9}' }] }); }
     throw new Error('unexpected fetch ' + url);
   };
 }
@@ -101,7 +101,7 @@ describe('POST /api/complaint', () => {
     assert.equal(code, 502); assert.equal(data.error, 'save_failed');
   });
   test('classifies category with AI when not given', async () => {
-    mockFetch(); process.env.GROQ_API_KEY = 'g';
+    mockFetch(); process.env.ANTHROPIC_API_KEY = 'g';
     const { data } = await call(good());
     assert.equal(data.category, 'repairs');
   });
@@ -168,20 +168,20 @@ describe('POST /api/classify (live classifier parity)', () => {
     return new Promise(r => { const res = { code:0, status(c){ this.code = c; return this; }, json(d){ r({ code:this.code, data:d }); } };
       h({ method:'POST', body, headers:{ 'x-forwarded-for':'10.9.0.' + (++ipN) } }, res); }); };
   test('valid answer → group, label, icon and AI priority', async () => {
-    mockFetch(); process.env.GROQ_API_KEY = 'g';
+    mockFetch(); process.env.ANTHROPIC_API_KEY = 'g';
     const { code, data } = await run({ desc:'My landlord has not fixed the heating for weeks.' });
     assert.equal(code, 200); assert.equal(data.group, 'landlord'); assert.equal(data.category, 'repairs');
     assert.equal(data.label, 'Repairs'); assert.equal(data.priority, 'medium'); assert.equal(data.support, false);
   });
   test('low confidence falls back to Other, like the live form', async () => {
-    calls = []; process.env.GROQ_API_KEY = 'g';
-    globalThis.fetch = async () => Response.json({ choices:[{ message:{ content:'{"group":"landlord","category":"repairs","priority":"high","confidence":0.3}' } }] });
+    calls = []; process.env.ANTHROPIC_API_KEY = 'g';
+    globalThis.fetch = async () => Response.json({ content:[{ type:'text', text:'{"group":"landlord","category":"repairs","priority":"high","confidence":0.3}' }] });
     const { data } = await run({ desc:'something odd happened' });
     assert.equal(data.group, 'other'); assert.equal(data.category, 'other'); assert.equal(data.priority, 'high');
   });
   test('workplace harassment asks for the support screen', async () => {
-    process.env.GROQ_API_KEY = 'g';
-    globalThis.fetch = async () => Response.json({ choices:[{ message:{ content:'{"group":"employer","category":"harassment","priority":"high","confidence":0.9}' } }] });
+    process.env.ANTHROPIC_API_KEY = 'g';
+    globalThis.fetch = async () => Response.json({ content:[{ type:'text', text:'{"group":"employer","category":"harassment","priority":"high","confidence":0.9}' }] });
     const { data } = await run({ desc:'My manager harasses me every day.' });
     assert.equal(data.support, true);
   });

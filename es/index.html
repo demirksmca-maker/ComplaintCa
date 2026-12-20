@@ -3659,6 +3659,7 @@ async function _aiClassify(sys,userMsg,opts){
   var groqBody={model:'llama-3.1-8b-instant',max_tokens:maxTok,temperature:0,messages:[{role:'system',content:sys},{role:'user',content:userMsg}]};
   if(opts.json) groqBody.response_format={type:'json_object'};
   try{
+    throw new Error('groq off'); // Groq kapalı (Ara 2026): doğrudan Claude
     var r=await fetch('/api/groq-proxy',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -4909,6 +4910,7 @@ async function _aAskClaude(userMsg){
     // Günlük sohbet: önce ücretsiz Groq, başarısız olursa Claude'a düş.
     let reply;
     try{
+      throw new Error('groq off'); // Groq kapalı (Ara 2026): doğrudan Claude
       const res=await fetch('/api/groq-proxy',{
         method:'POST',
         headers:{'Content-Type':'application/json'},

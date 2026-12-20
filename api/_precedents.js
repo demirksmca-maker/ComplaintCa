@@ -156,7 +156,8 @@ export async function precedentsFor(id, idToken, ref = '') {
   const saved = await loadSaved(id);
   if (saved) { cache.set(id, saved); return saved; }
   let res = null;
-  try { res = await groqSearch(c); } catch (e) { console.error('precedents: groq failed:', e.message); }
+  // Groq is switched off for now (Dec 2026): Claude only.
+  if (false) try { res = await groqSearch(c); } catch (e) { console.error('precedents: groq failed:', e.message); }
   if (!res || !verify(res.list, res.found).decisions.length) {
     try { const alt = await claudeSearch(c); if (!res || verify(alt.list, alt.found).decisions.length) res = alt; }
     catch (e) { console.error('precedents: claude failed:', e.message); }

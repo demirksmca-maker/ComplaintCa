@@ -17,6 +17,7 @@ async function askAsyaGuide(){
   try{
     var out;
     try{
+      throw new Error('groq off'); // Groq kapalı (Ara 2026): doğrudan Claude
       var r=await fetch('/api/groq-proxy',{
         method:'POST',
         headers:{'Content-Type':'application/json'},
