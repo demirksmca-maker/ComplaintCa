@@ -2,6 +2,7 @@
 .home-more{background:#14071a;border-top:1px solid rgba(244,214,255,.14);color:#e9dcec;font-family:'Inter',sans-serif;line-height:1.6}
 .home-more .hm-in{max-width:760px;margin:0 auto;padding:40px 20px 28px}
 .home-more h2{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:1.1rem;letter-spacing:.04em;color:#f7eef1;margin:0 0 6px}
+.home-more .hm-p{font-size:.95rem;color:#e0d2e4;margin:0 0 14px}
 .home-more .hm-sub{font-size:.9rem;color:#bfaec4;margin:0 0 18px}
 .home-more section{margin:0 0 40px}
 .home-more ol.hm-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
