@@ -112,6 +112,19 @@ export async function kPage(req, res) {
   try {
     const raw = await key(), id = device(req.headers.cookie, raw);
     if (rest) {
+      if (process.env.VERCEL_ENV === 'preview' && rest === 'deneme') { // test branch only, never merged
+        const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim(), t = Math.floor(Date.now() / 1000 / IP_WINDOW);
+        await redis(['DEL', `${space()}:ip:${ip}:${t}`], ['DEL', `${space()}:day:${Math.floor(Date.now() / 86400000)}`], ['DEL', `${space()}:pw`]); seen.t = 0;
+        return html(200, `<!DOCTYPE html><title>deneme</title><p id="l"></p><pre id="o"></pre><script>
+const o=document.getElementById('o'),say=(n,ok,x)=>{o.textContent+=(ok?'OK  ':'BAD ')+n+' '+x+'\\n'};
+const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).join(''),V='${(await list()).v}/';
+(async()=>{try{let r=await fetch(V+'Karanlik-koy.apk');say('app shut without passcode',r.status===401,r.status);
+r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});let t=await r.text();say('game page has 2 buttons',t.split('class="apk"').length===3,r.status);
+r=await fetch(V+'Karanlik-koy.apk',{cache:'no-store'});const b=await r.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+say('app opens, same bytes',r.ok&&h==='51de5f5e2b96d60c0e3751ba7b2e1b85f317e8e0b851a2791605ae02d281681d',r.status+' '+b.byteLength+' '+r.headers.get('content-type')+' | '+r.headers.get('content-disposition')+' | '+r.headers.get('content-encoding'));
+document.getElementById('l').innerHTML='<a href="./">sayfa</a> <a href="'+V+'deneme.html">secim</a>';say('END',true,'')}catch(e){say('error',false,e)}})()
+</script>`);
+      }
       if (rest === 'key') return text(200, publicHalf(raw));
       if (!id || req.method === 'POST' || (await record())?.id !== id) return text(401, 'Locked');
       const all = await list(), [v, ...name] = rest.split('/'), f = Object.hasOwn(all.files, name.join('/')) && all.files[name.join('/')];
