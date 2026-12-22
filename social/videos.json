@@ -1511,6 +1511,153 @@
           "cta": "Free · Anonymous option"
         }
       ]
+    },
+    {
+      "id": "v41-bank-obsi",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "green",
+      "musicStart": 4.29,
+      "clear": [[0, 0], [15, 0], [21, 0.35], [28, 0.7], [29, 1], [36, 1], [37, 0.55]],
+      "scenes": [
+        { "type": "chat", "at": 0, "until": 10, "scatter": 6, "from": "Your bank",
+          "messages": ["Your dispute is closed.", "Charge stands: $1,240", "We can't help further.", "Have a nice day 🙂"],
+          "seen": "Seen 2:15 PM", "line": "Your bank said no?" },
+        { "type": "title", "at": 10, "until": 16, "pre": "It's not", "strike": "the last word.", "strikeAt": 13, "after": "Go to OBSI.", "afterAt": 14 },
+        { "type": "slams", "at": 16, "until": 22, "kicker": "Know the rules",
+          "words": ["Bank first: up to 56 days", "Then OBSI: free", "Up to $350,000", "180 days to file"] },
+        { "type": "steps", "at": 22, "until": 29, "every": 2, "kicker": "What to do",
+          "items": ["Complain to your bank in writing.", "Get its final answer.", "Send it to OBSI within 180 days."] },
+        { "type": "help", "at": 29, "until": 37, "headline": "Still stuck?", "name": "OBSI · Banking ombudsman",
+          "phone": "Free review", "rows": ["Banks must take part", "Aims to finish in 120 days"] },
+        { "type": "brand", "at": 37, "tagline": "Bank problem? We show you who to contact.", "cta": "Free · Anonymous option" }
+      ]
+    },
+    {
+      "id": "v42-human-rights",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "yellow",
+      "musicStart": 8.48,
+      "clear": [[0, 0], [15, 0], [21, 0.35], [28, 0.7], [29, 1], [36, 1], [37, 0.55]],
+      "scenes": [
+        { "type": "chat", "at": 0, "until": 10, "scatter": 6, "from": "Manager",
+          "messages": ["We went with someone else.", "You wouldn't fit in here.", "Maybe after the baby?", "Let's keep this informal."],
+          "seen": "Seen 5:02 PM", "line": "Treated unfairly?" },
+        { "type": "title", "at": 10, "until": 16, "pre": "It's not just", "strike": "office politics.", "strikeAt": 13, "after": "It may be discrimination.", "afterAt": 14 },
+        { "type": "slams", "at": 16, "until": 22, "kicker": "It can happen",
+          "words": ["At work.", "Renting a home.", "In a store or service.", "Age, race, disability…"] },
+        { "type": "steps", "at": 22, "until": 29, "every": 2, "kicker": "What to do",
+          "items": ["Write down what was said, and when.", "Save emails, texts & names.", "File within 1 year."] },
+        { "type": "help", "at": 29, "until": 37, "headline": "Who handles it?", "name": "Human Rights Tribunal of Ontario",
+          "phone": "1-866-598-0322", "rows": ["Federal employer? CHRC 1-888-214-1090", "Other provinces: your own body"] },
+        { "type": "brand", "at": 37, "tagline": "Treated unfairly? We show you who to contact.", "cta": "Free · Anonymous option" }
+      ]
+    },
+    {
+      "id": "v43-immigration",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "red",
+      "musicStart": 12.75,
+      "clear": [[0, 0], [15, 0], [21, 0.35], [28, 0.7], [29, 1], [36, 1], [37, 0.55]],
+      "scenes": [
+        { "type": "chat", "at": 0, "until": 10, "scatter": 6, "from": "Application status",
+          "messages": ["Status: In progress", "Still in progress…", "Processing times updated", "Still in progress (day 412)"],
+          "seen": "Seen 9:30 AM", "line": "Application stuck?" },
+        { "type": "title", "at": 10, "until": 16, "pre": "It's not just", "strike": "a long line.", "strikeAt": 13, "after": "You can escalate.", "afterAt": 14 },
+        { "type": "slams", "at": 16, "until": 22, "kicker": "Escalate step by step",
+          "words": ["Check processing times.", "Case Specific Enquiry.", "Ask your MP's office.", "Get your GCMS notes."] },
+        { "type": "steps", "at": 22, "until": 29, "every": 2, "kicker": "What to do",
+          "items": ["Wait until you pass the posted time.", "Send a Case Specific Enquiry.", "Still stuck? Contact your MP."] },
+        { "type": "help", "at": 29, "until": 37, "headline": "Bad consultant?", "name": "Immigration consultants' College (CICC)",
+          "phone": "Report to CICC", "rows": ["The College, not IRCC", "Last resort: Federal Court, with a lawyer"] },
+        { "type": "brand", "at": 37, "tagline": "Immigration stuck? We show you who to contact.", "cta": "Free · Anonymous option" }
+      ]
+    },
+    {
+      "id": "v44-free-legal-help",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "blue",
+      "musicStart": 16.95,
+      "clear": [[0, 0], [15, 0], [21, 0.35], [28, 0.7], [29, 1], [36, 1], [37, 0.55]],
+      "scenes": [
+        { "type": "chat", "at": 0, "until": 10, "scatter": 6, "from": "Law office",
+          "messages": ["Consultation: $350/hr", "Retainer: $5,000", "We need it upfront.", "Can't afford it? Sorry."],
+          "seen": "Seen 11:20 AM", "line": "Need a lawyer, no money?" },
+        { "type": "title", "at": 10, "until": 16, "pre": "It's not", "strike": "for the rich.", "strikeAt": 13, "after": "Free help exists.", "afterAt": 14 },
+        { "type": "slams", "at": 16, "until": 22, "kicker": "Where to look",
+          "words": ["Law Society Referral", "Short first consult", "Legal aid: income-based", "Pro bono: volunteer lawyers"] },
+        { "type": "steps", "at": 22, "until": 29, "every": 2, "kicker": "What to do",
+          "items": ["Name your issue: family, housing, work…", "Check legal aid eligibility.", "No luck? Try a referral or pro bono."] },
+        { "type": "help", "at": 29, "until": 37, "headline": "Who pays?", "name": "Legal aid",
+          "phone": "Free or low-cost", "rows": ["Mostly criminal, family, immigration", "Provincial, based on income"] },
+        { "type": "brand", "at": 37, "tagline": "Legal trouble? We show you who to contact.", "cta": "Free · Anonymous option" }
+      ]
+    },
+    {
+      "id": "v45-code-scam",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "green",
+      "musicStart": 21.24,
+      "clear": [[0, 0], [15, 0], [21, 0.35], [28, 0.7], [29, 1], [36, 1], [37, 0.55]],
+      "scenes": [
+        { "type": "chat", "at": 0, "until": 10, "scatter": 6, "from": "Bank Support",
+          "messages": ["We noticed unusual activity.", "We sent you a code.", "Read it to me to verify.", "Quick, or your account locks."],
+          "seen": "Seen 7:41 PM", "line": "Asked for your code?" },
+        { "type": "title", "at": 10, "until": 16, "pre": "It's not", "strike": "real support.", "strikeAt": 13, "after": "Hang up.", "afterAt": 14 },
+        { "type": "slams", "at": 16, "until": 22, "kicker": "Red flags",
+          "words": ["Read me the code.", "Pay with gift cards.", "Arrest threats.", "Act now!"] },
+        { "type": "steps", "at": 22, "until": 29, "every": 2, "kicker": "What to do",
+          "items": ["Hang up. Don't share the code.", "Call the number on your card.", "Report it to the Anti-Fraud Centre."] },
+        { "type": "help", "at": 29, "until": 37, "headline": "Report it.", "name": "Canadian Anti-Fraud Centre",
+          "phone": "1-888-495-8501", "rows": ["Real CRA line: 1-800-959-8281", "Never use numbers from the message"] },
+        { "type": "brand", "at": 37, "tagline": "Not sure it's real? We show you who to contact.", "cta": "Free · Anonymous option" }
+      ]
+    },
+    {
+      "id": "v46-find-mp",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "yellow",
+      "musicStart": 25.42,
+      "clear": [[0, 0], [15, 0], [21, 0.35], [28, 0.7], [29, 1], [36, 1], [37, 0.55]],
+      "scenes": [
+        { "type": "chat", "at": 0, "until": 10, "scatter": 6, "from": "Government office",
+          "messages": ["Your file is under review.", "Please call back later.", "Your file is under review.", "Ticket closed."],
+          "seen": "Seen 3:58 PM", "line": "Stuck with a government office?" },
+        { "type": "title", "at": 10, "until": 16, "pre": "It's not just", "strike": "red tape.", "strikeAt": 13, "after": "Call your MP.", "afterAt": 14 },
+        { "type": "slams", "at": 16, "until": 22, "kicker": "Who's who",
+          "words": ["Federal: MP", "Ontario: MPP", "Quebec: MNA", "Most provinces: MLA"] },
+        { "type": "steps", "at": 22, "until": 29, "every": 2, "kicker": "What to do",
+          "items": ["Enter your postal code.", "Find your MP or MPP.", "Ask their office to escalate your file."] },
+        { "type": "help", "at": 29, "until": 37, "headline": "What they can do", "name": "Your MP's office",
+          "phone": "Escalate a file", "rows": ["They can't override a decision", "But they can push a stuck file"] },
+        { "type": "brand", "at": 37, "tagline": "Find your representative on ComplaintCA.", "cta": "Free · Anonymous option" }
+      ]
+    },
+    {
+      "id": "v47-employment",
+      "template": "scenes",
+      "dur": 30,
+      "accent": "red",
+      "musicStart": 33.99,
+      "clear": [[0, 0], [15, 0], [21, 0.35], [28, 0.7], [29, 1], [36, 1], [37, 0.55]],
+      "scenes": [
+        { "type": "chat", "at": 0, "until": 10, "scatter": 6, "from": "Boss",
+          "messages": ["Stay late again tonight?", "Overtime? Not this month.", "Vacation pay? Next year.", "Don't tell HR."],
+          "seen": "Seen 10:12 PM", "line": "Not getting paid right?" },
+        { "type": "title", "at": 10, "until": 16, "pre": "It's not just", "strike": "how jobs are.", "strikeAt": 13, "after": "You have rights.", "afterAt": 14 },
+        { "type": "slams", "at": 16, "until": 22, "kicker": "Who handles it",
+          "words": ["Bank, airline, telecom? Federal", "Everyone else? Province", "Ontario: ESIC", "Harassment? Human rights"] },
+        { "type": "steps", "at": 22, "until": 29, "every": 2, "kicker": "What to do",
+          "items": ["Keep pay stubs & hours.", "Ask your employer in writing.", "No fix? File a claim."] },
+        { "type": "help", "at": 29, "until": 37, "headline": "Ontario worker?", "name": "Employment Standards Information Centre",
+          "phone": "1-800-531-5551", "rows": ["Federal employer: 1-800-641-4049", "Filing is free"] },
+        { "type": "brand", "at": 37, "tagline": "Work problem? We show you who to contact.", "cta": "Free · Anonymous option" }
+      ]
     }
   ]
 }
