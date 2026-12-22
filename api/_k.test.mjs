@@ -16,7 +16,7 @@ const seal = text => {
 const dir = mkdtempSync(join(tmpdir(), 'k-')); mkdirSync(join(dir, 'data', 'k'), { recursive: true });
 const put = (n, s) => writeFileSync(join(dir, 'data', 'k', n + '.bin'), seal(s));
 put('aa', '<!DOCTYPE html><html><head><title>oyun</title></head></html>'); put('bb', 'let a = 1');
-put('index', JSON.stringify({ v: 'v1', page: 'aa', files: { 'main.js': { b: 'bb', t: 'text/javascript' } } }));
+put('index', JSON.stringify({ v: 'v1', page: 'aa', files: { 'main.js': { b: 'bb', t: 'text/javascript' }, 'x.zip': { b: 'bb', t: 'application/zip', n: 'x.zip' } } }));
 const cwd = process.cwd(); process.chdir(dir);
 const PATH = 'Abcdefghijklmnopqrstuvwx';
 const KEY = privateKey.export({ format: 'der', type: 'pkcs8' }).subarray(-32).toString('base64');
@@ -69,6 +69,10 @@ test('files stay shut before and after the passcode is chosen; the owner gets in
   assert.match(page.body, /<base href="\/k\/Abcdefghijklmnopqrstuvwx\/v1\/">/);
   const js = await ask(PATH + '/v1/main.js', { cookie: jar(set) });
   assert.equal(js.body, 'let a = 1'); assert.match(js.h['cache-control'], /^private/);
+  assert.equal(js.h['content-disposition'], undefined);
+  assert.equal((await ask(PATH + '/v1/x.zip')).code, 401);
+  const zip = await ask(PATH + '/v1/x.zip', { cookie: jar(set) });
+  assert.equal(zip.h['content-type'], 'application/zip'); assert.equal(zip.h['content-disposition'], 'attachment; filename="x.zip"');
   for (const n of ['v1/none.js', 'v1/../index', 'v1/constructor', 'v1/__proto__']) assert.equal((await ask(PATH + '/' + n, { cookie: jar(set) })).code, 404);
   const [a, b, c] = jar(set).split('.');
   for (const bad of [`${a}.${b}.${c.slice(0, -2)}xx`, `k_dev=9999999999.${b}.${c}`, 'k_dev=1.a.b']) assert.equal((await ask(PATH + '/v1/main.js', { cookie: bad })).code, 401);
