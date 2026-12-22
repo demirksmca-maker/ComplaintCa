@@ -23,7 +23,8 @@
 // stateless agents run. Upstash errors or slowness fail open.
 
 export const config = {
-  matcher: ['/((?!assets/|icons/|vendor/|favicon.ico|og-image.png).*)']
+  // k/: the owner's private page has its own lock; its path must stay out of the logs.
+  matcher: ['/((?!assets/|icons/|vendor/|k/|favicon.ico|og-image.png).*)']
 };
 
 const BAN_SECONDS = 3600;
