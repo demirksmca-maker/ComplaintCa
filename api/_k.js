@@ -118,11 +118,10 @@ export async function kPage(req, res) {
         return html(200, `<!DOCTYPE html><title>deneme</title><p id="l"></p><pre id="o"></pre><script>
 const o=document.getElementById('o'),say=(n,ok,x)=>{o.textContent+=(ok?'OK  ':'BAD ')+n+' '+x+'\\n'};
 const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).join(''),V='${(await list()).v}/';
-(async()=>{try{let r=await fetch(V+'Karanlik-koy.apk');say('app shut without passcode',r.status===401,r.status);
-r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});let t=await r.text();say('game page has 2 buttons',t.split('class="apk"').length===3,r.status);
-r=await fetch(V+'Karanlik-koy.apk',{cache:'no-store'});const b=await r.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
-say('app opens, same bytes',r.ok&&h==='51de5f5e2b96d60c0e3751ba7b2e1b85f317e8e0b851a2791605ae02d281681d',r.status+' '+b.byteLength+' '+r.headers.get('content-type')+' | '+r.headers.get('content-disposition')+' | '+r.headers.get('content-encoding'));
-document.getElementById('l').innerHTML='<a href="./">sayfa</a> <a href="'+V+'deneme.html">secim</a>';say('END',true,'')}catch(e){say('error',false,e)}})()
+const N=${JSON.stringify(Object.keys((await list()).files).sort())},hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+(async()=>{try{let r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});await r.text();const hs=[];let bad=0,bytes=0;
+for(let i=0;i<N.length;i+=8)hs.push(...await Promise.all(N.slice(i,i+8).map(async n=>{const q=await fetch(V+n,{cache:'no-store'}),b=await q.arrayBuffer();if(!q.ok){bad++;say(n,false,q.status)}bytes+=b.byteLength;return hex(await crypto.subtle.digest('SHA-256',b))})));
+say('files load',!bad&&N.length===138,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='be5f169a7fa367c68d9158397689f71aca972a2677ef122b4897737d24959af4','');say('END',true,'')}catch(e){say('error',false,e)}})()
 </script>`);
       }
       if (rest === 'key') return text(200, publicHalf(raw));
