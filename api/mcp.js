@@ -13,6 +13,8 @@ import { accessToken } from './_gauth.js';
 //                 repo) so add_social_post can edit social/queue.json
 //   BREVO_API_KEY optional — same key send-email.js uses; submit_complaint
 //                 needs it to email the reference number and the institution
+//   UPSTASH_REDIS_REST_URL/TOKEN (or KV_REST_API_*) optional — the visitor
+//                 counter visitor_stats reads
 //
 // Privacy: complaint tools read only category/date/status/priority/type from
 // public (non-legal) complaints — never names, emails, titles or descriptions.
@@ -55,6 +57,13 @@ const TOOLS = [
     title: 'Complaint statistics',
     description: 'Counts of public ComplaintCA complaints over the last N days, by category, status, priority and type, plus the previous period for comparison. No personal data.',
     inputSchema: { type: 'object', properties: { days: { type: 'integer', minimum: 1, maximum: 365, default: 7 } } },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: 'visitor_stats',
+    title: 'Site visitors',
+    description: 'Unique visitors and page views of complaintca.ca per Toronto day, today first, from the site\'s own counter (bots and the owner\'s devices are left out). Use it for "how many visitors today compared with yesterday". Today is unfinished: for a fair comparison set last_24h.visitors (the last 23 to 24 hours) against yesterday. Totals only, no personal data.',
+    inputSchema: { type: 'object', properties: { days: { type: 'integer', minimum: 1, maximum: 30, default: 2, description: 'How many days, including today' } } },
     annotations: { readOnlyHint: true },
   },
   {
@@ -168,6 +177,50 @@ export function stats(all, days, now = Date.now()) {
     by_type: sorted(tally(cur, 'ctype')),
     per_day: Object.fromEntries(Object.entries(perDay).sort()),
     all_time_total: all.length,
+  };
+}
+
+// ---------- visitors (totals from the counter middleware.js fills) ----------
+export const COUNTER_START = '2026-10-20';
+
+async function upstash(fetchImpl, cmds) {
+  const base = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!base || !token) throw new Error('visitor counter is not configured (Upstash)');
+  const r = await fetchImpl(`${base}/pipeline`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(cmds) });
+  if (!r.ok) throw new Error(`Upstash HTTP ${r.status}`);
+  const rows = await r.json();
+  // A failed read must not look like zero visitors.
+  if (!Array.isArray(rows) || rows.length !== cmds.length || rows.some((x) => !x || x.error)) throw new Error('Upstash could not read the visitor counter');
+  return rows.map((x) => Number(x.result) || 0);
+}
+
+// Toronto days, newest first, like lastDays() in _shield-view.js (not imported:
+// that file already imports this one).
+function torontoDays(now, n) {
+  const noon = Date.parse(now.toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }) + 'T12:00:00Z');
+  return Array.from({ length: n }, (_, i) => new Date(noon - i * 864e5).toISOString().slice(0, 10));
+}
+
+export async function visitorStats(fetchImpl, days = 2, now = new Date()) {
+  const list = torontoDays(now, days).filter((d) => d >= COUNTER_START);
+  const hour = Math.floor(now.getTime() / 3600000);
+  const hours = (site) => Array.from({ length: 24 }, (_, k) => `shield:uvh:${site}:${hour - k}`);
+  const cmds = [['PFCOUNT', ...hours('ca'), ...hours('es')]];
+  for (const d of list) {
+    cmds.push(['PFCOUNT', `shield:uv:ca:${d}`, `shield:uv:es:${d}`], ['PFCOUNT', `shield:uv:ca:${d}`], ['PFCOUNT', `shield:uv:es:${d}`],
+      ['GET', `shield:views:ca:${d}`], ['GET', `shield:views:es:${d}`]);
+  }
+  const [last24, ...n] = await upstash(fetchImpl, cmds);
+  return {
+    timezone: 'America/Toronto',
+    now_toronto: now.toLocaleString('en-CA', { timeZone: 'America/Toronto', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23' }),
+    days: list.map((date, i) => {
+      const [visitors, ca, es, viewsCa, viewsEs] = n.slice(i * 5, i * 5 + 5);
+      return { date, complete: i > 0, visitors, page_views: viewsCa + viewsEs, by_site: { canada: { visitors: ca, page_views: viewsCa }, spain: { visitors: es, page_views: viewsEs } } };
+    }),
+    last_24h: { visitors: last24 },
+    note: 'The first day is today and is not finished. Unique visitors are estimates (about 1% error); do not add days together, returning people would count twice.',
   };
 }
 
@@ -378,6 +431,10 @@ export async function callTool(name, args, fetchImpl = fetch) {
       const days = Math.min(365, Math.max(1, parseInt(args.days, 10) || 7));
       return text(stats(await fetchComplaints(fetchImpl), days));
     }
+    if (name === 'visitor_stats') {
+      const days = Math.min(30, Math.max(1, parseInt(args.days, 10) || 2));
+      return text(await visitorStats(fetchImpl, days));
+    }
     if (name === 'social_queue') {
       const filter = ['upcoming', 'published', 'all'].includes(args.filter) ? args.filter : 'upcoming';
       const [queue, posted] = await Promise.all([siteJson(fetchImpl, 'social/queue.json'), siteJson(fetchImpl, 'social/posted.json').catch(() => ({}))]);
@@ -402,7 +459,7 @@ export async function handleRpc(msg, fetchImpl = fetch) {
         protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: 'complaintca', title: 'ComplaintCA', version: '1.0.0' },
-        instructions: 'ComplaintCA (complaintca.ca) tools: complaint statistics without personal data, the social media posting schedule, and filing complaints. Ask the user before adding a post. To file a complaint: call draft_complaint, show the user the full preview, and call submit_complaint only after they explicitly approve it.',
+        instructions: 'ComplaintCA (complaintca.ca) tools: complaint statistics and site visitor counts without personal data, the social media posting schedule, and filing complaints. Ask the user before adding a post. To file a complaint: call draft_complaint, show the user the full preview, and call submit_complaint only after they explicitly approve it.',
       });
     }
     case 'ping': return rpcResult(msg.id, {});

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import handler, { handleRpc, callTool, stats, authorized, genRef, buildComplaint } from './mcp.js';
+import handler, { handleRpc, callTool, stats, authorized, genRef, buildComplaint, visitorStats } from './mcp.js';
 
 const J = (o, init = {}) => new Response(JSON.stringify(o), { status: init.status || 200, headers: { 'content-type': 'application/json' } });
 const doc = (category, date, extra = {}) => ({ document: { fields: { category: { stringValue: category }, date: { stringValue: date }, status: { stringValue: 'received' }, priority: { stringValue: 'normal' }, ctype: { stringValue: 'complaint' }, ...extra } } });
@@ -28,7 +28,7 @@ test('handler: 503 when unconfigured, 401 when wrong key, 405 on GET', async () 
   r = mockRes(); await handler({ method: 'POST', headers: {}, query: { key: 'bad' }, body: {} }, r); assert.equal(r.code, 401);
   r = mockRes(); await handler({ method: 'GET', headers: {}, query: {} }, r); assert.equal(r.code, 405);
   r = mockRes(); await handler({ method: 'POST', headers: {}, query: { key: 'secret123' }, socket: {}, body: { jsonrpc: '2.0', id: 1, method: 'tools/list' } }, r);
-  assert.equal(r.code, 200); assert.deepEqual(r.body.result.tools.map((t) => t.name), ['complaint_stats', 'social_queue', 'add_social_post', 'draft_complaint', 'submit_complaint']);
+  assert.equal(r.code, 200); assert.deepEqual(r.body.result.tools.map((t) => t.name), ['complaint_stats', 'visitor_stats', 'social_queue', 'add_social_post', 'draft_complaint', 'submit_complaint']);
   r = mockRes(); await handler({ method: 'POST', headers: {}, query: { key: 'secret123' }, socket: {}, body: { jsonrpc: '2.0', method: 'notifications/initialized' } }, r);
   assert.equal(r.code, 202);
 });
@@ -53,6 +53,41 @@ test('complaint_stats reads only public fields and compares periods', async () =
   const fields = sent.structuredQuery.select.fields.map((f) => f.fieldPath);
   for (const pii of ['email', 'name', 'title', 'desc', 'location']) assert.ok(!fields.includes(pii), pii);
   assert.equal(sent.structuredQuery.where.fieldFilter.field.fieldPath, 'isLegal');
+});
+
+test('visitor_stats: totals per Toronto day, both sites, last 24 h', async () => {
+  const env = { ...process.env };
+  delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
+  delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  try {
+    let out = await callTool('visitor_stats', {}, async () => { throw new Error('no network expected'); });
+    assert.ok(out.isError); assert.match(out.content[0].text, /not configured/);
+
+    process.env.UPSTASH_REDIS_REST_URL = 'https://redis.test'; process.env.UPSTASH_REDIS_REST_TOKEN = 't';
+    let sent;
+    const db = { 'shield:views:ca:2026-12-21': '30', 'shield:views:es:2026-12-21': null, 'shield:views:ca:2026-12-20': '50', 'shield:views:es:2026-12-20': '4' };
+    const uv = { 'shield:uv:ca:2026-12-21': 12, 'shield:uv:es:2026-12-21': 0, 'shield:uv:ca:2026-12-20': 20, 'shield:uv:es:2026-12-20': 3 };
+    const fetchImpl = async (url, opts) => {
+      assert.equal(url, 'https://redis.test/pipeline');
+      sent = JSON.parse(opts.body);
+      return J(sent.map(([c, ...k]) => ({ result: c === 'GET' ? db[k[0]] : k.length === 48 ? 15 : k.reduce((n, x) => n + uv[x], 0) })));
+    };
+    const s = await visitorStats(fetchImpl, 2, new Date('2026-12-22T04:20:00Z')); // 23:20 on the 21st in Toronto
+    assert.deepEqual(s.days.map((d) => [d.date, d.complete, d.visitors, d.page_views]), [['2026-12-21', false, 12, 30], ['2026-12-20', true, 23, 54]]);
+    assert.deepEqual(s.days[1].by_site.spain, { visitors: 3, page_views: 4 });
+    assert.equal(s.last_24h.visitors, 15);
+    assert.ok(sent.every(([c]) => c === 'PFCOUNT' || c === 'GET')); // read-only
+    // Days before the counter started are left out, not shown as zero.
+    assert.deepEqual((await visitorStats(async (u, o) => J(JSON.parse(o.body).map(() => ({ result: 1 }))), 5, new Date('2026-10-21T16:00:00Z'))).days.map((d) => d.date), ['2026-10-21', '2026-10-20']);
+
+    // A failed read is an error, never zero visitors.
+    out = await callTool('visitor_stats', { days: 2 }, async (u, o) => J(JSON.parse(o.body).map((_, i) => (i === 1 ? { error: 'ERR' } : { result: 1 }))));
+    assert.ok(out.isError);
+    out = await callTool('visitor_stats', {}, async () => J({}, { status: 500 }));
+    assert.ok(out.isError); assert.match(out.content[0].text, /500/);
+  } finally {
+    for (const k of ['KV_REST_API_URL', 'KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN']) { if (k in env) process.env[k] = env[k]; else delete process.env[k]; }
+  }
 });
 
 test('social_queue marks published platforms', async () => {
