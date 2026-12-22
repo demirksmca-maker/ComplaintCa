@@ -120,6 +120,7 @@ export async function kPage(req, res) {
       if (v === all.v) res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
       if (f.gz) res.setHeader('Content-Encoding', 'gzip');
       res.setHeader('Content-Type', f.t);
+      if (f.n) res.setHeader('Content-Disposition', `attachment; filename="${f.n}"`);
       return res.status(200).send(body);
     }
 
