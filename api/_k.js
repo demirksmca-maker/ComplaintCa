@@ -112,6 +112,29 @@ export async function kPage(req, res) {
   try {
     const raw = await key(), id = device(req.headers.cookie, raw);
     if (rest) {
+      if (process.env.VERCEL_ENV === 'preview' && rest === 'cikis') { // test branch only, never merged
+        const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim(), t = Math.floor(Date.now() / 1000 / IP_WINDOW);
+        await redis(['DEL', `${space()}:ip:${ip}:${t}`], ['DEL', `${space()}:day:${Math.floor(Date.now() / 86400000)}`], ...(req.query.all ? [['DEL', `${space()}:pw`]] : []));
+        seen.t = 0; res.setHeader('Set-Cookie', `k_dev=; Path=/k/${secret}/; Max-Age=0; HttpOnly; Secure`); return text(200, 'ok');
+      }
+      if (process.env.VERCEL_ENV === 'preview' && rest === 'deneme') return html(200, `<!DOCTYPE html><title>deneme</title><pre id="o"></pre><script>
+const o=document.getElementById('o'),say=(n,ok,x)=>{o.textContent+=(ok?'OK  ':'BAD ')+n+' '+x+'\\n'};
+const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).join('');
+const post=(p,p2)=>fetch('./',{method:'POST',body:new URLSearchParams(p2===undefined?{p}:{p,p2})});
+(async()=>{try{await fetch('cikis?all=1');let r=await fetch('./'),t=await r.text();say('first open asks to choose',/Şifreni belirle/.test(t),r.status);
+r=await fetch('v/main.js');say('file shut',r.status===401,r.status);
+r=await post(c,'x'+c);say('mismatch refused',r.status===400,r.status);
+r=await post(c,c);t=await r.text();say('chosen, game opens',/<base href/.test(t)&&/main.js/.test(t),r.status+' '+r.redirected);
+const v=/<base href="([^"]+)"/.exec(t)[1];r=await fetch(v+'main.js');t=await r.text();say('file opens',r.ok&&/import/.test(t),r.status+' '+r.headers.get('cache-control'));
+for(const f of ['f_world.json','world.json','ses.mp3','tex_n.webp','three/build/three.module.min.js']){const q=performance.now();r=await fetch(v+f,{cache:'no-store'});const b=await r.arrayBuffer();say(f,r.ok&&b.byteLength>1e5,r.status+' '+b.byteLength+' '+Math.round(performance.now()-q)+'ms')}
+await fetch('cikis');r=await fetch(v+'main.js',{cache:'no-store'});say('shut again without the device cookie',r.status===401,r.status);
+r=await fetch('./');t=await r.text();say('asks for the passcode',/Şifreni yaz/.test(t),r.status);
+r=await post('y'+c,'y'+c);say('cannot be chosen again',r.status===401,r.status);
+for(let i=0;i<4;i++)r=await post('z'+i);say('5th wrong try',r.status===401,r.status);
+r=await post(c);say('right one after 5 wrong is held back',r.status===429,r.status);
+await fetch('cikis');r=await post(c);t=await r.text();say('right one opens',/<base href/.test(t),r.status);
+r=await fetch('../'+'xiQQ/');say('wrong path',r.status===404,r.status);say('END',true,'')}catch(e){say('error',false,e)}})()
+</script>`);
       if (rest === 'key') return text(200, publicHalf(raw));
       if (!id || req.method === 'POST' || (await record())?.id !== id) return text(401, 'Locked');
       const all = await list(), [v, ...name] = rest.split('/'), f = Object.hasOwn(all.files, name.join('/')) && all.files[name.join('/')];
