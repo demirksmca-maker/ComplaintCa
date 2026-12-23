@@ -121,7 +121,7 @@ const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).j
 const N=${JSON.stringify(Object.keys((await list()).files).sort())},hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 (async()=>{try{let r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});await r.text();const hs=[];let bad=0,bytes=0;
 for(let i=0;i<N.length;i+=8)hs.push(...await Promise.all(N.slice(i,i+8).map(async n=>{const q=await fetch(V+n,{cache:'no-store'}),b=await q.arrayBuffer();if(!q.ok){bad++;say(n,false,q.status)}bytes+=b.byteLength;return hex(await crypto.subtle.digest('SHA-256',b))})));
-for(const n of ['hero.js','dortlu.js','savasci_model.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===269,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='f5f09772c2c0a88225ec205a4d58b6b6fa1661381d2f03dabdc4b81909fad2fc','');say('END',true,'')}catch(e){say('error',false,e)}})()
+for(const n of ['bekci.js','buyucu.js','canavar.js','canta.js','canta_ui.js','cuce.js','esya_tablo.js','foes.js','gecit.js','guc.js','okcu.js','story.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===269,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='49e6bd6a1e14dbab6fec86c8950ce8c1c8d73ea862585b3fdb0afad58badd0ec','');say('END',true,'')}catch(e){say('error',false,e)}})()
 </script>`);
       }
       if (rest === 'key') return text(200, publicHalf(raw));
