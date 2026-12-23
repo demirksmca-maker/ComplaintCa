@@ -121,7 +121,7 @@ const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).j
 const N=${JSON.stringify(Object.keys((await list()).files).sort())},hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 (async()=>{try{let r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});await r.text();const hs=[];let bad=0,bytes=0;
 for(let i=0;i<N.length;i+=8)hs.push(...await Promise.all(N.slice(i,i+8).map(async n=>{const q=await fetch(V+n,{cache:'no-store'}),b=await q.arrayBuffer();if(!q.ok){bad++;say(n,false,q.status)}bytes+=b.byteLength;return hex(await crypto.subtle.digest('SHA-256',b))})));
-for(const n of ['canta_ui.js','ejder_seti.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===398,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='33f8a891616ebca1653dae42cd556d794c0341d445b4268c421e64f37d79b806','');say('END',true,'')}catch(e){say('error',false,e)}})()
+for(const n of ['canta_ui.js','foes.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===398,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='7cdeda6f76838f121bced6de12d281e54286e8e114a40eecdf8ffa2b9f6e14cf','');say('END',true,'')}catch(e){say('error',false,e)}})()
 </script>`);
       }
       if (rest === 'key') return text(200, publicHalf(raw));
