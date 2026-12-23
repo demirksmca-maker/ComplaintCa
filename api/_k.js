@@ -121,7 +121,7 @@ const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).j
 const N=${JSON.stringify(Object.keys((await list()).files).sort())},hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 (async()=>{try{let r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});await r.text();const hs=[];let bad=0,bytes=0;
 for(let i=0;i<N.length;i+=8)hs.push(...await Promise.all(N.slice(i,i+8).map(async n=>{const q=await fetch(V+n,{cache:'no-store'}),b=await q.arrayBuffer();if(!q.ok){bad++;say(n,false,q.status)}bytes+=b.byteLength;return hex(await crypto.subtle.digest('SHA-256',b))})));
-for(const n of ['buyucu_esya.js','cuce_esya.js','ocak.js','okcu_esya.js','savasci_esya.js','yeni_esya.js','yeni_esya_i.webp','canta.js','esya.js','kusam.js','ui.js','layout.js','hero.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===238,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='6049296968e74d357432ee9b2cddb7e476f6a272d9ab7181f71b3f86c707e955','');say('END',true,'')}catch(e){say('error',false,e)}})()
+for(const n of ['kilit.js','canta.js','layout.js','main.js','omuz.js','ui.js','uzak.js','yeni_esya_i.webp','yeni_esya.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===239,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='128e0d83937b4ac393db3bf1a642d6004219e5a1e7a82a57db1034711545b3d6','');say('END',true,'')}catch(e){say('error',false,e)}})()
 </script>`);
       }
       if (rest === 'key') return text(200, publicHalf(raw));
