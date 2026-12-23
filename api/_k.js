@@ -121,7 +121,7 @@ const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).j
 const N=${JSON.stringify(Object.keys((await list()).files).sort())},hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 (async()=>{try{let r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});await r.text();const hs=[];let bad=0,bytes=0;
 for(let i=0;i<N.length;i+=8)hs.push(...await Promise.all(N.slice(i,i+8).map(async n=>{const q=await fetch(V+n,{cache:'no-store'}),b=await q.arrayBuffer();if(!q.ok){bad++;say(n,false,q.status)}bytes+=b.byteLength;return hex(await crypto.subtle.digest('SHA-256',b))})));
-for(const n of ['orman.json','orman_2.json','dunya.js','dunya_hava.js','dunya_isik.js','dunya_model.js','dunya_ses.js','dunya_zemin.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===526,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='f843a7c7141293f94fa7a1a70a1e39efd6b7743b899091d3efb4e337291823d8','');say('END',true,'')}catch(e){say('error',false,e)}})()
+for(const n of ['kanatlar.js','ocak.js','orman.json','orman_2.json'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===526,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='b53ab4e4eaf5ed30827009d0c290bc2f822909ea10e9f33c672dd91f0b2462a1','');say('END',true,'')}catch(e){say('error',false,e)}})()
 </script>`);
       }
       if (rest === 'key') return text(200, publicHalf(raw));
