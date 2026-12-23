@@ -121,7 +121,7 @@ const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).j
 const N=${JSON.stringify(Object.keys((await list()).files).sort())},hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 (async()=>{try{let r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});await r.text();const hs=[];let bad=0,bytes=0;
 for(let i=0;i<N.length;i+=8)hs.push(...await Promise.all(N.slice(i,i+8).map(async n=>{const q=await fetch(V+n,{cache:'no-store'}),b=await q.arrayBuffer();if(!q.ok){bad++;say(n,false,q.status)}bytes+=b.byteLength;return hex(await crypto.subtle.digest('SHA-256',b))})));
-for(const n of ['kral_yolu.js','dunya_ses.mp3','bilgi.json','leviathan.json','ky_taht.webp','okcu_k.json','kumgezer.glb','sehir_acik.js','KAYNAKLAR.md','dunya_yer.webp'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===519,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='e93c1fa9475e7ec3899326db87fc2e05142ada937cc987d186a7d57a0311811e','');say('END',true,'')}catch(e){say('error',false,e)}})()
+for(const n of ['portal.js','portal_koy.webp','portal_sehir.webp','kral_yolu.js','sehir_ek.js','acik.js','story.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===522,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='3ffce9410a69cfe8e2fd7cde4ad5c01d411e69e5a7b7089e46f5f9a5fd5d332a','');say('END',true,'')}catch(e){say('error',false,e)}})()
 </script>`);
       }
       if (rest === 'key') return text(200, publicHalf(raw));
