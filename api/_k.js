@@ -121,7 +121,7 @@ const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36)).j
 const N=${JSON.stringify(Object.keys((await list()).files).sort())},hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 (async()=>{try{let r=await fetch('./',{method:'POST',body:new URLSearchParams({p:c,p2:c})});await r.text();const hs=[];let bad=0,bytes=0;
 for(let i=0;i<N.length;i+=8)hs.push(...await Promise.all(N.slice(i,i+8).map(async n=>{const q=await fetch(V+n,{cache:'no-store'}),b=await q.arrayBuffer();if(!q.ok){bad++;say(n,false,q.status)}bytes+=b.byteLength;return hex(await crypto.subtle.digest('SHA-256',b))})));
-for(const n of ['cuce_e.json','cuce_k.json','cuce_ek.json','cuce_e_a.webp','cuce_k_a.webp','cuce_ek_a.webp','cuce_p.webp','cuce_pn.webp'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===283,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='a8f9d8161e770a99310efbab624e1e5b51c47024a03fe49873482436cc4b680d','');say('END',true,'')}catch(e){say('error',false,e)}})()
+for(const n of ['binek_i.webp','bk_ejder_b.json','bk_ejder_z_a.webp','bk_kurt_b.json','bk_roc_z_n.webp','bk_unikorn_z_e.webp','canta.js','layout.js'])say(n,N.includes(n),'listed');say('files load',!bad&&N.length===386,N.length+' '+bytes);say('every byte as packed',hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hs.join(''))))==='bd29d40f47d9edb28c8291a18a3045f7fccd2c09c470e7ec1855393289901695','');say('END',true,'')}catch(e){say('error',false,e)}})()
 </script>`);
       }
       if (rest === 'key') return text(200, publicHalf(raw));
