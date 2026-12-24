@@ -127,7 +127,11 @@ for(const n of ['actors.js','cuce.js','dunya_zemin.js','engine.js','index.html',
       }
       if (rest === 'key') return text(200, publicHalf(raw));
       if (!id || req.method === 'POST' || (await record())?.id !== id) return text(401, 'Locked');
-      const all = await list(), [v, ...name] = rest.split('/'), f = Object.hasOwn(all.files, name.join('/')) && all.files[name.join('/')];
+      const all = await list();
+      // sw.js keeps every file on the phone under its own hash; this is the version's list of them
+      if (rest === 'liste') { res.setHeader('Content-Type', 'application/json'); return res.status(200).send(JSON.stringify({ v: all.v, f: Object.fromEntries(Object.entries(all.files).filter(([, f]) => f.h).map(([n, f]) => [n, f.h])) })); }
+      if (rest === 'sw.js' && all.files['sw.js']) { res.setHeader('Content-Encoding', 'gzip'); res.setHeader('Content-Type', all.files['sw.js'].t); return res.status(200).send(await blob(all.files['sw.js'].b)); }
+      const [v, ...name] = rest.split('/'), f = Object.hasOwn(all.files, name.join('/')) && all.files[name.join('/')];
       if (!f) return text(404, 'Not found');
       const body = await blob(f.b);
       if (v === all.v) res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
