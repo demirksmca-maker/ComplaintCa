@@ -15,8 +15,8 @@ const seal = text => {
 };
 const dir = mkdtempSync(join(tmpdir(), 'k-')); mkdirSync(join(dir, 'data', 'k'), { recursive: true });
 const put = (n, s) => writeFileSync(join(dir, 'data', 'k', n + '.bin'), seal(s));
-put('aa', '<!DOCTYPE html><html><head><title>oyun</title></head></html>'); put('bb', 'let a = 1');
-put('index', JSON.stringify({ v: 'v1', page: 'aa', files: { 'main.js': { b: 'bb', t: 'text/javascript' }, 'x.zip': { b: 'bb', t: 'application/zip', n: 'x.zip' } } }));
+put('aa', '<!DOCTYPE html><html><head><title>oyun</title></head></html>'); put('bb', 'let a = 1'); put('cc', 'worker');
+put('index', JSON.stringify({ v: 'v1', page: 'aa', files: { 'main.js': { b: 'bb', h: 'f00d', t: 'text/javascript' }, 'sw.js': { b: 'cc', t: 'text/javascript' }, 'x.zip': { b: 'bb', t: 'application/zip', n: 'x.zip' } } }));
 const cwd = process.cwd(); process.chdir(dir);
 const PATH = 'Abcdefghijklmnopqrstuvwx';
 const KEY = privateKey.export({ format: 'der', type: 'pkcs8' }).subarray(-32).toString('base64');
@@ -76,6 +76,18 @@ test('files stay shut before and after the passcode is chosen; the owner gets in
   for (const n of ['v1/none.js', 'v1/../index', 'v1/constructor', 'v1/__proto__']) assert.equal((await ask(PATH + '/' + n, { cookie: jar(set) })).code, 404);
   const [a, b, c] = jar(set).split('.');
   for (const bad of [`${a}.${b}.${c.slice(0, -2)}xx`, `k_dev=9999999999.${b}.${c}`, 'k_dev=1.a.b']) assert.equal((await ask(PATH + '/v1/main.js', { cookie: bad })).code, 401);
+});
+
+test('the phone store: list and worker only for an unlocked device', async () => {
+  for (const n of ['liste', 'sw.js', 'liste/x', 'sw.js/x']) for (const cookie of [undefined, 'k_dev=9999999999.a.b']) { const r = await ask(PATH + '/' + n, { cookie }); assert.equal(r.code, 401); assert.equal(r.body, 'Locked'); }
+  for (const n of ['liste', 'sw.js']) assert.equal((await ask('x' + PATH + '/' + n)).code, 404);
+  const cookie = jar(await post(good, { ip: '7.7.7.7' })), l = await ask(PATH + '/liste', { cookie }), w = await ask(PATH + '/sw.js', { cookie });
+  assert.deepEqual(JSON.parse(l.body), { v: 'v1', f: { 'main.js': 'f00d' } }); assert.equal(l.h['cache-control'], 'private, no-store');
+  assert.equal(w.code, 200); assert.equal(w.body, 'worker'); assert.match(w.h['content-type'], /javascript/); assert.equal(w.h['cache-control'], 'private, no-store');
+  assert.equal(w.h['service-worker-allowed'], undefined); // so its reach ends at /k/<secret>/
+  assert.match((await ask(PATH + '/v1/main.js', { cookie })).h['cache-control'], /immutable/);
+  assert.equal((await ask(PATH + '/v0/main.js', { cookie })).h['cache-control'], 'private, no-store');
+  for (const p of ['liste', 'sw.js']) assert.equal((await ask(PATH + '/' + p, { cookie, method: 'POST' })).code, 401);
 });
 
 test('a second opener cannot replace the passcode', async () => {
