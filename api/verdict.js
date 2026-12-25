@@ -9,6 +9,7 @@ import { isValidCategory, CTYPES } from './_complaint-core.js';
 const str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
 export default async function handler(req, res) {
+  if (req.query?.deneme) return (await import('./_goz-dene.js')).dene(req, res);
   if (req.query?.classify) return classifyPage(req, res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const ip = (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
