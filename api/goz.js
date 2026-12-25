@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib';
 import { randomBytes } from 'node:crypto';
 import { accept } from './_goz-ws.js';
 import { Oda } from './_goz-oda.js';
-import { acikYari, bak, bilet, birak, dakika, durum, duz, icindekiler, is, izin, key, kilitli, kodla, parca, sahipOl, sifre, sifreBak, sifreKoy, tut, yanlis, yolMu, AYLIK_DK } from './_goz.js';
+import { acikMi, acikYari, bak, bilet, birak, dakika, durum, duz, icindekiler, is, izin, key, kilitli, kodla, parca, sahipOl, sifre, sifreBak, sifreKoy, tut, yanlis, yolMu, AYLIK_DK } from './_goz.js';
 import { kapi, sifreSayfa, yonet } from './_goz-sayfa.js';
 
 const BEN = randomBytes(6).toString('hex'), YIL = 400 * 86400;
@@ -15,7 +15,7 @@ oda.bitti = () => { clearInterval(bekci); bekci = null; kiraT = 0; birak(BEN).ca
 async function bekle() {
   if (!(await tut(BEN))) { for (const p of [...oda.P.values()]) p.c?.close(4001, 'baska'); return; } kiraT = Date.now();
   if (++dk % 6 === 0 && await dakika(1) > AYLIK_DK) for (const p of [...oda.P.values()]) oda.at(p.pid, 'ay');
-  if (dk % 2) return; const d = await durum(true); for (const p of [...oda.P.values()]) if (!p.sahip) { const q = d.kod[p.pid]; if (!q) oda.at(p.pid, 'bitti'); else if (!q.d && !d.kapi) oda.at(p.pid, 'kapali'); }
+  if (dk % 2) return; const d = await durum(true); for (const p of [...oda.P.values()]) if (!p.sahip) { const q = d.kod[p.pid]; if (!q) oda.at(p.pid, 'bitti'); else if (!acikMi(d, q)) oda.at(p.pid, 'kapali'); }
 }
 const benim = async () => { if (oda.size && Date.now() - kiraT < 25000) return true; const ok = await sahipOl(BEN); if (ok) kiraT = Date.now(); return ok; };
 const yer = req => { const h = req.headers; return String(h['x-forwarded-host'] || h.host || ''); };
@@ -44,7 +44,8 @@ const server = http.createServer(async (req, res) => {
       const all = await icindekiler(); return html(200, String(await parca(all.page)).replace('<head>', `<head><base href="/goz/v/${all.v}/"><script>window.GOZ={sahip:${w.sahip}}</script>`));
     }
     if (yol === 'gir') {
-      if (!post) return git('/goz/'); const k = duz(new URLSearchParams(await oku(req, 2000)).get('k')), a = ip(req); if (await kilitli(a)) return html(429, kapi('cok'));
+      // a friend's own link carries the code; the owner who tries it stays the owner
+      if (!post && (!u.searchParams.get('k') || (await izin(req.headers.cookie)).sahip)) return git('/goz/'); const k = duz(post ? new URLSearchParams(await oku(req, 2000)).get('k') : u.searchParams.get('k')), a = ip(req); if (await kilitli(a)) return html(429, kapi('cok'));
       const q = await kodla(k); if (!q.id) { if (q.neden === 'yanlis') await yanlis(a); return html(q.neden === 'kapali' ? 403 : 401, kapi(q.neden)); }
       const sn = Math.max(60, Math.floor((q.b - Date.now()) / 1000)); return git('/goz/', cerez(bilet('a', q.id, await key(), sn), sn));
     }
@@ -65,7 +66,7 @@ const server = http.createServer(async (req, res) => {
     const ham = await key(), w = bak(req.headers.cookie, ham), r = await sifre(true), iceride = !!r && w?.tur === 's' && w.id === r.id, burasi = `/goz/${gizli}/`;
     if (!post) return html(200, iceride ? yonet(await durum(true), '', await dakika(), AYLIK_DK) : sifreSayfa(!r));
     const f = new URLSearchParams(await oku(req, 2000));
-    if (iceride && f.get('n')) { const { not } = await is(f.get('n'), f.get('id')); if (oda.size) { const d = await durum(); for (const p of [...oda.P.values()]) if (!p.sahip) { const q = d.kod[p.pid]; if (!q) oda.at(p.pid, 'bitti'); else if (!q.d && !d.kapi) oda.at(p.pid, 'kapali'); } } if (not) return html(200, yonet(await durum(), not, await dakika(), AYLIK_DK)); return git(burasi); }
+    if (iceride && f.get('n')) { const { not } = await is(f.get('n'), f.get('id')); if (oda.size) { const d = await durum(); for (const p of [...oda.P.values()]) if (!p.sahip) { const q = d.kod[p.pid]; if (!q) oda.at(p.pid, 'bitti'); else if (!acikMi(d, q)) oda.at(p.pid, 'kapali'); } } if (not) return html(200, yonet(await durum(), not, await dakika(), AYLIK_DK)); return git(burasi); }
     const p = f.get('p') || '', a = ip(req); if (await kilitli(a)) return html(429, sifreSayfa(!r, 'Çok fazla yanlış deneme oldu. Biraz bekleyip yeniden dene.'));
     if (!r) { if (p.length < 4 || p.length > 64) return html(400, sifreSayfa(true, 'Şifre en az 4 karakter olmalı.')); if (p !== f.get('p2')) return html(400, sifreSayfa(true, 'İki şifre aynı değil, bir daha yaz.')); const id = await sifreKoy(p); return id ? git(burasi, cerez(bilet('s', id, ham, YIL), YIL)) : html(409, sifreSayfa(false, 'Şifre az önce belirlendi. O şifreyi yaz.')); }
     const id = p.length <= 64 && await sifreBak(p); if (!id) { await yanlis(a); return html(401, sifreSayfa(false, 'Şifre yanlış.')); } return git(burasi, cerez(bilet('s', id, ham, YIL), YIL));

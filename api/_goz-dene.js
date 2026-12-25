@@ -11,5 +11,5 @@ export async function dene(req, res) {
     const [ttl, gun, [, ips]] = await redis(['TTL', 'g:t:pw'], ['GET', 'g:t:gun'], ['SCAN', '0', 'MATCH', 'g:t:ip:*', 'COUNT', '1000']), say = ips.length ? await redis(...ips.map(k => ['GET', k])) : []; let sildi = 0; if (n === 'sifresil') [sildi] = await redis(['DEL', 'g:t:pw']);
     const d = await durum(true); return res.status(200).json({ ttl, gun, say, sildi, kod: Object.keys(d.kod).length, kapi: d.kapi }); }
   if (n === 'sil') { await redis(['DEL', 'g:t:pw'], ['DEL', 'g:t:durum'], ['DEL', 'g:t:oda'], ['DEL', 'g:t:gun']); return res.status(200).send('silindi'); }
-  if (['ac', 'kapat', 'yeni', 'sina', 'bitir', 'hepsi'].includes(n)) await is(n, req.query.id); return res.status(200).json(await durum(true));
+  if (['ac', 'kapat', 'yeni', 'sina', 'bitir', 'hepsi', 'ozel'].includes(n)) await is(n, req.query.id); return res.status(200).json(await durum(true));
 }

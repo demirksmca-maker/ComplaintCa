@@ -45,7 +45,7 @@ export const acikYari = ham => der(createPublicKey(createPrivateKey({ key: Buffe
 export const parca = async ad => ac(await readFile(join(process.env.GOZ_DIR || DIR, ad + '.bin')), await key());
 export const icindekiler = async () => (ix ||= JSON.parse(await parca('index')));
 
-// ---- the state: the door, the codes. { kapi: 0|1, kod: { id: { k, t, b, d } } }  b: ends at, d: the owner's own test code
+// ---- the state: the door, the codes. { kapi: 0|1, kod: { id: { k, t, b, d } } }  b: ends at, d: the owner's own test code, o: one friend's own link; both work while the door is closed
 let son = null;
 export async function durum(taze) {
   if (!taze && son && Date.now() - son.t < 12000) return son.d; const [r] = await redis(['GET', alan() + ':durum']); const d = r ? JSON.parse(r) : { kapi: 0, kod: {} };
@@ -54,10 +54,11 @@ export async function durum(taze) {
 const yaz = async d => { await redis(['SET', alan() + ':durum', JSON.stringify(d)]); son = { t: Date.now(), d }; return d; };
 export const yeniKod = () => Array.from({ length: 6 }, () => HARF[randomInt(HARF.length)]).join('');
 export const duz = s => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+export const acikMi = (d, q) => !!(d.kapi || q.d || q.o);
 export async function is(ne, id) {
   const d = await durum(true);
   if (ne === 'ac') d.kapi = 1; else if (ne === 'kapat') d.kapi = 0;
-  else if (ne === 'yeni' || ne === 'sina') { if (ne === 'sina') for (const [i, q] of Object.entries(d.kod)) if (q.d) delete d.kod[i]; if (Object.keys(d.kod).length >= EN_COK) return { d, not: 'En çok ' + EN_COK + ' kod olabilir. Önce birini bitir.' }; let k; do k = yeniKod(); while (Object.values(d.kod).some(q => q.k === k)); d.kod[randomBytes(6).toString('base64url')] = { k, t: Date.now(), b: Date.now() + (ne === 'sina' ? SINA_SAAT : KOD_SAAT) * 3600e3, ...(ne === 'sina' && { d: 1 }) }; }
+  else if (ne === 'yeni' || ne === 'sina' || ne === 'ozel') { if (ne === 'sina') for (const [i, q] of Object.entries(d.kod)) if (q.d) delete d.kod[i]; if (Object.keys(d.kod).length >= EN_COK) return { d, not: 'En çok ' + EN_COK + ' kod olabilir. Önce birini bitir.' }; let k; do k = yeniKod(); while (Object.values(d.kod).some(q => q.k === k)); d.kod[randomBytes(6).toString('base64url')] = { k, t: Date.now(), b: Date.now() + (ne === 'sina' ? SINA_SAAT : KOD_SAAT) * 3600e3, ...(ne === 'sina' && { d: 1 }), ...(ne === 'ozel' && { o: 1 }) }; }
   else if (ne === 'bitir') delete d.kod[id]; else if (ne === 'hepsi') d.kod = {}; else return { d };
   return { d: await yaz(d) };
 }
@@ -69,9 +70,9 @@ export function bak(header, ham) { const m = /(?:^|;\s*)goz=(\d+)\.([sa])\.([\w-
 // may they play now? null, or { pid, sahip }; neden: why not
 export async function izin(header, taze) {
   const ham = await key(), w = bak(header, ham); if (!w) return { neden: 'kod' }; if (w.tur === 's') { const r = await sifre(); return r?.id === w.id ? { pid: 's', sahip: true } : { neden: 'kod' }; }
-  const d = await durum(taze), q = d.kod[w.id]; if (!q) return { neden: 'bitti' }; if (!q.d && !d.kapi) return { neden: 'kapali' }; return { pid: w.id, sahip: false };
+  const d = await durum(taze), q = d.kod[w.id]; if (!q) return { neden: 'bitti' }; if (!acikMi(d, q)) return { neden: 'kapali' }; return { pid: w.id, sahip: false };
 }
-export async function kodla(k) { const d = await durum(true), e = Object.entries(d.kod).find(([, q]) => same(q.k, k)); if (!e) return { neden: 'yanlis' }; if (!e[1].d && !d.kapi) return { neden: 'kapali' }; return { id: e[0], b: e[1].b }; }
+export async function kodla(k) { const d = await durum(true), e = Object.entries(d.kod).find(([, q]) => same(q.k, k)); if (!e) return { neden: 'yanlis' }; if (!acikMi(d, e[1])) return { neden: 'kapali' }; return { id: e[0], b: e[1].b }; }
 
 // ---- wrong tries
 export async function kilitli(ip) { const a = `${alan()}:ip:${sha(ip).toString('hex').slice(0, 24)}`, [n, g] = await redis(['GET', a], ['GET', `${alan()}:gun`]); return Number(n) >= DENEME || Number(g) >= GUNLUK; }
