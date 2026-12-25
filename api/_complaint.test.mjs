@@ -164,7 +164,7 @@ describe('institution email (live parity)', () => {
 });
 
 describe('POST /api/classify (live classifier parity)', () => {
-  const run = async body => { const { default: h } = await import('./classify.js');
+  const run = async body => { const { default: h } = await import('./_classify-page.js');
     return new Promise(r => { const res = { code:0, status(c){ this.code = c; return this; }, json(d){ r({ code:this.code, data:d }); } };
       h({ method:'POST', body, headers:{ 'x-forwarded-for':'10.9.0.' + (++ipN) } }, res); }); };
   test('valid answer → group, label, icon and AI priority', async () => {
