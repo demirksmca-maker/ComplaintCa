@@ -43,6 +43,12 @@ test('codes: closed door, open door, wrong, ended', async () => {
   assert.equal((await gir('AAAAAA')).status, 401); await yap('kapat'); assert.match(await (await al('', { cookie: c })).text(), /Kapı şu an kapalı/); await yap('ac'); await yap('bitir', id); assert.match(await (await al('', { cookie: c })).text(), /süresi bitti/); assert.equal((await gir(q.k)).status, 401);
   assert.match(await (await al('', { cookie: c.replace(/.$/, x => (x === 'A' ? 'B' : 'A')) })).text(), /Davet kodun/);
 });
+test('a friend\'s own link: straight in while the door is closed, ended like any code, the owner stays the owner', async () => {
+  await yap('kapat'); await yap('hepsi'); await yap('ozel'); await yap('yeni'); await yap('sina'); const L = Object.entries(await kodlar()), [id, q] = L.find(([, x]) => x.o), duzKod = L.find(([, x]) => !x.o && !x.d)[1];
+  let r = await al('gir?k=' + q.k); assert.equal(r.status, 303); const c = cer(r); assert.match(c, /^goz=/); assert.match(await (await al('', { cookie: c })).text(), /sahip:false/);
+  assert.equal((await al('gir?k=' + duzKod.k)).status, 403); assert.equal((await al('gir?k=AAAAAA')).status, 401); r = await al('gir?k=' + q.k, { cookie: sahip }); assert.equal(r.status, 303); assert.equal(cer(r), '');
+  await yap('sina'); assert.ok((await kodlar())[id]); await yap('bitir', id); assert.match(await (await al('', { cookie: c })).text(), /süresi bitti/); await yap('hepsi');
+});
 test('all codes at once, the test code behind a closed door, no more than twelve', async () => {
   for (let i = 0; i < 13; i++) await yap('yeni'); assert.equal(Object.keys(await kodlar()).length, z.EN_COK); await yap('hepsi'); assert.equal(Object.keys(await kodlar()).length, 0); await yap('kapat'); await yap('sina'); await yap('sina'); const L = Object.values(await kodlar()); assert.equal(L.length, 1); assert.equal((await gir(L[0].k)).status, 303); await yap('hepsi');
 });
