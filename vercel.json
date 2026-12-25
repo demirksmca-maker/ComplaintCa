@@ -22,6 +22,11 @@
       "permanent": true
     },
     {
+      "source": "/goz",
+      "destination": "/goz/",
+      "permanent": false
+    },
+    {
       "source": "/weekly",
       "destination": "/weekly/",
       "permanent": true
@@ -52,7 +57,7 @@
     "api/route.js": { "includeFiles": "{data/on-schools.json,cloud-agent/server.mjs,extension/core.js}", "maxDuration": 60 },
     "api/claude-proxy.js": { "maxDuration": 60 },
     "api/rapor.js": { "includeFiles": "data/k/**" },
-    "api/goz.js": { "maxDuration": 300 }
+    "api/goz.js": { "includeFiles": "data/g/**", "maxDuration": 300 }
   },
   "rewrites": [
     {
@@ -229,6 +234,23 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; media-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/goz/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob: wss://www.complaintca.ca wss://complaintca.ca; media-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     },
