@@ -24,7 +24,8 @@
 
 export const config = {
   // k/: the owner's private page has its own lock; its path must stay out of the logs.
-  matcher: ['/((?!assets/|icons/|vendor/|k/|favicon.ico|og-image.png).*)']
+  // goz/: the invite-only game test has its own lock and its own limits (api/_goz.js).
+  matcher: ['/((?!assets/|icons/|vendor/|k/|goz/|favicon.ico|og-image.png).*)']
 };
 
 const BAN_SECONDS = 3600;

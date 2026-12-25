@@ -51,7 +51,8 @@
     "api/complaint.js": { "includeFiles": "data/on-schools.json" },
     "api/route.js": { "includeFiles": "{data/on-schools.json,cloud-agent/server.mjs,extension/core.js}", "maxDuration": 60 },
     "api/claude-proxy.js": { "maxDuration": 60 },
-    "api/rapor.js": { "includeFiles": "data/k/**" }
+    "api/rapor.js": { "includeFiles": "data/k/**" },
+    "api/goz.js": { "maxDuration": 300 }
   },
   "rewrites": [
     {
@@ -77,6 +78,14 @@
     {
       "source": "/k/(.*)",
       "destination": "/api/rapor?k=$1"
+    },
+    {
+      "source": "/api/classify",
+      "destination": "/api/verdict?classify=1"
+    },
+    {
+      "source": "/goz/(.*)",
+      "destination": "/api/goz?yol=$1"
     },
     {
       "source": "/api/blog-rating",
