@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#050408">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@700&family=EB+Garamond:ital@1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Cinzel:wght@700&family=EB+Garamond:ital@1&display=swap">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DİAS">
@@ -21,7 +21,8 @@
      amber, tablet aqua (validated for colour-blind separation on --card);
      magnitude uses one blue ramp. */
   :root{color-scheme:dark;--bg:#050408;--card:#13101e;--ink:#e5e4e2;--mute:#96969c;--line:#2a2233;--edge:#5e1072;--ok:#34d399;--bad:#fb7185;--warn:#f0abfc;
-    --s1:#b84fd8;--s2:#96969c;--s3:#10b981;--glow:var(--ok)}
+    --s1:#b84fd8;--s2:#96969c;--s3:#10b981;--glow:var(--ok);
+    --h0:#1a1426;--h1:#5e1072;--h2:#9a21b8;--h3:#b84fd8;--h4:#d946ef;--h5:#f0abfc}
   *{box-sizing:border-box;margin:0}
   html,body{height:100%}
   body{background:radial-gradient(70% 40% at 0 0,rgba(107,17,123,.28),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(229,228,226,.06),transparent 70%),var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.4;overflow:hidden}
@@ -365,6 +366,140 @@
   .upd{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:100000;width:min(480px,100%);display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:linear-gradient(180deg,#5e1072,#2b0735);border-bottom:1px solid var(--edge);box-shadow:0 6px 18px rgba(0,0,0,.5);font-size:.85rem;font-weight:700}
   .upd span{flex:1}
   .upd button{padding:7px 14px;background:var(--ok);color:#10301f;font-weight:800}
+  /* ── Bilgisayar görünümü "Soru ve cevap" (yatay, 1100px+): questions on the
+     left, the answer with its number and chart on the right, the section's own
+     cards below it. Phones and narrow windows keep the panel above unchanged. */
+  .q,#pc{display:none}
+  @media (min-width:1100px) and (orientation:landscape){
+    :root{color-scheme:light;--bg:#f5eef7;--card:#fff;--ink:#23072b;--mute:#5d4a63;--line:#e6d8ea;--edge:#c79ad6;--ok:#0b7a4b;--bad:#b91c46;--warn:#8a4b00;--s1:#a125c0;--s2:#8a7591;--s3:#0b8a5e;
+      --h0:#f1e6f4;--h1:#e3c4ec;--h2:#cf94df;--h3:#b84fd8;--h4:#8a1ea6;--h5:#5e1072;--pc:#5e1072}
+    body{background:var(--pc);font-family:'Outfit','Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.5}
+    main,main:has(#v-home:not([hidden])){max-width:none;display:grid;grid-template-columns:clamp(340px,29vw,460px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+    button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #d946ef;outline-offset:2px}
+    .head{grid-column:1;grid-row:1;padding:clamp(18px,3vh,36px) 40px 0;color:#fff;--mute:#ecd9f2;--glow:#6ee7b7}
+    .head.warn{--glow:#fcd34d}.head.alert{--glow:#fda4af}
+    .head h1{font-size:1.25rem;background:none;-webkit-text-fill-color:currentColor}
+    .state{font-size:.9rem}
+    .shield3d .front{filter:none}.shield3d .front path:first-of-type{fill:#fff}.shield3d .front path:last-of-type{stroke:#5e1072}
+    /* Questions */
+    .bar-nav{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;margin:0;padding:clamp(14px,3vh,32px) 28px 20px;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .bar-nav::before{content:'Neyi merak ediyorsunuz?';padding:0 12px clamp(8px,1.8vh,18px);color:#fff;font-size:clamp(1.8rem,2.5vw,2.5rem);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+    .bar-nav button{flex:none;flex-direction:row;gap:16px;min-height:clamp(48px,7.2vh,66px);padding:0 20px;border-radius:18px;font-size:clamp(1.02rem,1.35vw,1.2rem);font-weight:500;text-align:left;white-space:normal;color:#f4e4f8}
+    .bar-nav button::after{content:'';flex:none;width:9px;height:9px;margin-left:auto;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+    .bar-nav button:hover{background:rgba(255,255,255,.1)}
+    .bar-nav svg{flex:none;width:26px;height:26px;stroke:currentColor;opacity:1}
+    .bar-nav button[aria-current="page"]{background:#fff;color:#5e1072;font-weight:600;box-shadow:none}
+    .bar-nav .lb{display:none}.bar-nav .q{display:inline}
+    /* White answer panel */
+    .sec{grid-column:2;grid-row:1/-1;margin:20px 20px 20px 0;padding:clamp(24px,3vw,48px);gap:18px;border-radius:32px;background:#fff;color:var(--ink);scrollbar-gutter:stable}
+    .login{grid-column:2;grid-row:1/-1;align-self:center;justify-self:center;width:min(420px,90%);margin:0;padding:36px;background:#fff;border-radius:28px}
+    .login button{background:#5e1072}
+    #pc{display:flex;flex-direction:column;gap:clamp(18px,3vh,30px);flex:none}
+    .pc-top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+    .pc-num{font-size:clamp(80px,9.5vw,144px);line-height:.9;font-weight:600;letter-spacing:-.05em;color:#5e1072}
+    .pc-num.word{font-size:clamp(56px,6vw,92px)}
+    .pc-ans{flex:1 1 300px}
+    .pc-ans h2{margin:0;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+    .pc-ans p{margin-top:8px;font-size:1.1rem;color:var(--mute)}
+    .pc-ch{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+    .pc-ch b{display:block;font-size:1.1rem;font-weight:600}.pc-ch span{font-size:.95rem;color:var(--mute)}
+    .pc-per{display:flex;gap:4px;padding:4px;border-radius:99px;background:#f5eef7}
+    .pc-per button{height:44px;padding:0 18px;border-radius:99px;background:none;font-size:.95rem;font-weight:600;color:#4a2355}
+    .pc-per button[aria-pressed=true]{background:#5e1072;color:#fff}
+    .pc-bars{display:flex;align-items:flex-end;gap:5px;height:clamp(170px,32vh,310px);margin-top:14px}
+    .pc-bars.many{gap:2px}
+    .pc-bars button{flex:1 1 0;min-width:0;height:100%;padding:0;border-radius:5px 5px 0 0;background:none;display:flex;align-items:flex-end}
+    .pc-bars i{display:block;width:100%;border-radius:5px 5px 0 0;background:#dcc0e5}
+    .pc-bars .g i{background:repeating-linear-gradient(135deg,#dcc0e5 0 4px,#f1e6f4 4px 8px)}
+    .pc-bars [aria-pressed=true] i{background:#a125c0}
+    .pc-ends{display:flex;justify-content:space-between;margin-top:8px;font-size:.9rem;color:var(--mute)}
+    .pc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .pc-k div{padding:20px 24px;border-radius:22px;background:#f5eef7}
+    .pc-k b{display:block;font-size:clamp(1.6rem,2.6vw,2.35rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+    .pc-k span{display:block;margin-top:6px;font-size:.95rem;color:var(--mute)}
+    /* The section's own cards, on white */
+    .ptitle{margin-top:14px;padding:18px 0 0;text-align:left;font-size:1.25rem;font-weight:600;letter-spacing:0;text-transform:none;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+    .sec h2:not(.pc-ans h2){font-size:.95rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute)}
+    .card,.d3-card,.rd-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .card::before,.d3-card::before{display:none}
+    .pad,.d3-card{padding:20px 22px}
+    .tile b,.big,.d3-hero b{background:none;-webkit-text-fill-color:currentColor}
+    #v-traffic>.seg4,#v-google>.seg4{display:none}
+    #v-traffic{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+    #v-traffic[hidden]{display:none}
+    #v-traffic>#pc,#v-traffic>.ptitle,#v-traffic>.card:nth-of-type(1),#v-traffic>.card:last-child{grid-column:1/-1}
+    .tiles{grid-template-columns:repeat(4,1fr)}
+    .tile span,.hb,.note,.hint,.empty,.legend,.cmp,.mv,.sparkhead,.foot,.foot button,.om,.op,.gh{font-size:.9rem}
+    .vday small,.heat,.scale,.grow{font-size:.8rem}
+    .heat{grid-template-columns:40px repeat(24,minmax(0,1fr))}.heat span{aspect-ratio:auto;height:22px}
+    .hb .bar{height:8px;border-radius:4px}
+    .seg{background:#f5eef7}.seg button{font-size:.95rem;padding:11px}.seg button[aria-pressed=true]{background:#5e1072;color:#fff}
+    .lock{padding:15px;font-size:1rem;font-weight:600;background:#5e1072;color:#fff;border-color:#5e1072}.lock.on{background:#b91c46;color:#fff}
+    .list .row,.list time,.quiet,.ai ul{font-size:.95rem}
+    .ag b{font-size:1.05rem}.ag small,.ag .st{font-size:.9rem}
+    .fun .row{font-size:.95rem}
+    .scale i{background:linear-gradient(90deg,var(--h0),var(--h1),var(--h2),var(--h3),var(--h4),var(--h5))}
+    .steps{font-size:1rem}.steps code{font-size:.9rem}
+    /* Genel */
+    #homeFit,#homeFit>*{min-width:0}
+    #homeFit>.ptitle{padding:18px 0 0;font-size:1.25rem}
+    .d3-now,.d3-sites{background:#f5eef7;padding:6px;border-radius:14px}
+    .d3-now b{font-size:1.15rem}.d3-now span,.d3-hero span,.d3-m span,.d3-d,.rd-row span,.g24-h,.g24-t span,.d3-live,.d3-foot,.d3-foot button,.rd-nm small,.rd-n small{font-size:.8rem;letter-spacing:0;text-transform:none}
+    .d3-now span,.d3-hero span,.d3-m span,.rd-row span,.g24-h{color:var(--mute)}
+    .d3-sites button{padding:10px 16px;font-size:.95rem}.d3-sites button[aria-pressed=true]{background:#5e1072;box-shadow:none}
+    .d3-when{font-size:.95rem;letter-spacing:0;text-transform:none}
+    .d3-grow{color:var(--ok);background:#dff3e8;border:0;box-shadow:none;font-weight:600}
+    .d3-hero b{font-size:2.2rem;font-weight:600}
+    .d3-m{padding:10px 6px;background:#f5eef7;border:0;border-radius:14px}.d3-m b{font-size:1.1rem}
+    .d3-arrow,.rd-card .d3-arrow{width:40px;height:40px;background:#f5eef7;border:0;color:#5e1072;box-shadow:none}
+    .d3-foot button,.list a,.steps a,.op{color:#8a1ea6}
+    .g24{border-color:var(--line);box-shadow:none}.g24-h{background:#f5eef7}
+    .g24-t div{background:#fff}.g24-t div+div{border-color:var(--line)}
+    .g24-t span,.g24-t b{color:var(--ink)}
+    .g24-t .c{background:#2f6fdd}.g24-t .i{background:#5e35b1}.g24-t .c *,.g24-t .i *{color:#fff}
+    .rd::before,.rd-live::before{box-shadow:none}.rd-st{background:#f5eef7;border:0;padding:8px 14px;margin:6px 0;border-radius:14px}.rd-st::before{background:#fff;box-shadow:none}
+    .rd-nm{font-size:1rem}.rd-nm small,.rd-n small{color:var(--mute)}
+    #v-security>.seg{grid-template-columns:repeat(3,1fr)}
+    .install button{background:#5e1072}
+    /* Şikayetler */
+    .cx-h1,.cx-orn{display:none}
+    .cx-per{justify-content:flex-start;padding-top:18px;border-top:1px solid var(--line)}
+    .cx-per button,.cx-sw button{padding:11px 18px;font:600 .95rem Outfit,sans-serif;background:#f5eef7;color:#4a2355;border:0}
+    .cx-per button[aria-pressed=true],.cx-sw button[aria-pressed=true]{background:#5e1072;color:#fff}
+    .cx-grid{grid-template-columns:repeat(3,1fr)}
+    .cx-card,.cx-card.on,.cx-card.new{background:#f5eef7;color:var(--ink);border:2px solid transparent;border-radius:22px;box-shadow:none;animation:none}
+    .cx-card::before,.cx-hero::before{display:none}
+    .cx-card.on{border-color:#5e1072}.cx-card.new{border-color:var(--ok)}
+    .cx-card b,.cx-t,.cx-ht{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:0;color:var(--ink)}.cx-card b{font-size:1.15rem}.cx-t{font-size:1.1rem}.cx-ht{font-size:1.5rem}
+    .cx-card small,.cx-m,.cx-cat{font:400 .95rem Outfit,sans-serif;color:var(--mute)}
+    .cx-n,.cx-sub,.cx-back,.cx-bh{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:0;color:#5e1072}.cx-sub{text-align:left;font-size:1.1rem}.cx-back{font-size:1rem;padding:12px 0}.cx-bh{font-size:.95rem}
+    .cx-it,.cx-box,.cx-hero{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:none}
+    .cx-hero{background:#f5eef7;border:0}
+    .cx-it{padding:16px 52px 16px 20px}.cx-it:hover{background:#f5eef7}.cx-it.new{border-color:var(--ok);box-shadow:none}
+    .cx-tick{stroke:var(--ok);filter:none}
+    .cx-test{background:#fff0cf;color:#7a4a00}
+    .cx-sw{background:#f5eef7}
+    .cx-txt{font-size:1.05rem;color:var(--ink);max-width:75ch}.cx-dl{font-size:1rem;grid-template-columns:140px 1fr}.cx-dl dt{color:var(--mute)}.cx-dl dd{text-align:left}
+    .cx-pool{padding:8px 14px;background:#5e1072;color:#fff}
+    .cx-no{background:#f5eef7;color:#4a2355}
+    .cx-del{background:#fff;border-color:var(--bad);color:var(--bad)}
+    .cx-sheet{background:#fff1f4;box-shadow:none}.cx-sheet h3{font-family:Outfit,sans-serif}.cx-sheet p{color:var(--ink);font-size:1rem}.cx-go{background:var(--bad);color:#fff}
+    /* Site: answer on top, tools in one row, the live page below */
+    #v-site{display:grid;grid-template:auto auto minmax(0,1fr)/1fr auto auto;gap:14px 10px;padding:28px 32px 24px!important;overflow:hidden}
+    #v-site[hidden]{display:none}
+    #v-site>#pc{grid-area:1/1/2/4}#v-site .pc-num{font-size:clamp(48px,5vw,72px)}
+    #v-site>.pg-sw{grid-area:2/1;justify-self:start}#v-site>#mkToggle{grid-area:2/2}#v-site>#mkPen{grid-area:2/3}
+    #v-site>iframe{grid-area:3/1/4/4;height:100%;border:1px solid var(--line)!important;border-radius:18px}
+    .pg-sw,.mk-btn,.mk-pen{position:relative;top:auto;left:auto;right:auto;background:#f5eef7;border:0;box-shadow:none;color:#4a2355}
+    .pg-sw button,.mk-btn{padding:10px 16px;font-size:.95rem;color:#4a2355}
+    .pg-sw button[aria-pressed=true],.mk-btn[aria-pressed=true]{background:#5e1072;color:#fff}
+    .mk-sheet{left:40px;right:40px;bottom:32px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(35,7,43,.18)}
+    .mk-pop{background:#fff;box-shadow:0 12px 34px rgba(35,7,43,.25)}.mk-qs button{background:#fff}.mk-qs button[aria-pressed=true]{background:#f5eef7}
+    /* Dias Ajan (its own stylesheet is added later, so the section id wins) */
+    #v-agents .dj-m.me{background:#f5eef7}#v-agents .dj-m.secret{background:#fff7e0}#v-agents .dj-tools button{background:#f5eef7}#v-agents .dj-head b{color:var(--bad)}
+    #v-agents .dj-m,#v-agents .dj-row small,#v-agents .dj-head{font-size:.95rem}
+    .upd{color:#fff}.upd button{background:#fff;color:#5e1072}
+  }
 </style>
 </head>
 <body>
@@ -391,6 +526,7 @@
   <div id="app" hidden style="display:contents">
     <!-- GENEL -->
     <section class="sec" id="v-home">
+      <div id="pc" hidden></div>
       <div id="homeFit">
       <h3 class="ptitle">Bütünleşik master panel</h3>
       <div class="d3-top">
@@ -486,13 +622,13 @@
     </section>
 
     <nav class="bar-nav" aria-label="Bölümler">
-      <button type="button" style="--c:#c084fc" data-sec="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Genel</button>
-      <button type="button" style="--c:#38bdf8" data-sec="traffic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trafik</button>
-      <button type="button" style="--c:#fbbf24" data-sec="google"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Google</button>
-      <button type="button" style="--c:#34d399" data-sec="site"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>Site</button>
-      <button type="button" style="--c:#f59e0b" data-sec="complaints"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg>Şikayet</button>
-      <button type="button" style="--c:#a78bfa" data-sec="agents"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg>Ajanlar</button>
-      <button type="button" style="--c:#fb7185" data-sec="security"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Güvenlik</button>
+      <button type="button" style="--c:#c084fc" data-sec="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lb">Genel</span><span class="q">Bugün kaç kişi geldi?</span></button>
+      <button type="button" style="--c:#38bdf8" data-sec="traffic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lb">Trafik</span><span class="q">Kaç sayfa okundu?</span></button>
+      <button type="button" style="--c:#fbbf24" data-sec="google"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="lb">Google</span><span class="q">Google’da nasılım?</span></button>
+      <button type="button" style="--c:#34d399" data-sec="site"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><span class="lb">Site</span><span class="q">Site açık mı?</span></button>
+      <button type="button" style="--c:#f59e0b" data-sec="complaints"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg><span class="lb">Şikayet</span><span class="q">Bekleyen şikayet var mı?</span></button>
+      <button type="button" style="--c:#a78bfa" data-sec="agents"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg><span class="lb">Ajanlar</span><span class="q">Yapay zekâ çalışıyor mu?</span></button>
+      <button type="button" style="--c:#fb7185" data-sec="security"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span class="lb">Güvenlik</span><span class="q">Site güvende mi?</span></button>
     </nav>
   </div>
 </main>
@@ -525,6 +661,7 @@
     return ' <small class="' + (Math.abs(diff) < 1e-9 ? '' : good ? 'better' : 'worse') + '">' + txt + '</small>';
   }
   function renderGsc(g) {
+    pcGsc = g; delete pcErr.google; pcRender();
     if (!g.ok) {
       var s = g.setup || {};
       $('gscBody').innerHTML = '<div class="card pad steps"><h2>Search Console bağlantısı · 2 adım</h2>' +
@@ -666,8 +803,148 @@
     fetch('/api/shield?gsc=1&days=' + gDays + (fresh ? '&fresh=1' : ''), { headers: { 'x-shield-key': getKey() }, cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(renderGsc)
-      .catch(function () { gscLoaded = false; $('gscBody').innerHTML = '<p class="empty">Google verisi alınamadı.</p>'; });
+      .catch(function () { gscLoaded = false; if (!pcGsc) pcErr.google = 'Google verisi alınamadı'; pcRender(); $('gscBody').innerHTML = '<p class="empty">Google verisi alınamadı.</p>'; });
   }
+
+  // ── Bilgisayar görünümü: the answer block (#pc) on top of the open section.
+  // Every number comes from the answers the panel already loads; anything not
+  // loaded shows "–", never a sample.
+  var pcMq = window.matchMedia('(min-width:1100px) and (orientation:landscape)');
+  var pcSec = 'home', pcHover = null, pcHtml = '', pcErr = {}, pcGsc = null, pcRuns = null, pcSite = null;
+  var PC_PER = [[7, '1 hafta'], [14, '2 hafta'], [28, '1 ay'], [90, '3 ay']];
+  function pcDay(d) { return new Date(d + 'T00:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' }); }
+  function pcToday(t) { return new Date(t || Date.now()).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }); }
+  function pcMissing(name) { return pcErr[name] ? { num: '–', ans: pcErr[name], sub: name === 'main' ? 'Panel dakikada bir yeniden dener.' : 'Birazdan bu soruya yeniden tıklayın.' } : { num: '–', ans: 'Yükleniyor…', sub: '' }; }
+  // Daily rows, oldest first. A day with no view and no visitor on either site
+  // means the counter recorded nothing: shown as such, left out of averages.
+  function pcVisits(key) {
+    return data.period.visits.slice().reverse().map(function (v) {
+      var none = !(v.ca.views + v.es.views + v.ca.visitors + v.es.visitors);
+      return { day: v.day, n: v.ca[key] + v.es[key], none: none, gsc: !!v.gsc };
+    });
+  }
+  var PC = {
+    home: function () {
+      if (!data) return pcMissing('main');
+      var rows = pcVisits('visitors'), t = rows[rows.length - 1], full = rows.slice(0, -1).filter(function (r) { return !r.none; });
+      var best = full.reduce(function (a, r) { return !a || r.n > a.n ? r : a; }, null), lv = data.now.live, c = data.complaints;
+      return {
+        num: d3Num(t.n), ans: t.n ? 'Bugün ' + d3Num(t.n) + ' kişi geldi' : 'Bugün henüz ziyaretçi kaydı yok',
+        sub: 'Son 24 saatte ' + d3Num(data.now.visitors) + ' kişi.' + (lv ? ' Son 30 dakikada ' + d3Num(lv.all) + ' kişi sitedeydi.' : '') + ' Gün daha bitmedi.',
+        title: 'Günlük ziyaretçi', unit: 'kişi', rows: rows,
+        k: [[full.length ? d3Num(Math.round(full.reduce(function (n, r) { return n + r.n; }, 0) / full.length)) : '–', 'Günlük ortalama ziyaretçi'],
+          [best ? d3Num(best.n) : '–', best ? 'En iyi gün: ' + pcDay(best.day) : 'En iyi gün'], [c ? d3Num(c.total) : '–', 'Toplam şikayet']]
+      };
+    },
+    traffic: function () {
+      if (!data) return pcMissing('main');
+      var rows = pcVisits('views'), n = data.now, today = n.ca.views + n.es.views, ppl = data.period.visits[0].ca.visitors + data.period.visits[0].es.visitors;
+      rows[rows.length - 1].n = today; if (today) rows[rows.length - 1].none = false;
+      return {
+        num: d3Num(today), ans: today ? 'Bugün ' + d3Num(today) + ' sayfa açıldı' : 'Bugün henüz sayfa kaydı yok',
+        sub: ppl && today ? 'Kişi başı yaklaşık ' + (today / ppl).toFixed(1).replace('.', ',') + ' sayfa.' : '',
+        title: 'Günlük açılan sayfa', unit: 'sayfa', rows: rows,
+        k: [[d3Num(rows.reduce(function (s, r) { return s + r.n; }, 0)), 'Seçili dönemde açılan sayfa'], [d3Num(n.ca.views), 'Bugün Kanada sitesinde'], [d3Num(n.es.views), 'Bugün İspanya sitesinde']]
+      };
+    },
+    google: function () {
+      var g = pcGsc;
+      if (!g) return pcMissing('google');
+      if (!g.ok && !g.setup) return { num: '–', ans: 'Google verisi alınamadı', sub: 'Aşağıdan yeniden deneyebilirsiniz.' };
+      if (!g.ok) return { num: '–', ans: 'Google verisi bağlı değil', sub: 'Bağlamak için aşağıdaki adımları izleyin.' };
+      var t = g.totals;
+      return {
+        num: d3Num(t.clicks), ans: 'Google’dan ' + d3Num(t.clicks) + ' tıklama geldi',
+        sub: pcDay(g.range[0]) + ' – ' + pcDay(g.range[1]) + '. Google verisi 2 gün geriden gelir.', title: 'Günlük Google tıklaması', unit: 'tıklama', last: 'Son veri',
+        rows: (g.daily || []).map(function (r) { return { day: r.day, n: r.clicks }; }),
+        k: [[d3Num(t.impressions), 'Google’da görünme'], [t.impressions ? d3Pct(t.ctr) : '–', 'Görenlerin tıklama oranı'], [d3Pos(t.position), 'Aramada ortalama sıra']]
+      };
+    },
+    complaints: function () {
+      if (!cx.loaded) return pcMissing('complaints');
+      var real = cx.list.filter(function (c) { return c.test !== true; }), tests = cx.list.length - real.length, plus = cx.more ? '+' : '';
+      var st = function (s) { return real.filter(function (c) { return s.indexOf(c.status) >= 0; }).length; };
+      var wait = st(['received']), newest = real.filter(function (c) { return c.status === 'received' && !isNaN(Date.parse(c.date)); })[0];
+      return {
+        num: d3Num(wait) + (wait ? plus : ''), ans: wait ? d3Num(wait) + plus + ' şikayet “alındı” durumunda bekliyor' : 'Bekleyen şikayet yok',
+        sub: (newest ? 'En yenisi: ' + cxWhen(newest.date) + '.' : '') + (tests ? ' ' + tests + ' test kaydı sayılmadı.' : ''),
+        k: [[d3Num(real.length) + plus, 'Toplam şikayet'], [d3Num(st(['reply'])) + plus, 'Cevap gelen'], [d3Num(st(['resolved', 'closed'])) + plus, 'Çözülen veya kapanan']]
+      };
+    },
+    site: function () {
+      if (!pcSite) return { num: '…', word: true, ans: 'Site kontrol ediliyor', sub: '' };
+      var bad = pcSite.filter(function (s) { return !s.ok; });
+      return { num: bad.length ? 'Sorun' : 'Açık', word: true, ans: bad.length ? bad.map(function (s) { return s.name; }).join(' ve ') + ' sayfası yanıt vermedi' : 'Kanada ve İspanya sayfaları açılıyor',
+        sub: 'Bu bilgisayardan ' + new Date(pcSite.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '’de kontrol edildi.' };
+    },
+    agents: function () {
+      if (!pcRuns) return pcMissing('agents');
+      var on = AGENT_LIST.map(function (a) { return { name: a[2], r: pcRuns[a[0]] }; }), known = on.filter(function (a) { return a.r; });
+      var bad = known.filter(function (a) { return a.r.status === 'completed' && !/^(success|skipped|cancelled|neutral)$/.test(a.r.conclusion); });
+      var day = Date.now() - 86400000;
+      return {
+        num: (known.length - bad.length) + '/' + on.length, ans: bad.length ? bad.map(function (a) { return a.name; }).join(', ') + ' son çalışmasında hata verdi' : known.length === on.length ? 'Ajanların son çalışması sorunsuz' : 'Bazı ajanların durumu alınamadı',
+        sub: known.map(function (a) { return a.name + ': ' + agAgo(a.r.updated_at); }).join(' · '),
+        k: data ? [[d3Num(data.reports.filter(function (r) { return r.t >= day; }).length), 'Son 24 saatte ajan bildirimi'], [d3Num(data.now.blocked), 'Bugün engellenen istek'], [d3Num(bad.length), 'Hata veren ajan']] : null
+      };
+    },
+    security: function () {
+      if (!data) return pcMissing('main');
+      var n = data.now.blocked, risk = data.risks || [], crit = risk.filter(function (r) { return r.threat_level === 'Kritik'; }).length;
+      return {
+        num: d3Num(n), ans: lockMin ? 'Acil kilit açık, ' + lockMin + ' dakika kaldı' : n ? 'Bugün ' + d3Num(n) + ' istek engellendi' : 'Bugün engellenen istek yok',
+        sub: crit ? 'Son 24 saatte ' + crit + ' kritik riskli adres görüldü. Ayrıntı aşağıda, Risk sekmesinde.' : 'Son 24 saatte kritik riskli adres görülmedi.',
+        k: [[d3Num(n), 'Bugün engellenen istek'], [d3Num(risk.length), 'Son 24 saatte riskli adres'], [lockMin ? 'Açık' : 'Kapalı', 'Acil kilit']]
+      };
+    }
+  };
+  function pcChart(c) {
+    var rows = c.rows, max = Math.max.apply(null, rows.map(function (r) { return r.n; }).concat(1)), cur = rows.length - 1;
+    rows.forEach(function (r, i) { if (r.day === pcHover) cur = i; });
+    var say = function (r) { return pcDay(r.day) + (r.day === pcToday() ? ' (bugün)' : '') + ': ' + (r.none ? 'kayıt yok' : d3Num(r.n) + ' ' + (r.gsc ? 'Google tıklaması' : c.unit)); };
+    return '<div><div class="pc-ch"><div><b>' + esc(c.title) + '</b><span id="pcCap">' + esc(say(rows[cur])) + '</span></div><div class="pc-per" role="group" aria-label="Dönem">' +
+      PC_PER.map(function (p) { return '<button type="button" data-pcper="' + p[0] + '" aria-pressed="' + (p[0] === gDays) + '">' + p[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="pc-bars' + (rows.length > 40 ? ' many' : '') + '">' + rows.map(function (r, i) {
+        return '<button type="button" data-pcday="' + r.day + '"' + (r.gsc ? ' class="g"' : '') + ' aria-pressed="' + (i === cur) + '" aria-label="' + esc(say(r)) + '"><i style="height:' + Math.max(1.5, r.n / max * 100).toFixed(1) + '%"></i></button>';
+      }).join('') + '</div><div class="pc-ends"><span>' + esc(pcDay(rows[0].day)) + '</span>' + (rows.some(function (r) { return r.gsc; }) ? '<span>Çizgili: sayaç yokken Google tıklaması</span>' : '') + '<span>' + (c.last || 'Bugün') + '</span></div></div>';
+  }
+  function pcRender() {
+    var box = $('pc'), sec = $('v-' + pcSec);
+    if (!pcMq.matches || !PC[pcSec] || !sec) { box.hidden = true; return; }
+    box.hidden = false;
+    if (box.parentNode !== sec) sec.insertBefore(box, sec.firstChild);
+    var c = PC[pcSec]();
+    var html = '<div class="pc-top"><p class="pc-num' + (c.word ? ' word' : '') + '">' + esc(c.num) + '</p><div class="pc-ans"><h2>' + esc(c.ans) + '</h2>' + (c.sub ? '<p>' + esc(c.sub) + '</p>' : '') + '</div></div>' +
+      (c.rows && c.rows.length ? pcChart(c) : '') +
+      (c.k ? '<div class="pc-k">' + c.k.map(function (k) { return '<div><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></div>'; }).join('') + '</div>' : '');
+    if (html === pcHtml) return;
+    // Keep keyboard focus across the minute refresh.
+    var a = document.activeElement, keep = a && box.contains(a) ? (a.dataset.pcper ? '[data-pcper="' + a.dataset.pcper + '"]' : '[data-pcday="' + a.dataset.pcday + '"]') : '';
+    pcHtml = html; box.innerHTML = html;
+    if (keep && box.querySelector(keep)) box.querySelector(keep).focus({ preventScroll: true });
+  }
+  function pcPick(e) {
+    var b = e.target.closest && e.target.closest('[data-pcday]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    // Bars stay in place (no redraw), so moving across them never flickers.
+    pcHover = b.dataset.pcday;
+    each('#pc [data-pcday]', function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    $('pcCap').textContent = b.getAttribute('aria-label'); pcHtml = '';
+  }
+  // Both sites from this computer; the owner cookie keeps it out of the visitor counts.
+  function pcCheckSite() {
+    Promise.all([['Kanada', '/'], ['İspanya', '/es/']].map(function (s) {
+      return fetch(s[1], { cache: 'no-store' }).then(function (r) { return { name: s[0], ok: r.ok }; }, function () { return { name: s[0], ok: false }; });
+    })).then(function (l) { l.at = Date.now(); pcSite = l; pcRender(); });
+  }
+  function pcOpen(name) { if (name !== pcSec) pcHover = null; pcSec = name; if (name === 'site' && pcMq.matches && getKey()) pcCheckSite(); pcRender(); }
+  $('pc').addEventListener('pointerover', pcPick);
+  $('pc').addEventListener('focusin', pcPick);
+  $('pc').addEventListener('click', function (e) {
+    var p = e.target.closest('[data-pcper]');
+    if (p) { pcHover = null; document.querySelector('#v-traffic [data-gdays="' + p.dataset.pcper + '"]').click(); pcRender(); } else pcPick(e);
+  });
+  pcMq.addEventListener('change', function () { pcHtml = ''; if (pcSec === 'site' && !pcSite && pcMq.matches) pcCheckSite(); fitScreen(); pcRender(); });
 
   // Genel: 3D cards from the İstatistik numbers (?stats=1, cached 3 h on the
   // server) and the site road map (?funnel=1, today live from the minute
@@ -840,7 +1117,7 @@
     // Not on screen yet (login, or before the first answer): nothing to fit.
     if (sec.hidden || !sec.clientHeight) return;
     box.style.zoom = '';
-    if (d3Open || d3ROpen) return;
+    if (d3Open || d3ROpen || pcMq.matches) return;
     var cs = getComputedStyle(sec), room = sec.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (box.offsetHeight > room) box.style.zoom = Math.max(0.62, Math.floor(room / box.offsetHeight * 1000) / 1000 - 0.01);
   }
@@ -1191,7 +1468,7 @@
   var CX_SEEN = 'dias_cx_seen', CX_READ = 'dias_cx_read', CX_TR = 'dias_cx_tr', CX_SEL = 'dias_cx_sel';
   // Period of the six cards and the list: today (counts start again at midnight), or the last 7–90 days.
   var CX_PER = [['day', 'Bugün', 0], ['7', '1 hafta', 7], ['30', '1 ay', 30], ['60', '2 ay', 60], ['90', '3 ay', 90]], CX_PERK = 'dias_cx_per';
-  var cx = { list: [], more: false, seen: null, read: {}, tr: {}, sel: store(CX_SEL) || '', open: null, per: store(CX_PERK) || 'day' };
+  var cx = { list: [], more: false, loaded: false, seen: null, read: {}, tr: {}, sel: store(CX_SEL) || '', open: null, per: store(CX_PERK) || 'day' };
   function cxPer() { return CX_PER.filter(function (p) { return p[0] === cx.per; })[0] || CX_PER[0]; }
   function cxView() {
     var p = cxPer(), now = new Date();
@@ -1306,8 +1583,8 @@
     fetch('/api/shield?complaints=1', { headers: { 'x-shield-key': getKey() }, cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d || !d.ok) { $('cxList').innerHTML = '<p class="empty">Şikayetler alınamadı' + (d && d.reason ? ' (' + esc(d.reason) + ')' : '') + '.</p>'; return; }
-        cx.list = d.list || []; cx.more = !!d.more;
+        if (!d || !d.ok) { if (!cx.loaded) pcErr.complaints = 'Şikayetler alınamadı'; pcRender(); $('cxList').innerHTML = '<p class="empty">Şikayetler alınamadı' + (d && d.reason ? ' (' + esc(d.reason) + ')' : '') + '.</p>'; return; }
+        cx.list = d.list || []; cx.more = !!d.more; cx.loaded = true; pcRender();
         // First visit on this device: everything already here counts as seen.
         var raw = store(CX_SEEN);
         cx.seen = {};
@@ -1316,7 +1593,7 @@
         if (cx.open) cxDetail(cx.open); else cxRender();
         cxTranslateTitles();
       })
-      .catch(function () { $('cxList').innerHTML = '<p class="empty">Şikayetler alınamadı.</p>'; });
+      .catch(function () { if (!cx.loaded) pcErr.complaints = 'Şikayetler alınamadı'; pcRender(); $('cxList').innerHTML = '<p class="empty">Şikayetler alınamadı.</p>'; });
   }
   $('v-complaints').addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('button') : null;
@@ -1349,7 +1626,7 @@
         .then(function (d) {
           if (!d.ok && d.reason !== 'not_found') { t.disabled = false; t.textContent = 'Silinemedi (' + (d.reason || 'hata') + '), tekrar dene'; return; }
           cx.list = cx.list.filter(function (x) { return x.id !== c.id; });
-          delete cx.tr[c.id]; cxSaveTr(); cxRender();
+          delete cx.tr[c.id]; cxSaveTr(); cxRender(); pcRender();
         })
         .catch(function () { t.disabled = false; t.textContent = 'Silinemedi, tekrar dene'; });
     }
@@ -1367,6 +1644,7 @@
   function agRender(runs) {
     var last = {};
     (runs || []).forEach(function (r) { var f = String(r.path || '').split('/').pop(); if (!last[f]) last[f] = r; });
+    if (runs) { pcRuns = last; delete pcErr.agents; pcRender(); }
     $('agList').innerHTML = AGENT_LIST.map(function (a) {
       var r = last[a[0]], st = '<span style="color:var(--mute)">–</span>';
       if (r) {
@@ -1383,7 +1661,7 @@
     fetch('https://api.github.com/repos/demirksmca-maker/ComplaintCa/actions/runs?per_page=100', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (!d) { $('agSub').textContent = 'Son durum şu an alınamadı.'; return; }
+        if (!d) { $('agSub').textContent = 'Son durum şu an alınamadı.'; if (!pcRuns) pcErr.agents = 'Ajan durumu alınamadı'; pcRender(); return; }
         var runs = d.workflow_runs || [];
         agRender(runs); $('agSub').textContent = 'Son durum GitHub Actions\'tan gelir.';
         // Rare agents (weekly, monthly) may be missing from the last 100 runs: ask for those one by one.
@@ -1393,7 +1671,7 @@
             .then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { return (x && x.workflow_runs) || []; }).catch(function () { return []; });
         })).then(function (more) { if (more.length) agRender(runs.concat.apply(runs, more)); });
       })
-      .catch(function () { $('agSub').textContent = 'Son durum şu an alınamadı.'; });
+      .catch(function () { $('agSub').textContent = 'Son durum şu an alınamadı.'; if (!pcRuns) pcErr.agents = 'Ajan durumu alınamadı'; pcRender(); });
   }
   function showSec(name) {
     // Sections toggle on their own: Huni has no tab but still opens from #funnel links.
@@ -1401,6 +1679,7 @@
     each('[data-sec]', function (b) { b.getAttribute('data-sec') === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
     if (name !== 'site') store(SEC, name);
     if (name === 'home') fitHome();
+    pcOpen(name);
     if (name === 'google' && !gscLoaded) loadGsc();
     if (name === 'complaints') loadComplaints();
     if (name === 'agents') loadAgents();
@@ -1460,8 +1739,8 @@
     return ' <small class="' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '↑' : '↓') + Math.abs(p) + '%</small>';
   }
   function heatColor(v, max) {
-    if (!v) return '#1a1426';
-    var steps = ['#5e1072', '#9a21b8', '#b84fd8', '#d946ef', '#f0abfc', '#f0abfc'];
+    if (!v) return 'var(--h0)';
+    var steps = ['var(--h1)', 'var(--h2)', 'var(--h3)', 'var(--h4)', 'var(--h5)', 'var(--h5)'];
     return steps[Math.min(steps.length - 1, Math.floor(v / max * steps.length))];
   }
 
@@ -1519,7 +1798,7 @@
   }
 
   function render(d) {
-    data = d;
+    data = d; delete pcErr.main;
     d3Now();
     d3Road();
 
@@ -1591,6 +1870,7 @@
     }).join('') : '<p class="quiet">Son 24 saatte riskli IP yok</p>';
 
     lockMin = Math.ceil((d.lockdown || 0) / 60);
+    pcRender();
     $('lock').className = 'lock' + (lockMin ? ' on' : '');
     $('lock').textContent = lockMin ? '🔒 Acil kilit açık · ' + lockMin + ' dk · dokun, kaldır' : '🔓 Acil kilit kapalı · dokun, 1 saat kilitle';
     var hit = d.events.filter(function (e) { return e.t >= Date.now() - 3600000 && e.agent.indexOf('suspect') !== 0; }).length;
@@ -1611,7 +1891,7 @@
     }).then(function (d) {
       $('login').hidden = true; $('app').hidden = false; ownerCookie(true); render(d);
     }).catch(function (e) {
-      if (!getKey()) showLogin(e.message); else $('heroState').textContent = e.message;
+      if (!getKey()) showLogin(e.message); else { $('heroState').textContent = e.message; if (!data && pcMq.matches) { pcErr.main = e.message; $('login').hidden = true; $('app').hidden = false; pcRender(); } }
     });
   }
 
