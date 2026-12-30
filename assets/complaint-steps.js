@@ -632,6 +632,12 @@
     var waiting = false; try { waiting = !window.ccSonuc && !!sessionStorage.getItem('cc_sonuc'); } catch (e) {}
     if (waiting) withSonuc(function(){ if (!window.ccSonuc.resume()) window.ccStepsOpen(); }); else window.ccStepsOpen();
   };
+  // The home page's desktop box: its text is the answer to "What happened?", also when the person goes back and changes it.
+  window.ccStepsWhat = function(t){
+    t = String(t == null ? '' : t).replace(/\r/g, '').trim().slice(0, 5000); if (!t) return;
+    if (!root) build();
+    V.what = t; var c = card('what'); c.classList.add('done'); c.querySelector('small').textContent = t.slice(0, 40) + (t.length > 40 ? '…' : ''); sync();
+  };
   // The complaint was sent: the next one starts empty.
   window.ccStepsReset = function(){ if (root) reset(); };
   // ASYA in a guide step hands over what the person told it while reading (index.html _applyGuideHandoff).

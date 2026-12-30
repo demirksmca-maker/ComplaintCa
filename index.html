@@ -321,6 +321,75 @@ a,button,[onclick]{-webkit-tap-highlight-color:transparent;touch-action:manipula
 #lang-fab{display:none!important}
 #pg-land #a-fab .a-smoke{display:none}#pg-land #a-status{font-family:Cinzel,Georgia,serif;letter-spacing:.24em;color:#f3e6ea}
 @media (prefers-reduced-motion:reduce){#pg-land .hero-title em{animation:none}}
+/* ── LANDING, desktop: the "complaint desk". Phones and tablets keep the one-screen tile layout above. ── */
+.desk,.route,.topbar-nav{display:none}
+@media (min-width:1000px){
+  .topbar-inner{position:relative;max-width:1376px;padding:0 40px}
+  .topbar-emblem{left:max(40px,calc(50% - 648px))}
+  .topbar-title{left:90px;transform:translateY(-50%)}
+  .topbar-nav{display:flex;gap:4px 26px;pointer-events:auto}
+  .topbar-nav a{display:inline-flex;align-items:center;height:46px;color:#efe3f5;font:500 .94rem Inter,system-ui,sans-serif;text-decoration:none}
+  .topbar-nav button{align-self:center;min-width:44px;height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(244,214,255,.35);background:transparent;color:#f3eefa;font:600 .86rem Inter,system-ui,sans-serif;cursor:pointer}
+  .topbar-nav a:hover{color:#fff;text-decoration:underline}
+  #pg-land .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:72px;align-items:start;justify-items:start;text-align:left;height:auto;min-height:100vh;padding:92px max(40px,calc(50% - 648px)) 44px}
+  #pg-land .hero>*{grid-column:1/-1}
+  #pg-land .hero>.hero-eyebrow,#pg-land .hero>.hero-title,#pg-land .hero>.hero-slogan,#pg-land .hero>.desk{grid-column:1}
+  #pg-land .hero-eyebrow{font-size:.74rem;letter-spacing:.14em;color:#e2d3ea;margin-bottom:12px}
+  #pg-land .hero-title{max-width:none;margin:0;font-size:clamp(2.5rem,4.1vw,3.6rem);line-height:1.1}
+  #pg-land .hero-slogan{text-align:left;margin:14px 0 22px;max-width:none}
+  #pg-land .hero-slogan-main{font-size:1.3rem}
+  #pg-land .hero-slogan-main cite{justify-content:flex-start;font-size:.55em}
+  #pg-land .hero-slogan-main cite::before{display:none}
+  .desk{display:block;width:100%;position:relative;z-index:1}
+  .desk label{display:block;margin:0 0 12px;text-transform:none;letter-spacing:.02em;font:700 1.25rem Cinzel,Georgia,serif;color:#fff}
+  .desk-glow{position:relative;overflow:hidden;border-radius:18px;padding:3px;background:#a56be0;box-shadow:0 0 38px rgba(197,140,255,.5)}
+  /* The light that glides round the box: only a transform moves, so it costs no layout or repaint. */
+  .desk-glow::before{content:"";position:absolute;left:50%;top:50%;width:130%;aspect-ratio:1;margin:-65% 0 0 -65%;background:conic-gradient(transparent 0 62%,#ff5ea8 78%,#fff 90%,#d8b4fe 95%,transparent);animation:deskGlide 9s linear infinite}
+  .desk-glow textarea{position:relative;display:block;width:100%;margin:0;min-height:128px;resize:vertical;border:0;border-radius:15px;background:#432563;color:#fff;padding:16px 18px;font:400 1.06rem/1.5 Inter,system-ui,sans-serif}
+  .desk-glow textarea::placeholder{color:#e6d8f2;opacity:1}
+  .desk-glow:focus-within{box-shadow:0 0 0 3px #f0dcff,0 0 46px rgba(216,180,254,.7)}
+  .desk-glow textarea:focus{outline:none}
+  .desk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:14px 0 18px;font:400 .94rem/1.4 Inter,system-ui,sans-serif;color:#e2d3ea}
+  .desk-go{min-height:52px;padding:0 28px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:#8636d9;color:#fff;font:700 1.02rem Cinzel,Georgia,serif;cursor:pointer}
+  .desk-go:hover{background:#9546e8}
+  .desk-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+  .desk-chips a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid rgba(244,214,255,.3);background:rgba(20,6,24,.45);color:#f1e6f6;font:400 .94rem Inter,system-ui,sans-serif;text-decoration:none}
+  .desk-chips a:hover{border-color:#d8b4fe;background:rgba(138,92,246,.25)}
+  .desk-go:focus-visible,.desk-chips a:focus-visible,.topbar-nav a:focus-visible,.topbar-nav button:focus-visible{outline:3px solid #f0dcff;outline-offset:3px}
+  #pg-land .hero>.route{grid-column:2;grid-row:1/5;align-self:center;width:100%;display:flex;flex-direction:column;position:relative;z-index:1;color:#ecdff2;font:400 .92rem/1.45 Inter,system-ui,sans-serif}
+  .route b{display:block;font:700 1.12rem/1.3 Cinzel,Georgia,serif;color:#fff}
+  .route>div{padding:16px 18px;border-radius:14px;border:1px solid rgba(244,214,255,.26);background:rgba(255,255,255,.08)}
+  .route>div:nth-of-type(even){background:linear-gradient(155deg,rgba(168,44,112,.6),rgba(66,10,44,.55))}
+  .route>div:last-of-type{background:linear-gradient(155deg,rgba(126,84,214,.62),rgba(44,18,96,.55))}
+  .route ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+  .route li{padding:20px 6px;text-align:center;border-radius:14px;border:1px solid rgba(244,214,255,.26);background:linear-gradient(155deg,rgba(126,84,214,.62),rgba(44,18,96,.55));font:700 clamp(.84rem,1.2vw,1.04rem) Cinzel,Georgia,serif;color:#fff}
+  .route li:nth-child(2){background:linear-gradient(155deg,rgba(168,44,112,.6),rgba(66,10,44,.55))}
+  .route i{width:2px;height:32px;margin:0 auto;background:#c58cff}
+  #pg-land .hub-kicker{margin:44px 0 14px;font-size:.84rem;letter-spacing:.14em;color:#e2d3ea}
+  #pg-land .hub-tiles{max-width:none;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(116px,auto);gap:16px}
+  #pg-land .hub-tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;padding:18px 44px 18px 22px;text-align:left}
+  #pg-land .hub-tile .hub-icon{position:relative;top:auto;left:auto;flex:none;width:30px;height:30px}
+  #pg-land .hub-tile-body{text-align:left}
+  #pg-land .hub-tile-title{font-size:1.08rem}
+  #pg-land .hub-tile-desc{display:block;margin-top:5px;font:400 .9rem/1.45 Inter,system-ui,sans-serif;color:#ecdff2}
+  #pg-land .hub-tile-arrow{top:16px;font-size:1rem}
+  #pg-land .hub-links{margin-top:22px}
+  #pg-land .hero-trust{gap:8px 26px;margin-top:8px}
+  #pg-land .ht-item{font-size:.76rem}
+  #pg-land .home-more .hm-in{box-sizing:border-box;max-width:1376px;padding:64px 40px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px;align-items:start}
+  #pg-land .home-more section{margin:0;grid-column:1/-1}
+  #pg-land .home-more h2{font-size:1.7rem;margin-bottom:12px}
+  #pg-land .home-more section:nth-of-type(1){columns:2;column-gap:72px}
+  #pg-land .home-more section:nth-of-type(1) h2{column-span:all}
+  #pg-land .home-more .hm-p{break-inside:avoid}
+  #pg-land .home-more ol.hm-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  #pg-land .home-more section:nth-of-type(3){grid-column:1;grid-row:3/5}
+  #pg-land .home-more section:nth-of-type(4){grid-column:2;grid-row:3}
+  #pg-land .home-more section:nth-of-type(5){grid-column:2;grid-row:4}
+  #pg-land .home-more ul.hm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@keyframes deskGlide{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.desk-glow::before{animation:none}}
 
 /* ── APP ── */
 .nav-tabs{background:linear-gradient(180deg,rgba(48,10,44,.97),rgba(36,8,36,.97));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(207,177,231,.14);box-shadow:0 10px 22px -14px rgba(0,0,0,.8);position:sticky;top:46px;z-index:90;padding:8px 12px}
@@ -731,11 +800,24 @@ function ccChoiceComplain(btn){
   ccChoiceClose();
   if(window.ccFileOpen) window.ccFileOpen(); else goApp('new');
 }
+// Desktop home box: what was typed goes straight into "What happened?"; an empty box opens the usual choice screen.
+// The form opens first: a complaint still waiting to be sent comes back instead, and then the text stays in the box.
+function deskGo(e){
+  e.preventDefault();
+  var box=document.getElementById('desk-what'), v=box.value.trim();
+  if(!v){ccChoiceOpen();return false}
+  ccChoiceComplain();
+  var steps=document.getElementById('cc-steps'), old=document.getElementById('inp-desc');
+  if(window.ccStepsWhat){ if(!steps||!steps.classList.contains('on')) return false; window.ccStepsWhat(v); }
+  else if(old){ old.value=v; if(typeof updateCC==='function') updateCC(); }
+  box.value='';
+  return false;
+}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')ccChoiceClose()});
 // No visible close button: a tap on the dimmed page around the card closes it.
 document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.target.closest('.cc-card,.cc-srx'))ccChoiceClose()});
 </script>
-<script defer src="/assets/complaint-steps.js?v=20261122a"></script>
+<script defer src="/assets/complaint-steps.js?v=20261230a"></script>
 <a href="/trap/archive" rel="nofollow" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">archive</a>
 
 
@@ -800,6 +882,7 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
       </div>
     </div>
     <div class="topbar-right">
+      <nav class="topbar-nav" aria-label="Main"><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/weekly/">Weekly Economy</a><a href="/?go=track" onclick="goApp('track');return false">Track</a><button type="button" class="notranslate" translate="no" onclick="window.ccLangOpen&&ccLangOpen()" aria-label="Language"><b id="lang-fab-l">EN</b></button></nav>
       <button class="back-btn" id="back-btn" onclick="goHome()">← Home</button>
     </div>
   </div>
@@ -816,10 +899,36 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
       <div class="hero-slogan-main">“Justice is the source of all the other virtues.”<cite>Marcus Aurelius</cite></div>
     </div>
 
+    <!-- Desktop only: the complaint starts here. The text goes to the six-step screen (assets/complaint-steps.js). -->
+    <form class="desk" onsubmit="return deskGo(event)">
+      <label for="desk-what">What happened?</label>
+      <div class="desk-glow"><textarea id="desk-what" rows="4" maxlength="5000" placeholder="In your own words: what happened, who was involved and what you want fixed."></textarea></div>
+      <div class="desk-row"><span>You can file anonymously, in the language you prefer.</span><button type="submit" class="desk-go">File a Complaint</button></div>
+      <ul class="desk-chips" aria-label="Popular guides">
+        <li><a href="/guides/landlord-tenant-complaint-canada-guide.html">Rent or repairs</a></li>
+        <li><a href="/guides/telecom-complaint-canada-guide.html">Phone bill</a></li>
+        <li><a href="/guides/banking-complaint-canada-guide.html">Bank</a></li>
+        <li><a href="/guides/airline-complaint-canada-guide.html">Airline</a></li>
+        <li><a href="/guides/insurance-complaint-canada-guide.html">Insurance</a></li>
+        <li><a href="/guides/employment-complaint-canada-guide.html">Unpaid wages</a></li>
+        <li><a href="/guides/online-shopping-chargeback-canada-guide.html">Refund</a></li>
+        <li><a href="/guides/healthcare-complaint-canada-guide.html">Hospital</a></li>
+      </ul>
+    </form>
+    <div class="route" role="group" aria-label="Where your complaint goes">
+      <div><b>Your words</b>What happened, who was involved, what you want fixed.</div>
+      <i aria-hidden="true"></i>
+      <ul><li>Municipal</li><li>Provincial</li><li>Federal</li></ul>
+      <i aria-hidden="true"></i>
+      <div><b>The right authority</b>The company, regulator, ombudsman or tribunal that handles it, from a manually verified list of Canadian bodies.</div>
+      <i aria-hidden="true"></i>
+      <div><b>Sent and tracked</b>A clear, factual letter you review first, with the deadlines that apply.</div>
+    </div>
+
     <div class="hub-kicker" id="hub-kicker">Six Paths to Justice</div>
 
     <div class="hub-tiles">
-      <button type="button" id="lang-fab" class="notranslate" translate="no" onclick="window.ccLangOpen&&ccLangOpen()" aria-label="Language"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="url(#lfg)" stroke-width="1.5" aria-hidden="true"><defs><linearGradient id="lfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#e6bf5e"/><stop offset=".6" stop-color="#9c7424"/><stop offset="1" stop-color="#f3d27a"/></linearGradient></defs><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg><b id="lang-fab-l">EN</b><svg width="9" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="url(#lfg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="lang-fab" class="notranslate" translate="no" onclick="window.ccLangOpen&&ccLangOpen()" aria-label="Language"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="url(#lfg)" stroke-width="1.5" aria-hidden="true"><defs><linearGradient id="lfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#e6bf5e"/><stop offset=".6" stop-color="#9c7424"/><stop offset="1" stop-color="#f3d27a"/></linearGradient></defs><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg><svg width="9" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="url(#lfg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button id="a-fab" onclick="_aToggle()"><span class="a-smoke a-smoke-blue"></span><span class="a-smoke a-smoke-pink"></span><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/><rect x="9" y="11" width="3" height="10" rx="1.5" fill="white" opacity="0.8"><animate attributeName="height" values="4;10;4" dur="1.3s" repeatCount="indefinite" begin="0s"/><animate attributeName="y" values="14;11;14" dur="1.3s" repeatCount="indefinite" begin="0s"/></rect><rect x="14" y="9" width="3" height="14" rx="1.5" fill="white"><animate attributeName="height" values="5;14;5" dur="1.3s" repeatCount="indefinite" begin="0.2s"/><animate attributeName="y" values="13.5;9;13.5" dur="1.3s" repeatCount="indefinite" begin="0.2s"/></rect><rect x="19" y="11" width="3" height="10" rx="1.5" fill="white" opacity="0.8"><animate attributeName="height" values="3;10;3" dur="1.3s" repeatCount="indefinite" begin="0.4s"/><animate attributeName="y" values="14.5;11;14.5" dur="1.3s" repeatCount="indefinite" begin="0.4s"/></rect></svg><span id="a-status">ASYA</span></button>
       <a class="hub-tile hub-primary" onclick="ccChoiceOpen()">
         <div class="hub-numeral">I</div>
@@ -2414,7 +2523,7 @@ const V = (function(){
       hs:"Submit complaints to municipalities, businesses, or landlords across Canada.",
       c1:"File a Complaint",c2:"Track My Complaint",
       disc:"ComplaintCA is an independent platform. It is not a government agency.",t1:"Anonymous",t2:"AI Routing",t3:"3 Languages",t4:"Live Tracking",
-      hub_kicker:"Six Paths to Justice",hub_file_d:"Turn your voice into a formal complaint.",hub_lawyer_t:"Free Lawyer &amp; Civil Society",hub_lawyer_d:"AI-matched lawyer &amp; NGO, ready-to-send drafts.",hub_mv_d:"Locate your representative by address.",hub_cyber_t:"Cyber Crime Report",hub_cyber_d:"Report harassment, threats, and identity theft.",hub_verify_t:"Verify a Document",hub_verify_d:"Get an AI risk check on a suspicious email or file.",hub_guides_t:"Guides",hub_guides_d:"Find the right authority by province and topic.",
+      hub_kicker:"Six Paths to Justice",hub_file_d:"Turn your voice into a formal complaint.",hub_lawyer_t:"Free Lawyer &amp; Civil Society",hub_lawyer_d:"Law Society referrals and independent non-profit help.",hub_mv_d:"Locate your representative by address.",hub_cyber_t:"Cyber Crime Report",hub_cyber_d:"Report harassment, threats, and identity theft.",hub_verify_t:"Verify a Document",hub_verify_d:"Get an AI risk check on a suspicious email or file.",hub_guides_t:"Guides",hub_guides_d:"Find the right authority by province and topic.",
       who:"About You",anl:"Submit anonymously",ans:"Your identity will not be shared",
       lnm:"Full Name",lem:"Email",lph:"Phone (optional)",anonemailnote:"Required even for anonymous reports — used only for verification, never shared with the institution.",
       tgt:"Who is this about?",tmn:"Municipality",tbz:"Business",tld:"Landlord",tot:"Other",tnl:"Institution / Company Name",
