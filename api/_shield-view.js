@@ -11,6 +11,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { searchConsole, searchRecent } from './_search-console.js';
 import { fetchComplaints } from './mcp.js';
 import { statsPanel, gaRealtime } from './_stats.js';
+import { vercelPanel } from './_vercel-analytics.js';
 import { riskList } from './_shield-risk.js';
 import { complaintList, deleteComplaint } from './_shield-complaints.js';
 import { backfillFeed, poolComplaint } from './_feed-backfill.js';
@@ -231,6 +232,17 @@ export async function shieldView(req, res) {
       return res.status(200).json(await searchConsole(pipeline, { fresh: req.query.fresh === '1', days: Number(req.query.days) || 28 }));
     } catch (err) {
       console.error('search console error:', err && err.message);
+      return res.status(502).json({ ok: false, reason: 'error' });
+    }
+  }
+
+  // GET /api/shield?vercel=1[&days=7|14|28|90] → the Vercel panel: Vercel Web
+  // Analytics only (cached 10 min; &fresh=1 to refetch).
+  if (req.query && req.query.vercel) {
+    try {
+      return res.status(200).json(await vercelPanel(pipeline, { fresh: req.query.fresh === '1', days: Number(req.query.days) || 28 }));
+    } catch (err) {
+      console.error('vercel analytics error:', err && err.message);
       return res.status(502).json({ ok: false, reason: 'error' });
     }
   }

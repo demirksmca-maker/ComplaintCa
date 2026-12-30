@@ -500,6 +500,48 @@
     #v-agents .dj-m,#v-agents .dj-row small,#v-agents .dj-head{font-size:.95rem}
     .upd{color:#fff}.upd button{background:#fff;color:#5e1072}
   }
+  /* ── Google paneli ⇄ Vercel paneli: the white arrow in the header swaps the two. */
+  .vc-swap{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:99px;background:rgba(184,79,216,.22);color:#fff;font-size:.85rem;font-weight:600}
+  .vc-swap svg{width:28px;height:28px;padding:6px;border-radius:50%;background:#fff;fill:none;stroke:#5e1072;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+  .vc-swap:hover{background:rgba(184,79,216,.4)}
+  .vc-swap[aria-pressed=true] svg{transform:rotate(180deg)}
+  main:has(#app[hidden]) .vc-swap{display:none}
+  @media (prefers-reduced-motion:reduce){.vc-swap svg{transition:none}}
+  #vcNav{display:flex;overflow-x:auto;scrollbar-width:none}
+  #vcNav button{flex:0 0 68px}
+  #vcNav .vc-gr{display:none}
+  .vc-list{grid-template-columns:minmax(0,1fr) auto}
+  .vc-list small{color:var(--mute)}
+  .up{color:var(--ok)}.down{color:var(--bad)}
+  #vc{display:flex;flex-direction:column;gap:12px;flex:none}
+  #vc .steps li{margin:6px 0 6px 18px}
+  #vc .steps button{padding:12px 18px;margin-top:8px;background:#5e1072;color:#fff;font-weight:700}
+  @media not all and (min-width:1100px), (orientation:portrait){
+    #vc .pc-num{font-size:3.4rem;line-height:1;font-weight:700;color:#fff}
+    #vc .pc-num.word{font-size:2rem}
+    #vc .pc-ans h2{margin:4px 0 0;font-size:1.1rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+    #vc .pc-ans p,#vc .pc-ch span,#vc .pc-ends,#vc .pc-k span{font-size:.8rem;color:var(--mute)}
+    #vc .pc-ch{display:flex;flex-direction:column;gap:8px}#vc .pc-ch b{display:block}
+    #vc .pc-per{display:grid;grid-template-columns:repeat(4,1fr);padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+    #vc .pc-per button{padding:9px 4px;background:none;font-size:.8rem;color:var(--mute)}
+    #vc .pc-per button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+    #vc .pc-bars{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:10px}#vc .pc-bars.many{gap:1px}
+    #vc .pc-bars button{flex:1 1 0;min-width:0;height:100%;padding:0;background:none;display:flex;align-items:flex-end;border-radius:0}
+    #vc .pc-bars i{display:block;width:100%;border-radius:3px 3px 0 0;background:#5e1072}
+    #vc .pc-bars [aria-pressed=true] i{background:#d946ef}
+    #vc .pc-ends{display:flex;justify-content:space-between;margin-top:4px}
+    #vc .pc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    #vc .pc-k div{padding:12px 8px;border-radius:14px;background:var(--card);text-align:center}
+    #vc .pc-k b{display:block;font-size:1.15rem}#vc .pc-k span{display:block}
+  }
+  @media (min-width:1100px) and (orientation:landscape){
+    .vc-swap{background:rgba(255,255,255,.14)}.vc-swap:hover{background:rgba(255,255,255,.26)}
+    #vc{gap:clamp(18px,3vh,30px)}
+    #vcNav{flex-direction:column;overflow-x:hidden}
+    #vcNav button{flex:none;min-height:clamp(42px,5.6vh,56px)}
+    #vcNav .vc-gr{display:block;margin:10px 20px 2px;font-size:.9rem;font-weight:600;color:#ecd9f2}
+    #vc .pc-num{overflow-wrap:anywhere}
+  }
 </style>
 </head>
 <body>
@@ -511,6 +553,7 @@
         <div class="stage" aria-hidden="true"><div class="shield3d" id="shield3d"></div></div>
         <div><h1>Dias Panel</h1><div class="state"><span class="dot"></span><span id="heroState">complaintca.ca</span></div></div>
       </div>
+      <button type="button" class="vc-swap" id="vcSwap" aria-pressed="false" aria-label="Vercel paneline geç" title="Vercel paneline geç"><span id="vcNow">Google</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
       <a href="/" id="siteLink" target="_blank" rel="noopener" aria-label="Siteyi aç" style="flex:none;line-height:0"><img class="emblem" src="/assets/brand/logo.svg" alt="" width="40" height="40" decoding="async"></a>
     </div>
   </header>
@@ -621,7 +664,7 @@
       <p class="empty" id="agSub">Son durum GitHub Actions'tan gelir.</p>
     </section>
 
-    <nav class="bar-nav" aria-label="Bölümler">
+    <nav class="bar-nav" id="secNav" aria-label="Bölümler">
       <button type="button" style="--c:#c084fc" data-sec="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lb">Genel</span><span class="q">Bugün kaç kişi geldi?</span></button>
       <button type="button" style="--c:#38bdf8" data-sec="traffic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lb">Trafik</span><span class="q">Kaç sayfa okundu?</span></button>
       <button type="button" style="--c:#fbbf24" data-sec="google"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="lb">Google</span><span class="q">Google’da nasılım?</span></button>
@@ -630,6 +673,9 @@
       <button type="button" style="--c:#a78bfa" data-sec="agents"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg><span class="lb">Ajanlar</span><span class="q">Yapay zekâ çalışıyor mu?</span></button>
       <button type="button" style="--c:#fb7185" data-sec="security"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span class="lb">Güvenlik</span><span class="q">Site güvende mi?</span></button>
     </nav>
+    <!-- VERCEL PANELİ: same look, only Vercel Web Analytics numbers. The white arrow opens it. -->
+    <section class="sec" id="v-vercel" hidden><div id="vc"></div></section>
+    <nav class="bar-nav" id="vcNav" aria-label="Vercel soruları" hidden></nav>
   </div>
 </main>
 <script>
@@ -1927,14 +1973,178 @@
   });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
 
-  $('loginForm').addEventListener('submit', function (ev) { ev.preventDefault(); setKey($('key').value.trim()); load(); d3Load(); });
+  $('loginForm').addEventListener('submit', function (ev) { ev.preventDefault(); setKey($('key').value.trim()); load(); d3Load(); vcLoad(); });
   // Logo: marks this device as the owner's, then opens the site (not counted as a visitor).
   $('siteLink').addEventListener('click', function () { ownerCookie(true); });
   $('logout').addEventListener('click', function () { setKey(''); ownerCookie(false); showLogin(); });
+  // ── Vercel paneli: its own questions and numbers (/api/shield?vercel=1), never
+  // mixed with the Google ones. The arrow in the header swaps the two panels.
+  var vcOn = store('shieldPanel') === 'vercel', vcQ = store('shieldVcQ') || 'visitors', vcData = {}, vcErr = '', vcHover = null, vcHtml = '';
+  // [id, short name, question, icon]; a string starts a group.
+  var VC_Q = [
+    'Her planda',
+    ['visitors', 'Kişi', 'Bugün kaç kişi geldi?', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.500M18 14.500c2 .8 3.2 2.7 3.5 5.5"/>'],
+    ['views', 'Sayfa', 'Kaç sayfa okundu?', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+    ['pages', 'Okunan', 'En çok ne okunuyor?', '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>'],
+    ['sources', 'Kaynak', 'Nereden geldiler?', '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'],
+    ['countries', 'Ülke', 'Hangi ülkeden geldiler?', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>'],
+    ['devices', 'Cihaz', 'Telefon mu, bilgisayar mı?', '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.500h2"/>'],
+    'Pro planda',
+    ['months', '12 ay', 'Bir yılda ne kadar büyüdüm?', '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>'],
+    ['events', 'Olay', 'Sitede ne yapıyorlar?', '<path d="M5 3l14 8-6 2-2 6z"/>'],
+    ['campaigns', 'Kampanya', 'Hangi kampanya getirdi?', '<path d="M3 10v4l12 5V5zM18 9a4 4 0 0 1 0 6M6 15l1 5h3l-1-4"/>']
+  ];
+  var VC_LIST = {
+    pages: ['sayfa', 'En çok okunan', 'görüntüleme'], sources: ['kaynak', 'En çok getiren', 'görüntüleme'], countries: ['ülke', 'En çok gelen', 'görüntüleme'],
+    devices: ['cihaz', 'En çok kullanılan', 'görüntüleme'], events: ['olay', 'En çok yapılan', 'kez'], campaigns: ['kampanya', 'En çok getiren', 'görüntüleme']
+  };
+  var VC_WHY = {
+    no_token: ['Vercel henüz bağlı değil', ''], bad_token: ['Vercel anahtarı kabul edilmedi', 'Anahtarın süresi dolmuş ya da yetkisi eksik olabilir.'],
+    not_found: ['Vercel bu projede analitik bulamadı', 'Anahtar, sitenin bulunduğu Vercel ekibine yetkili olmalı.'], plan: ['Vercel planı bu veriyi vermiyor', ''],
+    busy: ['Vercel çok sık sorulduğu için beklet diyor', 'Birkaç dakika sonra yeniden deneyin.'], error: ['Vercel verisi alınamadı', 'Birazdan yeniden deneyin.']
+  };
+  function vcCountry(c) { try { return /^[A-Z]{2}$/.test(c) ? flag(c) + new Intl.DisplayNames(['tr'], { type: 'region' }).of(c) : c; } catch (e) { return c; } }
+  function vcName(q, k) {
+    if (k === 'Others') return 'Diğerleri';
+    if (!k) return q === 'sources' ? 'Doğrudan' : q === 'campaigns' ? 'Kampanyasız' : 'Bilinmiyor';
+    if (q === 'countries') return vcCountry(k);
+    if (q === 'devices') return { mobile: 'Telefon', desktop: 'Bilgisayar', tablet: 'Tablet' }[k.toLowerCase()] || k;
+    return k === '/' ? 'Ana sayfa' : k;
+  }
+  // Change against the period before; html, built from numbers only.
+  function vcDelta(now, before) {
+    if (!before) return '';
+    var p = Math.round((now - before) / before * 100);
+    return ' <small class="' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '↑' : '↓') + ' %' + Math.abs(p).toLocaleString('tr-TR') + '</small>';
+  }
+  function vcTop(c) { return '<div class="pc-top"><p class="pc-num' + (c.word ? ' word' : '') + '">' + esc(c.num) + '</p><div class="pc-ans"><h2>' + esc(c.ans) + '</h2>' + (c.sub ? '<p>' + esc(c.sub) + '</p>' : '') + '</div></div>'; }
+  function vcPer() { return '<div class="pc-per" role="group" aria-label="Dönem">' + PC_PER.map(function (p) { return '<button type="button" data-vcper="' + p[0] + '" aria-pressed="' + (p[0] === gDays) + '">' + p[1] + '</button>'; }).join('') + '</div>'; }
+  function vcCells(k) { return '<div class="pc-k">' + k.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>'; }
+  function vcMonth(m) { return new Date(m + '-01T00:00:00Z').toLocaleDateString('tr-TR', { month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+  function vcChart(title, unit, rows, last, per) {
+    if (!rows.length) return '<p class="empty">Bu dönemde kayıt yok.</p>';
+    var max = Math.max.apply(null, rows.map(function (r) { return r.n; }).concat(1)), cur = rows.length - 1;
+    rows.forEach(function (r, i) { if (r.id === vcHover) cur = i; });
+    var say = function (r) { return r.name + ': ' + d3Num(r.n) + ' ' + unit; };
+    return '<div><div class="pc-ch"><div><b>' + esc(title) + '</b><span id="vcCap">' + esc(say(rows[cur])) + '</span></div>' + (per ? vcPer() : '') + '</div><div class="pc-bars' + (rows.length > 40 ? ' many' : '') + '">' +
+      rows.map(function (r, i) { return '<button type="button" data-vcbar="' + esc(r.id) + '" aria-pressed="' + (i === cur) + '" aria-label="' + esc(say(r)) + '"><i style="height:' + Math.max(1.5, r.n / max * 100).toFixed(1) + '%"></i></button>'; }).join('') +
+      '</div><div class="pc-ends"><span>' + esc(rows[0].name) + '</span><span>' + esc(last) + '</span></div></div>';
+  }
+  function vcBars(q, rows, unit) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r.n; }).concat(1));
+    return '<div class="card pad"><div class="hb vc-list">' + rows.map(function (r) {
+      var name = vcName(q, r.key);
+      return '<span class="lab" title="' + esc(name) + '">' + esc(name) + '</span><span class="val">' + d3Num(r.n) + ' ' + unit + ' · ' + d3Num(r.visitors) + ' kişi</span><div class="bar" style="width:' + (r.n / max * 100).toFixed(1) + '%"></div>';
+    }).join('') + '</div></div>';
+  }
+  function vcSetup(reason) {
+    var why = VC_WHY[reason] || VC_WHY.error, need = reason === 'no_token' || reason === 'bad_token' || reason === 'not_found';
+    return vcTop({ num: need ? 'Bağla' : '–', word: need, ans: why[0], sub: why[1] }) + (need ? '<div class="card pad steps"><ol>' +
+      '<li><a href="https://vercel.com/account/settings/tokens" target="_blank" rel="noopener">Vercel’de bir anahtar (token) oluşturun</a>. Kapsam olarak sitenin ekibini seçin.</li>' +
+      '<li><a href="https://vercel.com/demirksmca-makers-projects/complaint-ca/settings/environment-variables" target="_blank" rel="noopener">Projenin ortam değişkenlerine</a> <code>VERCEL_ANALYTICS_TOKEN</code> adıyla ekleyin.</li>' +
+      '<li>Siteyi Vercel’de yeniden yayınlayın (Redeploy).</li></ol><button type="button" data-vcretry>Yeniden dene</button></div>' : '<div class="steps"><button type="button" data-vcretry>Yeniden dene</button></div>');
+  }
+  function vcView() {
+    var d = vcData[gDays];
+    if (!d) return vcErr ? vcSetup('error') : vcTop({ num: '…', ans: 'Vercel’den veri geliyor', sub: '' });
+    if (!d.ok) return vcSetup(d.reason);
+    var last = d.daily[d.daily.length - 1], unit = vcQ === 'views' ? 'views' : 'visitors', name = (PC_PER.filter(function (p) { return p[0] === d.days; })[0] || ['', ''])[1];
+    if (vcQ === 'visitors' || vcQ === 'views') {
+      var full = d.daily.slice(0, -1), avg = full.length ? Math.round(full.reduce(function (n, r) { return n + r[unit]; }, 0) / full.length) : null, word = vcQ === 'views' ? 'sayfa' : 'kişi';
+      return vcTop({ num: d3Num(last[unit]), ans: vcQ === 'views' ? 'Bugün ' + d3Num(last.views) + ' sayfa açıldı' : 'Bugün ' + d3Num(last.visitors) + ' kişi geldi',
+        sub: (vcQ === 'views' ? (last.visitors ? 'Kişi başı yaklaşık ' + (last.views / last.visitors).toFixed(1).replace('.', ',') + ' sayfa. ' : '') : '') + 'Vercel günü UTC saatine göre sayar; gün daha bitmedi.' }) +
+        vcChart(vcQ === 'views' ? 'Günlük açılan sayfa' : 'Günlük ziyaretçi', word, d.daily.map(function (r) { return { id: r.day, name: pcDay(r.day), n: r[unit] }; }), 'Bugün', true) +
+        vcCells([[d3Num(d.total[unit]) + vcDelta(d.total[unit], d.before && d.before[unit]), 'Son ' + name + ', ' + (vcQ === 'views' ? 'açılan sayfa' : 'gelen kişi')], [d3Num(avg), 'Günlük ortalama ' + word],
+          vcQ === 'views' ? [d3Num(d.total.visitors), 'Son ' + name + ', gelen kişi'] : [d3Num(d.total.views), 'Son ' + name + ', açılan sayfa']]);
+    }
+    if (vcQ === 'months') {
+      if (d.months.error) return vcSetup(d.months.error);
+      var ms = d.months.rows, m = ms[ms.length - 1], done = ms.slice(0, -1).filter(function (r) { return r.views; }), a = done[0], b = done[done.length - 1];
+      if (!m) return vcTop({ num: '–', ans: 'Aylık kayıt yok', sub: '' });
+      var best = ms.reduce(function (x, r) { return r.views > x.views ? r : x; }, m);
+      return vcTop({ num: d3Num(m.views), ans: vcMonth(m.month) + ' ayında açılan sayfa', sub: d3Num(m.visitors) + ' kişi geldi. Ay daha bitmedi.' }) +
+        vcChart('Aylık açılan sayfa', 'sayfa', ms.map(function (r) { return { id: r.month, name: vcMonth(r.month), n: r.views }; }), 'Bu ay', false) +
+        vcCells([[d3Num(ms.reduce(function (n, r) { return n + r.views; }, 0)), 'Son 12 ayda açılan sayfa'], [d3Num(best.views), 'En iyi ay: ' + vcMonth(best.month)],
+          [a && b && a !== b ? (vcDelta(b.views, a.views).trim() || '–') : '–', a && b && a !== b ? vcMonth(a.month) + ' → ' + vcMonth(b.month) : 'Büyüme için iki tam ay gerekiyor']]);
+    }
+    var L = VC_LIST[vcQ], part = d.lists[vcQ];
+    if (part.error) return vcTop({ num: '–', ans: VC_WHY[part.error] ? VC_WHY[part.error][0] : VC_WHY.error[0], sub: vcQ === 'campaigns' ? 'Kampanya (UTM) verisi için Vercel, Pro plana ek olarak Web Analytics Plus isteyebilir.' : '' });
+    // The answer names a real page, source or campaign, not "direct" or "others".
+    var named = part.rows.filter(function (r) { return r.key && r.key !== 'Others'; }).sort(function (x, y) { return y.n - x.n; })[0];
+    if (!part.rows.length || (vcQ === 'campaigns' && !named)) return vcTop({ num: '0', ans: 'Son ' + name + ' içinde ' + L[0] + ' kaydı yok', sub: vcQ === 'events' ? 'Site Vercel’e özel olay göndermeye başlayınca burada görünür.' : '' }) + vcPer();
+    var h = named || part.rows[0];
+    return vcTop({ num: d3Num(h.n), ans: L[1] + ': ' + vcName(vcQ, h.key), sub: 'Son ' + name + ', ' + L[2] + '. ' + d3Num(h.visitors) + ' kişi.' }) + '<div class="pc-ch"><div></div>' + vcPer() + '</div>' + vcBars(vcQ, part.rows, L[2]) +
+      (vcQ === 'devices' ? [['Tarayıcı', 'browsers'], ['İşletim sistemi', 'systems']].map(function (x) { var p = d.lists[x[1]]; return p.rows && p.rows.length ? '<h3 class="ptitle">' + x[0] + '</h3>' + vcBars(x[1], p.rows, 'görüntüleme') : ''; }).join('') : '');
+  }
+  function vcRender() {
+    if (!vcOn) return;
+    var html = vcView();
+    if (html === vcHtml) return;
+    var box = $('vc'), a = document.activeElement, keep = a && box.contains(a) ? (a.dataset.vcper ? '[data-vcper="' + a.dataset.vcper + '"]' : a.dataset.vcbar ? '[data-vcbar="' + a.dataset.vcbar + '"]' : '') : '';
+    vcHtml = html; box.innerHTML = html;
+    if (keep && box.querySelector(keep)) box.querySelector(keep).focus({ preventScroll: true });
+  }
+  function vcLoad(fresh) {
+    if (!vcOn || !getKey()) return;
+    var days = gDays;
+    vcErr = '';
+    if (fresh) { delete vcData[days]; }
+    vcRender();
+    fetch('/api/shield?vercel=1&days=' + days + (fresh ? '&fresh=1' : ''), { headers: { 'x-shield-key': getKey() }, cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !('ok' in d)) throw new Error(); return d; }); })
+      // A failed refresh keeps the numbers already on screen.
+      .then(function (d) { if (d.ok || !vcData[days] || !vcData[days].ok) vcData[days] = d; vcRender(); }, function () { vcErr = 'x'; vcRender(); });
+  }
+  function vcPaintNav() {
+    $('vcNav').innerHTML = VC_Q.map(function (q) {
+      return typeof q === 'string' ? '<span class="vc-gr">' + q + '</span>' : '<button type="button" style="--c:#c084fc" data-vc="' + q[0] + '"' + (q[0] === vcQ ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + q[3] + '</svg><span class="lb">' + q[1] + '</span><span class="q">' + q[2] + '</span></button>';
+    }).join('');
+  }
+  function vcSwap(on) {
+    vcOn = on; store('shieldPanel', on ? 'vercel' : '');
+    var b = $('vcSwap'), to = on ? 'Google paneline geç' : 'Vercel paneline geç';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', to); b.title = to;
+    $('vcNow').textContent = on ? 'Vercel' : 'Google';
+    $('secNav').hidden = on; $('vcNav').hidden = !on;
+    if (!on) { var s = store(SEC); showSec($('v-' + s) && s !== 'vercel' ? s : 'home'); return; }
+    loadFrame(''); mkReset();
+    each('.sec', function (v) { v.hidden = v.id !== 'v-vercel'; });
+    vcHtml = ''; vcLoad();
+  }
+  function vcPick(e) {
+    var b = e.target.closest && e.target.closest('[data-vcbar]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    vcHover = b.dataset.vcbar;
+    each('#vc [data-vcbar]', function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    $('vcCap').textContent = b.getAttribute('aria-label'); vcHtml = '';
+  }
+  if (!VC_Q.some(function (q) { return q[0] === vcQ && typeof q !== 'string'; })) vcQ = 'visitors';
+  vcPaintNav();
+  $('vcSwap').addEventListener('click', function () { vcSwap(!vcOn); });
+  $('vcNav').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vc]');
+    if (!b) return;
+    vcQ = b.dataset.vc; vcHover = null; store('shieldVcQ', vcQ);
+    each('[data-vc]', function (x) { x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
+    $('v-vercel').scrollTop = 0; vcRender();
+  });
+  $('vc').addEventListener('pointerover', vcPick);
+  $('vc').addEventListener('focusin', vcPick);
+  $('vc').addEventListener('click', function (e) {
+    var p = e.target.closest('[data-vcper]');
+    // One period for both panels.
+    if (p) { vcHover = null; document.querySelector('#v-traffic [data-gdays="' + p.dataset.vcper + '"]').click(); vcLoad(); }
+    else if (e.target.closest('[data-vcretry]')) vcLoad(true);
+    else vcPick(e);
+  });
+  setInterval(function () { if (!document.hidden) vcLoad(); }, 10 * 60000);
+
   // /shield.html#funnel etc. (links from the Paylaşım page) open that section.
   var hashSec = location.hash.slice(1);
   var savedSec = store(SEC);
+  if (hashSec === 'vercel') { vcOn = true; hashSec = ''; } else if (hashSec) vcOn = false;
   showSec($('v-' + hashSec) ? hashSec : $('v-' + savedSec) ? savedSec : 'home');
+  if (vcOn) vcSwap(true);
   load();
   // Genel's 3D cards (stats cached 3 h on the server).
   if (getKey()) d3Load();
