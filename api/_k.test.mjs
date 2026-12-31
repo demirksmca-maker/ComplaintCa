@@ -4,6 +4,7 @@ import { createCipheriv, createHash, createPublicKey, diffieHellman, generateKey
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 // A throwaway key, a throwaway pack and a pretend store: nothing real is used.
 const { publicKey, privateKey } = generateKeyPairSync('x25519');
@@ -35,7 +36,7 @@ globalThis.fetch = async (u, o) => {
   });
   return { ok: true, json: async () => out.map(result => ({ result })) };
 };
-const { kPage, IP_TRIES, DAY_TRIES } = await import(join(cwd, 'api', '_k.js'));
+const { kPage, IP_TRIES, DAY_TRIES } = await import(pathToFileURL(join(cwd, 'api', '_k.js')).href);
 process.on('exit', () => process.chdir(cwd));
 
 async function ask(k, { method = 'GET', body, cookie, ip = '1.1.1.1', origin = 'https://site' } = {}) {
