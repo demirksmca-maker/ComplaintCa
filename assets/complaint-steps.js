@@ -278,6 +278,8 @@
     '#cc-steps .as .as-btns button::before{content:"";position:absolute;inset:3px;border-radius:10px;border:1px solid rgba(255,226,150,.35);pointer-events:none}',
     '#cc-steps .as .as-use{background:linear-gradient(rgba(40,10,60,.2),rgba(40,10,60,.4)) padding-box,url(/assets/choice/marble.webp) center/cover padding-box,linear-gradient(135deg,#7a5418 0%,#f6dc8a 22%,#b8862c 45%,#fff0b8 62%,#9a6a1c 82%,#e9c56a 100%) border-box}',
     '#cc-steps .as .as-keep{background:linear-gradient(rgba(20,8,0,.25),rgba(20,8,0,.4)) padding-box,url(/assets/choice/walnut.webp) center/cover padding-box,linear-gradient(135deg,#7a5418 0%,#f6dc8a 22%,#b8862c 45%,#fff0b8 62%,#9a6a1c 82%,#e9c56a 100%) border-box;color:#f6ead2}',
+    // Desktop: as wide as the home page, the six cards in two rows of three.
+    '@media (min-width:1000px){#cc-steps .cs-wrap{max-width:1296px;padding-left:28px;padding-right:28px}#cc-steps .cs-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(130px,1fr));gap:14px}#cc-steps .cs-card b{font-size:19px}#cc-steps .cs-card small{font-size:17px}}',
     '@media (prefers-reduced-motion:reduce){#cc-steps *,#cc-steps *::before,#cc-steps *::after{animation:none!important;transition:none!important}#cc-steps .cs-quote .t,#cc-steps .cs-quote cite{opacity:1;filter:none;transform:none}}'
   ].join('\n');
 

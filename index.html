@@ -321,7 +321,8 @@ a,button,[onclick]{-webkit-tap-highlight-color:transparent;touch-action:manipula
 #lang-fab{display:none!important}
 #pg-land #a-fab .a-smoke{display:none}#pg-land #a-status{font-family:Cinzel,Georgia,serif;letter-spacing:.24em;color:#f3e6ea}
 @media (prefers-reduced-motion:reduce){#pg-land .hero-title em{animation:none}}
-/* ── LANDING, desktop: the "complaint desk". Phones and tablets keep the one-screen tile layout above. ── */
+/* ── LANDING, desktop: the "complaint desk". Phones and tablets keep the one-screen tile layout above.
+   Everything from the logo to the "not a government agency" line fits one screen from 640px of height up, so spacing scales with vh. ── */
 .desk,.route,.topbar-nav{display:none}
 @media (min-width:1000px){
   .topbar-inner{position:relative;max-width:1376px;padding:0 40px}
@@ -331,50 +332,60 @@ a,button,[onclick]{-webkit-tap-highlight-color:transparent;touch-action:manipula
   .topbar-nav a{display:inline-flex;align-items:center;height:46px;color:#efe3f5;font:500 .94rem Inter,system-ui,sans-serif;text-decoration:none}
   .topbar-nav button{align-self:center;min-width:44px;height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(244,214,255,.35);background:transparent;color:#f3eefa;font:600 .86rem Inter,system-ui,sans-serif;cursor:pointer}
   .topbar-nav a:hover{color:#fff;text-decoration:underline}
-  #pg-land .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:72px;align-items:start;justify-items:start;text-align:left;height:auto;min-height:100vh;padding:92px max(40px,calc(50% - 648px)) 44px}
+  #pg-land .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:72px;align-items:start;justify-items:start;text-align:left;height:auto;min-height:100vh;padding:calc(46px + 2.4vh) max(40px,calc(50% - 648px)) 1.6vh}
   #pg-land .hero>*{grid-column:1/-1}
   #pg-land .hero>.hero-eyebrow,#pg-land .hero>.hero-title,#pg-land .hero>.hero-slogan,#pg-land .hero>.desk{grid-column:1}
-  #pg-land .hero-eyebrow{font-size:.74rem;letter-spacing:.14em;color:#e2d3ea;margin-bottom:12px}
-  #pg-land .hero-title{max-width:none;margin:0;font-size:clamp(2.5rem,4.1vw,3.6rem);line-height:1.1}
-  #pg-land .hero-slogan{text-align:left;margin:14px 0 22px;max-width:none}
-  #pg-land .hero-slogan-main{font-size:1.3rem}
+  #pg-land .hero-eyebrow{font-size:.74rem;letter-spacing:.14em;color:#e2d3ea;margin-bottom:1vh}
+  #pg-land .hero-title{max-width:none;margin:0;font-size:clamp(2rem,min(3.4vw,5.9vh),3.6rem);line-height:1.1}
+  #pg-land .hero-slogan{text-align:left;margin:1.2vh 0 1.8vh;max-width:none}
+  #pg-land .hero-slogan-main{font-size:clamp(1rem,2.5vh,1.3rem)}
   #pg-land .hero-slogan-main cite{justify-content:flex-start;font-size:.55em}
   #pg-land .hero-slogan-main cite::before{display:none}
   .desk{display:block;width:100%;position:relative;z-index:1}
-  .desk label{display:block;margin:0 0 12px;text-transform:none;letter-spacing:.02em;font:700 1.25rem Cinzel,Georgia,serif;color:#fff}
+  .desk label{display:block;margin:0 0 1vh;text-transform:none;letter-spacing:.02em;font:700 1.25rem Cinzel,Georgia,serif;color:#fff}
   .desk-glow{position:relative;overflow:hidden;border-radius:18px;padding:3px;background:#a56be0;box-shadow:0 0 38px rgba(197,140,255,.5)}
   /* The light that glides round the box: only a transform moves, so it costs no layout or repaint. */
   .desk-glow::before{content:"";position:absolute;left:50%;top:50%;width:130%;aspect-ratio:1;margin:-65% 0 0 -65%;background:conic-gradient(transparent 0 62%,#ff5ea8 78%,#fff 90%,#d8b4fe 95%,transparent);animation:deskGlide 9s linear infinite}
-  .desk-glow textarea{position:relative;display:block;width:100%;margin:0;min-height:128px;resize:vertical;border:0;border-radius:15px;background:#432563;color:#fff;padding:16px 18px;font:400 1.06rem/1.5 Inter,system-ui,sans-serif}
+  .desk-glow textarea{position:relative;display:block;width:100%;margin:0;height:clamp(76px,13vh,190px);min-height:76px;resize:vertical;border:0;border-radius:15px;background:#432563;color:#fff;padding:12px 18px;font:400 1.06rem/1.5 Inter,system-ui,sans-serif}
   .desk-glow textarea::placeholder{color:#e6d8f2;opacity:1}
   .desk-glow:focus-within{box-shadow:0 0 0 3px #f0dcff,0 0 46px rgba(216,180,254,.7)}
   .desk-glow textarea:focus{outline:none}
-  .desk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:14px 0 18px;font:400 .94rem/1.4 Inter,system-ui,sans-serif;color:#e2d3ea}
-  .desk-go{min-height:52px;padding:0 28px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:#8636d9;color:#fff;font:700 1.02rem Cinzel,Georgia,serif;cursor:pointer}
+  .desk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:1.3vh 0;font:400 .94rem/1.4 Inter,system-ui,sans-serif;color:#e2d3ea}
+  .desk-go{min-height:clamp(44px,6.2vh,52px);padding:0 28px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:#8636d9;color:#fff;font:700 1.02rem Cinzel,Georgia,serif;cursor:pointer}
   .desk-go:hover{background:#9546e8}
-  .desk-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-  .desk-chips a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid rgba(244,214,255,.3);background:rgba(20,6,24,.45);color:#f1e6f6;font:400 .94rem Inter,system-ui,sans-serif;text-decoration:none}
+  .desk-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .desk-chips a{display:inline-flex;align-items:center;min-height:clamp(32px,4.7vh,42px);padding:0 14px;border-radius:21px;border:1px solid rgba(244,214,255,.3);background:rgba(20,6,24,.45);color:#f1e6f6;font:400 .88rem Inter,system-ui,sans-serif;text-decoration:none}
   .desk-chips a:hover{border-color:#d8b4fe;background:rgba(138,92,246,.25)}
   .desk-go:focus-visible,.desk-chips a:focus-visible,.topbar-nav a:focus-visible,.topbar-nav button:focus-visible{outline:3px solid #f0dcff;outline-offset:3px}
   #pg-land .hero>.route{grid-column:2;grid-row:1/5;align-self:center;width:100%;display:flex;flex-direction:column;position:relative;z-index:1;color:#ecdff2;font:400 .92rem/1.45 Inter,system-ui,sans-serif}
   .route b{display:block;font:700 1.12rem/1.3 Cinzel,Georgia,serif;color:#fff}
-  .route>div{padding:16px 18px;border-radius:14px;border:1px solid rgba(244,214,255,.26);background:rgba(255,255,255,.08)}
+  .route>div{padding:clamp(9px,1.7vh,18px) 18px;border-radius:14px;border:1px solid rgba(244,214,255,.26);background:rgba(255,255,255,.08)}
   .route>div:nth-of-type(even){background:linear-gradient(155deg,rgba(168,44,112,.6),rgba(66,10,44,.55))}
   .route>div:last-of-type{background:linear-gradient(155deg,rgba(126,84,214,.62),rgba(44,18,96,.55))}
   .route ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-  .route li{padding:20px 6px;text-align:center;border-radius:14px;border:1px solid rgba(244,214,255,.26);background:linear-gradient(155deg,rgba(126,84,214,.62),rgba(44,18,96,.55));font:700 clamp(.84rem,1.2vw,1.04rem) Cinzel,Georgia,serif;color:#fff}
+  .route li{padding:clamp(11px,2.1vh,22px) 6px;text-align:center;border-radius:14px;border:1px solid rgba(244,214,255,.26);background:linear-gradient(155deg,rgba(126,84,214,.62),rgba(44,18,96,.55));font:700 clamp(.84rem,1.2vw,1.04rem) Cinzel,Georgia,serif;color:#fff}
   .route li:nth-child(2){background:linear-gradient(155deg,rgba(168,44,112,.6),rgba(66,10,44,.55))}
-  .route i{width:2px;height:32px;margin:0 auto;background:#c58cff}
-  #pg-land .hub-kicker{margin:44px 0 14px;font-size:.84rem;letter-spacing:.14em;color:#e2d3ea}
-  #pg-land .hub-tiles{max-width:none;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(116px,auto);gap:16px}
-  #pg-land .hub-tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;padding:18px 44px 18px 22px;text-align:left}
-  #pg-land .hub-tile .hub-icon{position:relative;top:auto;left:auto;flex:none;width:30px;height:30px}
+  .route i{position:relative;overflow:hidden;width:2px;height:clamp(14px,3vh,34px);margin:0 auto;background:#c58cff}
+  /* A pulse runs down the lines, the topic under the pointer lights the level that usually handles it,
+     and the dove takes the letter down the route once something is written. */
+  .route i::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(transparent,#fff,transparent);transform:translateY(-100%);animation:routePulse 4.8s linear infinite}
+  .route i:nth-of-type(2)::after{animation-delay:.7s}.route i:nth-of-type(3)::after{animation-delay:1.4s}
+  .route li{transition:box-shadow .3s,border-color .3s,transform .3s}
+  .hero:has([data-lv=p]:is(:hover,:focus-visible)) .route li:nth-child(2),.hero:has([data-lv=f]:is(:hover,:focus-visible)) .route li:nth-child(3){border-color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 30px rgba(228,192,255,.75);transform:translateY(-2px)}
+  .route-dove{position:absolute;right:4px;top:0;width:50px;height:100%;pointer-events:none;transform:translateY(-35px)}
+  .route-dove::before{content:"";display:block;width:46px;height:37px;background:url(/assets/dove-perch.webp) 0 0/400% 100% no-repeat}
+  .hero:has(#desk-what:not(:placeholder-shown)) .route-dove{transform:translateY(calc(100% - 74px));transition:transform 3.6s cubic-bezier(.45,.05,.4,1)}
+  .hero:has(#desk-what:not(:placeholder-shown)) .route-dove::before{width:50px;height:74px;background:url(/assets/dove-fly-letter.webp) 0 0/600% 100% no-repeat;animation:doveWing .5s steps(6) infinite}
+  #pg-land .hub-kicker{margin:1.8vh 0 1vh;font-size:.78rem;letter-spacing:.14em;color:#e2d3ea}
+  #pg-land .hub-tiles{max-width:none;margin:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(clamp(62px,10vh,116px),auto);gap:12px}
+  #pg-land .hub-tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:8px 14px;text-align:left}
+  #pg-land .hub-tile .hub-icon{position:relative;top:auto;left:auto;flex:none;width:26px;height:26px}
   #pg-land .hub-tile-body{text-align:left}
-  #pg-land .hub-tile-title{font-size:1.08rem}
-  #pg-land .hub-tile-desc{display:block;margin-top:5px;font:400 .9rem/1.45 Inter,system-ui,sans-serif;color:#ecdff2}
-  #pg-land .hub-tile-arrow{top:16px;font-size:1rem}
-  #pg-land .hub-links{margin-top:22px}
-  #pg-land .hero-trust{gap:8px 26px;margin-top:8px}
+  #pg-land .hub-tile-title{font-size:clamp(.8rem,1.05vw,.98rem);line-height:1.25}
+  #pg-land .hub-tile-desc,#pg-land .hub-tile-arrow,#pg-land .hub-numeral{display:none}
+  #pg-land .hero>.hub-links{grid-column:1;margin:1.2vh 0 0}
+  #pg-land .hero>.hero-trust{grid-column:2;justify-self:end;align-self:center;gap:4px 22px;margin:1.2vh 0 0}
+  #pg-land #l-disc{margin:.6vh 0 0!important;color:#d5c5de!important}
   #pg-land .ht-item{font-size:.76rem}
   #pg-land .home-more .hm-in{box-sizing:border-box;max-width:1376px;padding:64px 40px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px;align-items:start}
   #pg-land .home-more section{margin:0;grid-column:1/-1}
@@ -388,8 +399,13 @@ a,button,[onclick]{-webkit-tap-highlight-color:transparent;touch-action:manipula
   #pg-land .home-more section:nth-of-type(5){grid-column:2;grid-row:4}
   #pg-land .home-more ul.hm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }
+/* Below 680px of height the quote is hidden, so the box needs its own gap under the title. */
+@media (min-width:1000px) and (max-height:680px){.desk{margin-top:1.8vh}}
+@media (min-width:1000px) and (max-width:1199px){#pg-land .hub-tile{gap:8px;padding:8px 9px}#pg-land .hub-tile .hub-icon{width:20px;height:20px}#pg-land .hub-tile-title{font-size:.72rem;letter-spacing:0}}
 @keyframes deskGlide{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){.desk-glow::before{animation:none}}
+@keyframes routePulse{35%,100%{transform:translateY(100%)}}
+@keyframes doveWing{to{background-position:120% 0}}
+@media (prefers-reduced-motion:reduce){.desk-glow::before,.route i::after{animation:none}#pg-land .route-dove{transform:translateY(-35px)!important;transition:none!important}#pg-land .route-dove::before{animation:none!important}}
 
 /* ── APP ── */
 .nav-tabs{background:linear-gradient(180deg,rgba(48,10,44,.97),rgba(36,8,36,.97));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(207,177,231,.14);box-shadow:0 10px 22px -14px rgba(0,0,0,.8);position:sticky;top:46px;z-index:90;padding:8px 12px}
@@ -762,6 +778,31 @@ textarea{resize:vertical;min-height:90px}
 .rv-msg .rv-note{color:#53346b;margin:8px 0 0}
 .rv-acct{display:block;text-align:center;color:#cfb0e8;font-size:.86rem;margin-top:6px}
 #view-lawyerpanel .lex-partner{background:linear-gradient(180deg,#4f1245,#380a31);border:1px solid rgba(207,176,232,.22);border-radius:18px;margin-top:22px}
+/* ── APP PAGES, desktop: as wide as the home page, on the same background. The File screen sets its own width in complaint-steps.js. ── */
+@media (min-width:1000px){
+  #pg-app::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(20,6,24,.3),rgba(20,6,24,.5)),#0d0614 url(/assets/brand/bg-aurora.svg) center/cover no-repeat}
+  .nav-inner{max-width:min(1296px,calc(100% - 56px))}
+  .nav-tab{font-size:.84rem;padding:12px 8px;color:rgba(240,230,250,.8)}
+  .amain{max-width:1376px;padding-left:40px;padding-right:40px}
+  #auth-panel-ref:not([style*="none"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;grid-template-rows:repeat(3,auto) 1fr}
+  #auth-panel-ref>*{grid-column:1}
+  #auth-panel-ref>#trk-feed-card{grid-column:2;grid-row:1/5;margin-top:0!important}
+  #auth-panel-login,#auth-panel-signup,#form-sec{max-width:760px;margin:0 auto}
+  #lw-provs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+  #lw-provs .lw-prov{padding-top:20px!important;padding-bottom:20px!important;font-size:.88rem!important}
+  #lw-areas{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+  #lw-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 20px}
+  #view-cyber{margin:0;padding:26px 28px 22px}
+  #cy-step-1 .card>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(130px,auto));gap:14px!important}
+  .vfy-container:not([style*="none"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:stretch}
+  .vfy-container>*{grid-column:1/-1}
+  .vfy-container>.vfy-note-wrap{grid-column:1;display:flex;flex-direction:column;margin:20px 0}
+  .vfy-container>.vfy-note-wrap .vfy-note{flex:1}
+  .vfy-container>.vfy-dropzone{grid-column:2;margin:20px 0}
+  #view-lawyerpanel{border-radius:26px}
+  #view-lawyerpanel .lex-partner-text{max-width:640px}
+  #lawyer-panel-feed:has(>.lex-row){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;align-items:start}
+}
 .rq{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(207,177,231,.12);border:1px solid rgba(207,177,231,.5)}
 .rqt{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:8px}
 .rqb{display:flex;gap:8px;flex-wrap:wrap}
@@ -817,7 +858,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')ccChoiceClos
 // No visible close button: a tap on the dimmed page around the card closes it.
 document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.target.closest('.cc-card,.cc-srx'))ccChoiceClose()});
 </script>
-<script defer src="/assets/complaint-steps.js?v=20261230a"></script>
+<script defer src="/assets/complaint-steps.js?v=20261230b"></script>
 <a href="/trap/archive" rel="nofollow" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">archive</a>
 
 
@@ -905,17 +946,17 @@ document.getElementById('cc-choice').addEventListener('click',function(e){if(!e.
       <div class="desk-glow"><textarea id="desk-what" rows="4" maxlength="5000" placeholder="In your own words: what happened, who was involved and what you want fixed."></textarea></div>
       <div class="desk-row"><span>You can file anonymously, in the language you prefer.</span><button type="submit" class="desk-go">File a Complaint</button></div>
       <ul class="desk-chips" aria-label="Popular guides">
-        <li><a href="/guides/landlord-tenant-complaint-canada-guide.html">Rent or repairs</a></li>
-        <li><a href="/guides/telecom-complaint-canada-guide.html">Phone bill</a></li>
-        <li><a href="/guides/banking-complaint-canada-guide.html">Bank</a></li>
-        <li><a href="/guides/airline-complaint-canada-guide.html">Airline</a></li>
-        <li><a href="/guides/insurance-complaint-canada-guide.html">Insurance</a></li>
-        <li><a href="/guides/employment-complaint-canada-guide.html">Unpaid wages</a></li>
-        <li><a href="/guides/online-shopping-chargeback-canada-guide.html">Refund</a></li>
-        <li><a href="/guides/healthcare-complaint-canada-guide.html">Hospital</a></li>
+        <li><a data-lv="p" href="/guides/landlord-tenant-complaint-canada-guide.html">Rent or repairs</a></li>
+        <li><a data-lv="f" href="/guides/telecom-complaint-canada-guide.html">Phone bill</a></li>
+        <li><a data-lv="f" href="/guides/banking-complaint-canada-guide.html">Bank</a></li>
+        <li><a data-lv="f" href="/guides/airline-complaint-canada-guide.html">Airline</a></li>
+        <li><a data-lv="p" href="/guides/insurance-complaint-canada-guide.html">Insurance</a></li>
+        <li><a data-lv="p" href="/guides/employment-complaint-canada-guide.html">Unpaid wages</a></li>
+        <li><a data-lv="p" href="/guides/online-shopping-chargeback-canada-guide.html">Refund</a></li>
+        <li><a data-lv="p" href="/guides/healthcare-complaint-canada-guide.html">Hospital</a></li>
       </ul>
     </form>
-    <div class="route" role="group" aria-label="Where your complaint goes">
+    <div class="route" role="group" aria-label="Where your complaint goes"><span class="route-dove" aria-hidden="true"></span>
       <div><b>Your words</b>What happened, who was involved, what you want fixed.</div>
       <i aria-hidden="true"></i>
       <ul><li>Municipal</li><li>Provincial</li><li>Federal</li></ul>

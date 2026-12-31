@@ -46,3 +46,10 @@ test('home box: without the six steps the classic form gets the text', () => {
 test('home box: the complaint screen offers the hook', () => {
   assert.ok(read('assets/complaint-steps.js').includes('window.ccStepsWhat = function'));
 });
+
+test('home chips: each one lights a level of the route', () => {
+  const html = read('index.html');
+  const chips = html.slice(html.indexOf('<ul class="desk-chips"'), html.indexOf('</ul>', html.indexOf('<ul class="desk-chips"')));
+  assert.equal((chips.match(/<a /g) || []).length, (chips.match(/<a data-lv="[pf]" /g) || []).length);
+  assert.ok(html.includes('class="route-dove"'));
+});
