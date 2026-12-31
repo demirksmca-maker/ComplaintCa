@@ -240,7 +240,7 @@ export async function shieldView(req, res) {
   // Analytics only (cached 10 min; &fresh=1 to refetch).
   if (req.query && req.query.vercel) {
     try {
-      return res.status(200).json(await vercelPanel(pipeline, { fresh: req.query.fresh === '1', days: Number(req.query.days) || 28 }));
+      return res.status(200).json(await vercelPanel(pipeline, { fresh: req.query.fresh === '1', tz: String(req.query.tz || ''), days: Number(req.query.days) || 28 }));
     } catch (err) {
       console.error('vercel analytics error:', err && err.message);
       return res.status(502).json({ ok: false, reason: 'error' });

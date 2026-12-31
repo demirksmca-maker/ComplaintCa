@@ -2052,7 +2052,7 @@
     if (vcQ === 'visitors' || vcQ === 'views') {
       var full = d.daily.slice(0, -1), avg = full.length ? Math.round(full.reduce(function (n, r) { return n + r[unit]; }, 0) / full.length) : null, word = vcQ === 'views' ? 'sayfa' : 'kişi';
       return vcTop({ num: d3Num(last[unit]), ans: vcQ === 'views' ? 'Bugün ' + d3Num(last.views) + ' sayfa açıldı' : 'Bugün ' + d3Num(last.visitors) + ' kişi geldi',
-        sub: (vcQ === 'views' ? (last.visitors ? 'Kişi başı yaklaşık ' + (last.views / last.visitors).toFixed(1).replace('.', ',') + ' sayfa. ' : '') : '') + 'Vercel günü UTC saatine göre sayar; gün daha bitmedi.' }) +
+        sub: (vcQ === 'views' ? (last.visitors ? 'Kişi başı yaklaşık ' + (last.views / last.visitors).toFixed(1).replace('.', ',') + ' sayfa. ' : '') : '') + (d.stale ? 'Vercel şu an yanıt vermiyor; ' + new Date(d.at).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' verisi.' : 'Gece yarısından beri, sizin saatinizle; gün daha bitmedi.') }) +
         vcChart(vcQ === 'views' ? 'Günlük açılan sayfa' : 'Günlük ziyaretçi', word, d.daily.map(function (r) { return { id: r.day, name: pcDay(r.day), n: r[unit] }; }), 'Bugün', true) +
         vcCells([[d3Num(d.total[unit]) + vcDelta(d.total[unit], d.before && d.before[unit]), 'Son ' + name + ', ' + (vcQ === 'views' ? 'açılan sayfa' : 'gelen kişi')], [d3Num(avg), 'Günlük ortalama ' + word],
           vcQ === 'views' ? [d3Num(d.total.visitors), 'Son ' + name + ', gelen kişi'] : [d3Num(d.total.views), 'Son ' + name + ', açılan sayfa']]);
@@ -2090,7 +2090,7 @@
     vcErr = '';
     if (fresh) { delete vcData[days]; }
     vcRender();
-    fetch('/api/shield?vercel=1&days=' + days + (fresh ? '&fresh=1' : ''), { headers: { 'x-shield-key': getKey() }, cache: 'no-store' })
+    fetch('/api/shield?vercel=1&days=' + days + '&tz=' + encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone || '') + (fresh ? '&fresh=1' : ''), { headers: { 'x-shield-key': getKey() }, cache: 'no-store' })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok || !('ok' in d)) throw new Error(); return d; }); })
       // A failed refresh keeps the numbers already on screen.
       .then(function (d) { if (d.ok || !vcData[days] || !vcData[days].ok) vcData[days] = d; vcRender(); }, function () { vcErr = 'x'; vcRender(); });
