@@ -1,0 +1,112 @@
+/* Desktop look "stained glass": loaded only from 1000px up (see the media attribute of the link in index.html).
+   It only dresses the existing markup, so removing that one link brings the previous look back.
+   --a and --b are the two tones of a pane; --champ is the champagne tone of the headings. */
+:root{--champ:#f7e7ce;--champ-ink:linear-gradient(100deg,#fffaf0 0%,#f3dfb8 30%,#fffdf6 46%,#e3c493 66%,#f7e7ce 100%);--lead:#150620}
+:is(.route>div,.route li,.hub-tile,.cs-card,.cy-crime,.lw-prov,#view-lawyer>div:first-child){--glass:linear-gradient(118deg,transparent 65%,rgba(255,255,255,.1) 65.200%),linear-gradient(62deg,rgba(255,255,255,.08) 50%,transparent 50.200%),linear-gradient(155deg,var(--a),var(--b));
+  --leads:linear-gradient(62deg,transparent 21.700%,var(--lead) 21.800% 22.200%,transparent 22.300%) 60px 0,linear-gradient(118deg,transparent 36.700%,var(--lead) 36.800% 37.200%,transparent 37.300%),var(--glass)}
+
+/* Sky: night violet with turquoise light, and smoke that drifts slowly (transform only, no repaint). */
+html #pg-land .hero,html #pg-app::before{background:radial-gradient(60% 46% at 12% 20%,rgba(22,150,160,.34),transparent),radial-gradient(48% 50% at 88% 30%,rgba(28,96,190,.3),transparent),radial-gradient(60% 50% at 62% 96%,rgba(150,28,110,.26),transparent),linear-gradient(#150a30,#0d0418)}
+html #pg-land .hero::before,html #pg-land .hero-orb,html #pg-app::after{content:"";position:absolute;left:-25%;top:-15%;right:auto;bottom:auto;width:150%;height:125%;border-radius:0;pointer-events:none;background:url(/assets/glass/smoke-a.svg) center/100% 100% no-repeat;opacity:.34;will-change:transform;animation:glassDrift 46s ease-in-out infinite alternate}
+html #pg-land .hero-orb{background-image:url(/assets/glass/smoke-b.svg);opacity:.3;animation:glassDriftB 62s ease-in-out infinite alternate}
+html #pg-app::after{position:fixed;z-index:-1}
+
+@keyframes glassDrift{from{transform:translate3d(-11%,-4%,0)}to{transform:translate3d(13%,6%,0)}}
+@keyframes glassDriftB{from{transform:translate3d(12%,5%,0)}to{transform:translate3d(-12%,-5%,0)}}
+
+html #pg-land .hero>:is(.hero-eyebrow,.hero-title,.hub-kicker,.hub-tiles,.hub-links,.hero-trust,#l-disc){position:relative;z-index:1}
+
+/* Champagne lettering */
+html #pg-land .hero-title,html #pg-land .desk label{color:var(--champ)}
+html #pg-land .hero-title em{background:var(--champ-ink) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text}
+html #pg-land :is(.hero-eyebrow,.hub-kicker,.hero-slogan-main,.hero-slogan-main cite,.ht-item),html .amain .ct{color:var(--champ)}
+html #pg-land .hub-kicker{display:flex;align-items:center;gap:16px;width:100%}
+html #pg-land .hub-kicker::before,html #pg-land .hub-kicker::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a566)}
+html #pg-land .hub-kicker::after{transform:scaleX(-1)}
+
+/* Home: complaint box */
+html .desk-glow{background:#7d5bd0;box-shadow:0 0 34px rgba(70,200,210,.34)}
+html .desk-glow::before{background:conic-gradient(transparent 0 58%,#2fd3cf 72%,#b388ff 82%,#fff3d9 92%,transparent)}
+html .desk-glow textarea{background:#2a1450}
+html .desk-go{border:1px solid #f3dfb8;background:linear-gradient(100deg,#6a22d6,#b01a5a);color:var(--champ);box-shadow:0 8px 26px -10px #e0246e}
+html .desk-go:hover{background:linear-gradient(100deg,#7a31e8,#c4236a)}
+html .desk-chips a{background:rgba(24,9,48,.78);border-color:rgba(243,223,184,.5);color:#f8efe1}
+
+/* Home: rose window beside the route */
+html #pg-land .hero>.route{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(9px,1.6vh,16px) 24px;align-items:stretch}
+html .route::before,html .route::after{content:"";grid-area:1/1/4/2;place-self:center;width:min(100%,44vh);aspect-ratio:1;background:url(/assets/glass/rose-wheel.svg) center/contain no-repeat;border-radius:50%}
+html .route::before{box-shadow:0 0 54px rgba(150,120,255,.5);animation:glassTurn 170s linear infinite}
+html .route::after{position:relative;z-index:1;background-image:url(/assets/glass/rose-leaf.svg)}
+@keyframes glassTurn{to{transform:rotate(1turn)}}
+html .route>i{display:none}
+html .route>div:nth-of-type(1){grid-row:1}html .route>div:nth-of-type(2){grid-row:2}html .route>div:last-of-type{grid-row:3}
+html .route>div{grid-column:2;display:flex;flex-direction:column;justify-content:center;color:#fbf3e6;font-size:.88rem}
+html .route>div,html .route li{border:3px solid var(--lead);outline:1px solid rgba(243,223,184,.7);background:var(--glass)}
+html .route>div:nth-of-type(1){--a:#6d28e0;--b:#35108c}html .route>div:nth-of-type(2){--a:#b81c5a;--b:#650b33;background:var(--glass)}html .route>div:last-of-type{--a:#1767b8;--b:#0a3272;background:var(--glass)}
+html .route b,html .route li{color:var(--champ)}
+html .route ul{grid-column:1/-1;grid-row:4}
+html .route li{--a:#0c7f74;--b:#064039;border-radius:24px;padding-block:clamp(8px,1.5vh,14px)}
+html .route li:nth-child(2){--a:#7f22b8;--b:#430a6c;background:var(--glass)}html .route li:nth-child(3){--a:#a35c0a;--b:#613004}
+
+/* Home: six paths as arched panes */
+html #pg-land .hub-tile:nth-of-type(n){border:3px solid var(--lead);outline:1px solid rgba(243,223,184,.7);border-radius:38px 38px 10px 10px;padding:12px 14px;background:var(--glass)}
+html #pg-land .hub-tile .hub-icon,html #pg-land .hub-tile-title{color:var(--champ)}
+html #pg-land .hub-tile:hover{filter:brightness(1.18);transform:translateY(-3px)}
+html .hub-tile:nth-of-type(1),html #cc-steps .cs-card:nth-of-type(1),html .cy-crime:nth-of-type(1){--a:#6d28e0;--b:#35108c}
+html .hub-tile:nth-of-type(2),html #cc-steps .cs-card:nth-of-type(2),html .cy-crime:nth-of-type(2){--a:#b81c5a;--b:#650b33}
+html .hub-tile:nth-of-type(3),html #cc-steps .cs-card:nth-of-type(3),html .cy-crime:nth-of-type(3){--a:#1767b8;--b:#0a3272}
+html .hub-tile:nth-of-type(4),html #cc-steps .cs-card:nth-of-type(4),html .cy-crime:nth-of-type(4){--a:#a35c0a;--b:#613004}
+html .hub-tile:nth-of-type(5),html #cc-steps .cs-card:nth-of-type(5),html .cy-crime:nth-of-type(5){--a:#0c7f74;--b:#064039}
+html .hub-tile:nth-of-type(6),html #cc-steps .cs-card:nth-of-type(6),html .cy-crime:nth-of-type(6){--a:#7f22b8;--b:#430a6c}
+
+/* Section bar: six chapel windows, the icon stands in the arch */
+html .nav-tabs{padding:7px 0 0;border-bottom:0;background:linear-gradient(180deg,#150a30,rgba(19,8,42,.94));box-shadow:0 14px 24px -16px #000}
+html .nav-inner{gap:10px;align-items:flex-end;padding:0;border:0;border-bottom:3px solid #d9bd8a;border-radius:0;background:none;box-shadow:none;overflow:visible}
+html .nav-tab{--i:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:13px;height:70px;padding:0 4px 9px;border-radius:0;color:#efe0c8;font-weight:700;letter-spacing:.1em;text-shadow:0 1px 3px #000;filter:brightness(.86);
+  clip-path:polygon(0 100%,0 54%,30% 54%,30% 34%,32.500% 21%,38% 10%,50% 0,62% 10%,67.500% 21%,70% 34%,70% 54%,100% 54%,100% 100%);
+  background:linear-gradient(var(--lead),var(--lead)) 0 54%/100% 2px no-repeat,radial-gradient(closest-side,rgba(255,255,255,.3),transparent) 50% 0/90px 60px no-repeat,linear-gradient(118deg,transparent 65%,rgba(255,255,255,.12) 65.300%),linear-gradient(160deg,var(--a),var(--b));transition:filter .25s,height .25s}
+html .nav-tab::before{content:"";width:20px;height:20px;background:var(--champ);-webkit-mask:url(/assets/glass/tab-icons.svg) calc(var(--i)*20%) 0/600% 100% no-repeat;mask:url(/assets/glass/tab-icons.svg) calc(var(--i)*20%) 0/600% 100% no-repeat}
+html .nav-tab:nth-child(1){--a:#6d28e0;--b:#35108c}html .nav-tab:nth-child(2){--i:1;--a:#b81c5a;--b:#650b33}html .nav-tab:nth-child(3){--i:2;--a:#1767b8;--b:#0a3272}html .nav-tab:nth-child(4){--i:3;--a:#a35c0a;--b:#613004}html .nav-tab:nth-child(5){--i:4;--a:#0c7f74;--b:#064039}html .nav-tab:nth-child(6){--i:5;--a:#7f22b8;--b:#430a6c}
+html .nav-tab:hover{filter:brightness(1.15)}
+html .nav-tab.active{height:80px;padding-bottom:12px;color:#fffaf0;filter:brightness(1.25);box-shadow:none;background:linear-gradient(var(--lead),var(--lead)) 0 54%/100% 2px no-repeat,linear-gradient(#f3dfb8,#f3dfb8) 0 100%/100% 4px no-repeat,radial-gradient(closest-side,rgba(255,246,220,.3),transparent) 50% 0/110px 70px no-repeat,linear-gradient(118deg,transparent 65%,rgba(255,255,255,.14) 65.300%),linear-gradient(160deg,var(--a),var(--b))}
+html .nav-tab:focus-visible{outline:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;filter:brightness(1.35)}
+
+/* File screen */
+html #cc-steps{background:none;min-height:calc(100dvh - 137px)}
+html #cc-steps .cs-wrap{border-color:rgba(243,223,184,.3);background:rgba(10,4,24,.4);box-shadow:none;border-radius:18px;padding-top:14px}
+html #cc-steps .cs-grid{grid-auto-rows:minmax(104px,1fr);gap:14px}
+html #cc-steps .cs-card{border:3px solid var(--lead);outline:1px solid rgba(243,223,184,.7);border-radius:12px;background:var(--leads)}
+html #cc-steps .cs-card b{background:var(--champ-ink) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+html #cc-steps .cs-card small{color:#fbf3e6;text-shadow:0 1px 3px #000}
+html #cc-steps :is(.cs-n,.cs-card>svg){color:var(--champ)}
+html #cc-steps .cs-go:not(:disabled){color:var(--champ);background:linear-gradient(100deg,#6a22d6,#b01a5a) padding-box,linear-gradient(#f3dfb8,#c9a566) border-box}
+html #cc-steps .cs-go:disabled{color:#e9d6b6}
+html #cc-steps .cs-note{max-width:none;color:#f2e4cc}
+
+/* Pool, Track, Lawyer, Cyber, Verify */
+html .amain{padding-top:66px}
+html .amain .card,html .vfy-container,html #view-cyber,html #view-lawyerpanel{border:1px solid rgba(243,223,184,.45)!important;border-radius:14px;background:linear-gradient(118deg,transparent 72%,rgba(255,255,255,.04) 72.200%),linear-gradient(160deg,rgba(46,20,92,.9),rgba(18,7,42,.92))!important;box-shadow:0 18px 34px -20px #000}
+html #view-cyber .card{border:0!important;background:none!important;box-shadow:none}
+html .amain .ci{color:var(--champ);border-color:rgba(243,223,184,.5)}
+html #view-track>div:first-child>button{color:var(--champ)!important}
+html #view-lawyer>div:first-child{--a:#a35c0a;--b:#4d2504;border:3px solid var(--lead);outline:1px solid rgba(243,223,184,.7);background:var(--leads)!important}
+html :is(#lw-eyebrow,#lw-title,.cy-hero-title,.cy-hero-kick){color:var(--champ)!important}
+html :is(#lw-sub,.cy-hero-sub){color:#fbf3e6!important}
+html #lw-provs .lw-prov{border:3px solid var(--lead)!important;outline:1px solid rgba(243,223,184,.6);border-radius:24px 24px 8px 8px!important;background:var(--glass)!important;color:var(--champ)!important}
+html .lw-prov:nth-child(6n+1){--a:#6d28e0;--b:#35108c}html .lw-prov:nth-child(6n+2){--a:#b81c5a;--b:#650b33}html .lw-prov:nth-child(6n+3){--a:#1767b8;--b:#0a3272}html .lw-prov:nth-child(6n+4){--a:#a35c0a;--b:#613004}html .lw-prov:nth-child(6n+5){--a:#0c7f74;--b:#064039}html .lw-prov:nth-child(6n){--a:#7f22b8;--b:#430a6c}
+html .lw-prov:hover{filter:brightness(1.2)}
+html #lw-provs .lw-prov[style*="--ice"]{outline:3px solid #fff3d9}
+html .cy-crime{border:3px solid var(--lead)!important;outline:1px solid rgba(243,223,184,.6);border-radius:12px;background:var(--leads)!important}
+html .cy-crime.sel{outline:3px solid #fff3d9}
+html .cy-crime :is(.cy-crime-title,.cy-ico,.cy-n){color:var(--champ)}
+html .cy-crime .cy-crime-sub{color:#fbf3e6;text-shadow:0 1px 3px #000}
+html #view-lawyerpanel :is(.lex-title,.lex-eyebrow,.lex-t){color:var(--champ)}
+html #view-lawyerpanel{margin-left:0;margin-right:0}
+html #view-lawyerpanel .lex-rule{background:linear-gradient(90deg,transparent,#d9bd8a,transparent)}
+html .lex-ico{border-color:rgba(243,223,184,.6);color:var(--champ)}
+html .vfy-dropzone{border-color:rgba(243,223,184,.6)}
+html .vfy-container :is(h2,h3){color:var(--champ)}
+
+@media (prefers-reduced-motion:reduce){html #pg-land .hero::before,html #pg-land .hero-orb,html #pg-app::after,html .route::before,html .desk-glow::before{animation:none}}
+/* Narrow windows: no room for the rose window beside the route. */
+@media (max-width:1199px){html #pg-land .hero>.route{grid-template-columns:minmax(0,1fr)}html .route::before,html .route::after{display:none}html .route>div{grid-column:1}html #cc-steps .cs-card b{font-size:15px}}
