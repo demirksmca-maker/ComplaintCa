@@ -32,12 +32,9 @@ html .desk-go{border:1px solid #f3dfb8;background:linear-gradient(100deg,#6a22d6
 html .desk-go:hover{background:linear-gradient(100deg,#7a31e8,#c4236a)}
 html .desk-chips a{background:rgba(24,9,48,.78);border-color:rgba(243,223,184,.5);color:#f8efe1}
 
-/* Home: rose window beside the route */
+/* Home: a faint embossed silver flag behind the route */
 html #pg-land .hero>.route{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(9px,1.6vh,16px) 24px;align-items:stretch}
-html .route::before,html .route::after{content:"";grid-area:1/1/4/2;place-self:center;width:min(100%,44vh);aspect-ratio:1;background:url(/assets/glass/rose-wheel.svg) center/contain no-repeat;border-radius:50%}
-html .route::before{box-shadow:0 0 54px rgba(150,120,255,.5);animation:glassTurn 170s linear infinite}
-html .route::after{position:relative;z-index:1;background-image:url(/assets/glass/rose-leaf.svg)}
-@keyframes glassTurn{to{transform:rotate(1turn)}}
+html .route::before{content:"";grid-area:1/1/4/2;place-self:center;width:100%;aspect-ratio:2;background:url(/assets/glass/silver-flag.svg) center/contain no-repeat;opacity:.34;pointer-events:none}
 html .route>i{display:none}
 html .route>div:nth-of-type(1){grid-row:1}html .route>div:nth-of-type(2){grid-row:2}html .route>div:last-of-type{grid-row:3}
 html .route>div{grid-column:2;display:flex;flex-direction:column;justify-content:center;color:#fbf3e6;font-size:.88rem}
@@ -111,6 +108,6 @@ html #lw-provs .lw-prov:focus-visible,html #pg-land .hub-tile:nth-of-type(n):foc
 /* The panes are opaque: without this the blur behind them would be redone while the smoke moves. */
 html #pg-land .hub-tile:nth-of-type(n),html .nav-tabs{-webkit-backdrop-filter:none;backdrop-filter:none}
 html .nav-tab>span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-@media (prefers-reduced-motion:reduce){html #pg-land .hero::before,html #pg-land .hero-orb,html #pg-app::after,html .route::before,html .desk-glow::before{animation:none}}
-/* Narrow windows: no room for the rose window beside the route. */
-@media (max-width:1199px){html #pg-land .hub-tile:nth-of-type(n){padding:8px 7px}html .nav-tab{letter-spacing:.02em;font-size:.74rem}html #pg-land .hero>.route{grid-template-columns:minmax(0,1fr)}html .route::before,html .route::after{display:none}html .route>div{grid-column:1}html #cc-steps .cs-card b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){html #pg-land .hero::before,html #pg-land .hero-orb,html #pg-app::after,html .desk-glow::before{animation:none}}
+/* Narrow windows: no room for the flag beside the route. */
+@media (max-width:1199px){html #pg-land .hub-tile:nth-of-type(n){padding:8px 7px}html .nav-tab{letter-spacing:.02em;font-size:.74rem}html #pg-land .hero>.route{grid-template-columns:minmax(0,1fr)}html .route::before{display:none}html .route>div{grid-column:1}html #cc-steps .cs-card b{font-size:15px}}

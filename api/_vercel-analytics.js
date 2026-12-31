@@ -3,15 +3,20 @@
 // page views for the chosen period against the same length of time just before
 // it, per day, today so far, the last 12 months, and the top pages, sources,
 // countries, devices, browsers, systems, custom events and campaigns.
-// Days are the owner's own days (the browser's time zone), as on Vercel's
-// dashboard. The API itself only knows UTC days, so every day is asked for
-// separately, midnight to midnight; a finished day is kept in Upstash. When
-// Vercel does not answer, the last good numbers are served as `stale`. Needs VERCEL_ANALYTICS_TOKEN (a Vercel access
-// token) in the project's environment variables. Cached 10 minutes in Upstash.
+// Days are the owner's own days (the browser's time zone). The documented API
+// only gives whole UTC days, so they come from the address Vercel's own
+// dashboard uses (DASH). It is not documented: if it stops answering, each day
+// is added up from the documented hourly rows (`approx`: a visitor who stays
+// over an hour mark counts twice) and finished days are kept in Upstash. When
+// nothing answers, the last good numbers are served as `stale`.
+// Needs VERCEL_ANALYTICS_TOKEN (a Vercel access token) in the project's
+// environment variables.
+// Cached 10 minutes in Upstash.
 const API = 'https://api.vercel.com/v1/query/web-analytics';
+const DASH = 'https://vercel.com/api/web-analytics/v2/timeseries';
 const PROJECT_ID = 'prj_sXgyY2NrHQPRGROHhXzpFH6iLFLo', TEAM_ID = 'team_dkc5HTqETYu7r8yqijT7j7lP';
 const CACHE_SECONDS = 600, DAY_SECONDS = 200 * 86400, LAST_SECONDS = 7 * 86400;
-const D = 86400000, SETTLED = 3 * 3600000, AT_ONCE = 10;
+const D = 86400000, HOUR = 3600000, SETTLED = 3 * 3600000, AT_ONCE = 10;
 export const TZ = 'America/Los_Angeles';
 
 export const VERCEL_DAYS = [7, 14, 28, 90];
@@ -62,10 +67,23 @@ export function queryUrl(path, params) {
   return u.toString();
 }
 
-// Visitors and views of each day. Finished days come from Upstash when they are
+const addUp = rows => rows.reduce((s, r) => ({ views: s.views + num(r.pageviews ?? r.views), visitors: s.visitors + num(r.visitors) }), { views: 0, visitors: 0 });
+// The same days as Vercel's dashboard shows; a day without a row is 0.
+export function dashUrl(since, until, tz) {
+  const u = new URL(DASH), end = Math.ceil((until + 1) / HOUR) * HOUR - 1;
+  for (const [k, v] of Object.entries({ environment: 'production', filter: '{}', from: new Date(since).toISOString(), to: new Date(end).toISOString(), projectId: PROJECT_ID, teamId: TEAM_ID, tz })) u.searchParams.set(k, v);
+  return u.toString();
+}
+export function dashRows(data, days) {
+  const all = data && data.groups && data.groups.all;
+  if (!Array.isArray(all) || !all.every(r => /^\d{4}-\d\d-\d\d$/.test(r.key))) throw new Error('dashboard answer changed');
+  const by = new Map(all.map(r => [r.key, r]));
+  return days.map(d => { const r = by.get(d.day) || {}; return { day: d.day, views: num(r.total), visitors: num(r.devices) }; });
+}
+// Fallback: each day from the hourly rows. Finished days come from Upstash when they are
 // there; what was fetched is kept even if another day fails, so a retry is short.
 export async function dailyCounts(redis, ask, days, tz, now) {
-  const keyOf = d => `shield:vercel:day:v1:${tz}:${d.day}`;
+  const keyOf = d => `shield:vercel:day:v2:${tz}:${d.day}`;
   const kept = await redis(days.map(d => ['GET', keyOf(d)])).catch(() => []);
   const rows = days.map((d, i) => { try { return kept[i] ? JSON.parse(kept[i]) : null; } catch { return null; } });
   const todo = days.map((_, i) => i).filter(i => !rows[i]), save = [];
@@ -74,8 +92,8 @@ export async function dailyCounts(redis, ask, days, tz, now) {
     await Promise.all(todo.slice(k, k + AT_ONCE).map(async i => {
       const d = days[i];
       try {
-        const c = await ask('visits/count', { since: d.since, until: d.until });
-        rows[i] = { day: d.day, views: num(c && c.pageviews), visitors: num(c && c.visitors) };
+        const hours = await ask('visits/aggregate', { since: d.since, until: d.until, by: 'hour', limit: 100 });
+        rows[i] = { day: d.day, ...addUp((hours || []).filter(h => { const t = Date.parse(h.timestamp); return !(t < d.since || t > d.until); })) };
         if (now - d.until > SETTLED) save.push(['SET', keyOf(d), JSON.stringify(rows[i]), 'EX', DAY_SECONDS]);
       } catch (e) { failed = failed || e; }
     }));
@@ -100,26 +118,29 @@ export async function vercelPanel(redis, { days = 28, fresh = false, tz: asked, 
   const n = VERCEL_DAYS.includes(days) ? days : 28;
   const key = String(token || '').trim();
   if (!key) return { ok: false, reason: 'no_token' };
-  const tz = zone(asked), cacheKey = `shield:vercel:v2:${tz}:${n}`, lastKey = `shield:vercel:last:v2:${tz}:${n}`;
+  const tz = zone(asked), cacheKey = `shield:vercel:v3:${tz}:${n}`, lastKey = `shield:vercel:last:v3:${tz}:${n}`;
   if (!fresh) {
     const [hit] = await redis([['GET', cacheKey]]);
     if (hit) { try { return JSON.parse(hit); } catch { /* refetch */ } }
   }
-  const ask = async (path, params) => {
-    const r = await get(queryUrl(path, params), { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20000) });
+  const read = async url => {
+    const r = await get(url, { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw Object.assign(new Error(`vercel ${r.status}`), { status: r.status });
     return (await r.json()).data;
   };
+  const ask = (path, params) => read(queryUrl(path, params));
   const span = localDays(now, n, tz), range = { since: span[0].since, until: now };
   // The period before: the n days just before it, cut at the same time of day.
-  const prev = { since: localDays(span[0].since - 1, n, tz)[0].since, until: now - n * D };
+  const past = localDays(span[0].since - 1, n, tz), prev = { since: past[0].since, until: now - n * D };
+  let approx = false;
+  const dash = async (days, until) => dashRows(await read(dashUrl(days[0].since, until, tz)), days);
   const soft = p => p.then(rows => ({ rows }), e => ({ error: reasonOf(e.status) }));
   const lists = Object.entries(LISTS);
   let daily, before, months, parts;
   try {
     [daily, before, months, ...parts] = await Promise.all([
-      dailyCounts(redis, ask, span, tz, now),
-      soft(ask('visits/count', prev)),
+      dash(span, now).catch(e => { console.error('vercel dashboard days:', e.message); approx = true; return dailyCounts(redis, ask, span, tz, now); }),
+      soft(dash(past, prev.until).then(addUp, () => ask('visits/count', prev).then(d => addUp([d || {}])))),
       soft(ask('visits/aggregate', { since: yearStart(now), until: now, by: 'month', limit: 100 }).then(monthRows)),
       ...lists.map(([, [set, dim]]) => soft(ask(`${set}/aggregate`, { ...range, by: dim, limit: 10 }).then(rows => listRows(rows, dim))))
     ]);
@@ -131,11 +152,10 @@ export async function vercelPanel(redis, { days = 28, fresh = false, tz: asked, 
     }
     return { ok: false, reason };
   }
-  const sums = d => ({ views: num(d && d.pageviews), visitors: num(d && d.visitors) });
   const out = {
-    ok: true, at: now, days: n, tz, from: span[0].day, to: span[n - 1].day,
+    ok: true, at: now, days: n, tz, approx, from: span[0].day, to: span[n - 1].day,
     // As on Vercel's dashboard: the days added up.
-    total: daily.reduce((s, r) => ({ views: s.views + r.views, visitors: s.visitors + r.visitors }), { views: 0, visitors: 0 }), before: before.error ? null : sums(before.rows),
+    total: addUp(daily), before: before.error ? null : before.rows,
     daily, months,
     lists: Object.fromEntries(lists.map(([name], i) => [name, parts[i]]))
   };

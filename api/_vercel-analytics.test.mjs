@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { zone, midnight, localDays, dailyCounts, yearStart, queryUrl, monthRows, listRows, reasonOf, vercelPanel, LISTS } from './_vercel-analytics.js';
+import { zone, midnight, localDays, dailyCounts, dashUrl, dashRows, yearStart, queryUrl, monthRows, listRows, reasonOf, vercelPanel, LISTS } from './_vercel-analytics.js';
 
 const NOW = Date.parse('2026-12-30T15:00:00Z');
 const iso = t => new Date(t).toISOString();
@@ -56,12 +56,14 @@ test('vercelPanel: one list failing leaves the rest', async () => {
     const u = new URL(url), by = u.searchParams.get('by');
     seen.push(opt.headers.Authorization);
     if (by === 'utmCampaign') return reply(402);
-    if (u.pathname.endsWith('visits/count')) return reply(200, { pageviews: 20, visitors: 8 });
+    if (by === 'hour') return reply(200, [{ pageviews: 15, visitors: 5 }, { pageviews: 5, visitors: 3 }]);
+    if (u.pathname.endsWith('visits/count')) return reply(200, { pageviews: 200, visitors: 80 });
     return reply(200, [{ [by]: 'x', pageviews: 3, visitors: 2, timestamp: '2026-12-01T00:00:00Z' }]);
   };
   const p = await vercelPanel(redis, { days: 999, token: 't', now: NOW, get });
   assert.equal(p.ok, true); assert.equal(p.days, 28); assert.equal(p.daily.length, 28);
-  assert.deepEqual(p.total, { views: 560, visitors: 224 });
+  assert.deepEqual(p.total, { views: 560, visitors: 224 }); assert.equal(p.approx, true);
+  assert.deepEqual(p.before, { views: 200, visitors: 80 });
   assert.deepEqual(p.daily[27], { day: '2026-12-30', views: 20, visitors: 8 });
   assert.deepEqual(p.lists.campaigns, { error: 'plan' });
   assert.equal(p.lists.pages.rows[0].key, 'x');
@@ -76,7 +78,7 @@ test('vercelPanel: a passing failure is cached only briefly, a plan limit as usu
     const { redis, sets } = store();
     const get = async url => (new URL(url).searchParams.get('by') === 'requestPath' ? reply(status) : reply(200, []));
     await vercelPanel(redis, { token: 't', now: NOW, get });
-    return sets.find(c => c[1].startsWith('shield:vercel:v2:'))[4];
+    return sets.find(c => c[1].startsWith('shield:vercel:v3:'))[4];
   };
   assert.equal(await run(500), 30);
   assert.equal(await run(429), 30);
@@ -87,18 +89,34 @@ test('dailyCounts: kept days are not asked again, fetched ones survive a failure
   const db = new Map(), redis = async cmds => cmds.map(c => (c[0] === 'SET' ? (db.set(c[1], c[2]), 'OK') : db.get(c[1]) ?? null));
   const span = localDays(NOW, 14, LA);
   let calls = 0;
-  const ask = bad => async (_, p) => { calls++; if (p.since === bad) throw Object.assign(new Error('x'), { status: 429 }); return { pageviews: 2, visitors: 1 }; };
+  const ask = bad => async (_, p) => { calls++; if (p.since === bad) throw Object.assign(new Error('x'), { status: 429 }); return [{ pageviews: 2, visitors: 1 }, { timestamp: '2020-01-01T00:00:00Z', pageviews: 9, visitors: 9 }]; };
   await assert.rejects(dailyCounts(redis, ask(span[0].since), span, LA, NOW));
   assert.equal(calls, 10); assert.equal(db.size, 9);
   const rows = await dailyCounts(redis, ask(), span, LA, NOW);
-  assert.equal(calls, 15); assert.equal(rows.length, 14); assert.equal(rows[0].day, '2026-12-17');
+  assert.equal(calls, 15); assert.equal(rows.length, 14); assert.deepEqual(rows[0], { day: '2026-12-17', views: 2, visitors: 1 });
 });
 
 test('vercelPanel: last good numbers when Vercel does not answer, not for a refused token', async () => {
   const db = new Map(), redis = async cmds => cmds.map(c => (c[0] === 'SET' ? (db.set(c[1], c[2]), 'OK') : db.get(c[1]) ?? null));
-  const run = (status, now) => vercelPanel(redis, { days: 7, token: 't', now, fresh: true, get: async u => reply(status, u.includes('/count') ? { pageviews: 2, visitors: 1 } : []) });
+  const run = (status, now) => vercelPanel(redis, { days: 7, token: 't', now, fresh: true, get: async u => reply(status, u.includes('by=hour') ? [{ pageviews: 2, visitors: 1 }] : []) });
   assert.equal((await run(200, NOW)).total.visitors, 7);
   const p = await run(500, NOW + 1000);
   assert.equal(p.stale, true); assert.equal(p.at, NOW); assert.equal(p.total.visitors, 7);
   assert.deepEqual(await run(403, NOW + 2000), { ok: false, reason: 'bad_token' });
+});
+
+test('vercelPanel: the days of Vercel\'s dashboard, with the owner\'s time zone', async () => {
+  const { redis } = store(), asked = [];
+  const get = async url => {
+    if (!url.startsWith('https://vercel.com/')) return reply(200, []);
+    const u = new URL(url); asked.push([u.searchParams.get('from'), u.searchParams.get('to'), u.searchParams.get('tz')]);
+    return reply(200, { groups: { all: [{ key: '2026-12-29', total: 69, devices: 60 }, { key: '2026-12-30', total: 60, devices: 50 }, { key: '2026-12-23', total: 9, devices: 7 }] }, groupCount: 1 });
+  };
+  const p = await vercelPanel(redis, { days: 7, tz: LA, token: 't', now: NOW, get });
+  assert.deepEqual(asked, [['2026-12-24T08:00:00.000Z', '2026-12-30T15:59:59.999Z', LA], ['2026-12-17T08:00:00.000Z', '2026-12-23T15:59:59.999Z', LA]]);
+  assert.equal(p.approx, false); assert.deepEqual(p.daily[6], { day: '2026-12-30', views: 60, visitors: 50 });
+  assert.deepEqual(p.total, { views: 129, visitors: 110 }); assert.deepEqual(p.before, { views: 9, visitors: 7 });
+  assert.equal(new URL(dashUrl(NOW, NOW, LA)).origin, 'https://vercel.com');
+  let threw = false; try { dashRows({ groups: { all: [{ key: '2026-12-30T05' }] } }, []); } catch { threw = true; }
+  assert.ok(threw);
 });
